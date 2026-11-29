@@ -151,6 +151,9 @@
   "aboutEditTitle": "Adding and correcting records",
   "aboutEdit": "Records are added and corrected through pull requests on GitHub. The {guide} lists the steps.",
   "aboutGuideLink": "guide",
+  "aboutReuseTitle": "Using the recordings",
+  "aboutReuse": "The recordings hold the knowledge of Indigenous and other language communities, shared by the speakers named on each item. Search engines and web archives are welcome to crawl this site. Before using any recording, subtitle or record here to train or test machine learning models, including speech recognition, contact us at {contact}. Such use needs the consent of the community.",
+  "aboutContactLink": "GitHub issues",
 
   "dataTitle": "data",
   "dataIntro": "All {n} item records can be downloaded at once. The Tome records are the ones we keep, and the other formats are made from them each time the site is built.",
@@ -160,6 +163,8 @@
   "dataBibtex": "BibTeX",
   "dataAuthority": "People and languages",
   "dataEach": "Each item's own records and subtitle files are listed on its session page.",
+  "dataReuse": "Read {link} before using these records or recordings for machine learning.",
+  "dataReuseLink": "using the recordings",
 
   "arkTitle": "finding a record",
   "arkHeading": "Finding a record",

@@ -17,7 +17,9 @@ import { dataStrings } from "./data-strings.js";
 import { syncStrings } from "./sync-strings.js";
 import { applyEnEdits } from "./en-edits.js";
 
+const pages = [];
 function write(rel, content) {
+  if (rel.endsWith("index.html")) pages.push(rel.slice(0, -10));
   const full = join(OUT_DIR, rel);
   mkdirSync(dirname(full), { recursive: true });
   writeFileSync(full, content);
@@ -130,6 +132,26 @@ write("data/records.csv", csvRows(items));
 write("data/records.bib", items.map((it) => citations(it).bibtex).join("\n"));
 const dc = items.map((it) => dublinCore(it).replace(/^<\?xml[^>]*>\n/, "").replace(/^/gm, "  ").trimEnd());
 write("data/dublin-core.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<records>\n${dc.join("\n")}\n</records>\n`);
+
+// search engines and web archives in, model-training crawlers out
+const trainers = ["GPTBot", "ClaudeBot", "anthropic-ai", "CCBot", "Google-Extended", "Applebot-Extended", "Bytespider", "Meta-ExternalAgent", "FacebookBot", "cohere-ai", "cohere-training-data-crawler", "Amazonbot", "PerplexityBot", "Diffbot", "Omgilibot", "ImagesiftBot", "Timpibot", "AI2Bot"];
+write("robots.txt", `# The recordings here hold the knowledge of Indigenous and other language communities.
+# Search engines and web archives are welcome.
+# Before using anything here for machine learning, contact us first:
+# ${SITE_URL}about/#reuse
+
+${trainers.map((b) => `User-agent: ${b}\nDisallow: /\n`).join("\n")}
+User-agent: *
+Allow: /
+
+Sitemap: ${SITE_URL}sitemap.xml
+`);
+write(".well-known/tdmrep.json", JSON.stringify([{ location: "/*", "tdm-reservation": 1, "tdm-policy": `${SITE_URL}about/#reuse` }], null, 2) + "\n");
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join("\n")}
+</urlset>
+`);
 
 const subs = items.reduce((n, it) => n + it.subtitles.length, 0);
 console.log(`Built ${collections.length} collections, ${collections.reduce((n, c) => n + c.sessions.length, 0)} sessions, ${items.length} items, ${subs} subtitle files.`);

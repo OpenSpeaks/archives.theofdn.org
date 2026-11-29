@@ -197,6 +197,17 @@ export function shell({ title, path, body, collections, active = "", head = "", 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${t("metaDescription")}">
+<meta name="robots" content="noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="tdm-policy" content="${SITE_URL}about/#reuse">
+<meta property="og:site_name" content="${esc(site())}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${t("metaDescription")}">
+<meta property="og:image" content="${SITE_URL}icon-512.png">
+<link rel="icon" href="${u("favicon.ico")}" sizes="48x48">
+<link rel="icon" href="${u("favicon.svg")}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${u("apple-touch-icon.png")}">
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: site(), url: SITE_URL, image: SITE_URL + "icon-512.png", usageInfo: SITE_URL + "about/#reuse" })}</script>
 ${path === null ? "" : LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${page(path, l)}">`).join("\n")}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -600,6 +611,8 @@ export function aboutPage(collections) {
 <p>${t("aboutRecords", { tome: '<a href="https://tome.toolforge.org/">Tome</a>', data: `<a href="${page("data/")}">${t("aboutDataLink")}</a>` })}</p>
 <h2>${t("aboutEditTitle")}</h2>
 <p>${t("aboutEdit", { guide: `<a href="https://github.com/OpenSpeaks/archives.theofdn.org/blob/main/CONTRIBUTING.md">${t("aboutGuideLink")}</a>` })}</p>
+<h2 id="reuse">${t("aboutReuseTitle")}</h2>
+<p>${t("aboutReuse", { contact: `<a href="https://github.com/OpenSpeaks/archives.theofdn.org/issues">${t("aboutContactLink")}</a>` })}</p>
 </div>`;
   return shell({ title: title(raw("navAbout")), path: "about/", body, collections });
 }
@@ -637,6 +650,7 @@ ${fields([
   ["dataAuthority", `<a href="${u("data/authority.json")}">authority.json</a>`],
 ])}
 <p>${t("dataEach")}</p>
+<p>${t("dataReuse", { link: `<a href="${page("about/")}#reuse">${t("dataReuseLink")}</a>` })}</p>
 </div>`;
   return shell({ title: title(raw("navData")), path: "data/", body, collections });
 }

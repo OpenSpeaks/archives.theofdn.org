@@ -199,14 +199,15 @@ function ia(id, flags) {
 }
 
 // the playable copy: IA's h.264 when it has made one, else the original
-async function iaFileUrl(ident) {
+// unless Commons has a lighter webm
+async function iaFileUrl(ident, onCommons) {
   try {
     const r = await fetch(`https://archive.org/metadata/${ident}`, { headers: UA });
     const files = (await r.json()).files || [];
-    const pick = files.find((f) => f.format === "h.264") || files.find((f) => /\.(mp4|webm|mp3|ogg)$/i.test(f.name) && f.source === "original") || files.find((f) => MEDIA.test(f.name) && f.source === "original");
+    const pick = files.find((f) => f.format === "h.264") || files.find((f) => /\.(mp3|ogg)$/i.test(f.name) && f.source === "original") || (!onCommons && files.find((f) => /\.(mp4|webm|mp3|ogg)$/i.test(f.name) && f.source === "original") || files.find((f) => MEDIA.test(f.name) && f.source === "original"));
     return pick ? `https://archive.org/download/${ident}/${encodeURIComponent(pick.name)}` : "";
   } catch {
-    return "";
+    return null;
   }
 }
 
@@ -219,8 +220,8 @@ async function commonsHas(fileName) {
 async function refreshLinks(t, id) {
   const ident = (t.identifiers || []).find((i) => i.prop === "P724")?.value;
   if (ident && (!t.fileUrl || /archive\.org/.test(t.fileUrl))) {
-    const url = await iaFileUrl(ident);
-    if (url && url !== t.fileUrl) { t.fileUrl = url; console.log(`fileUrl: ${url}`); }
+    const url = await iaFileUrl(ident, t.onCommons && t.fileName);
+    if (url !== null && url !== t.fileUrl) { t.fileUrl = url; console.log(`fileUrl: ${url || "Commons"}`); }
     if (!url) console.log("The Internet Archive copy isn't ready yet. Run npm run update " + id + " later.");
   }
   if (!t.firstPublishedUrl) t.firstPublishedUrl = arkUrl(id);

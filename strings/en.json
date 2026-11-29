@@ -160,6 +160,7 @@
   "arkMissing": "There's no record with the identifier {id}.",
   "pubTitle": "publications",
   "pubIntro": "Books, papers, talks and writing authored by people involved with OpenSpeaks Archives, and what others have written about the work.",
+  "pubPlay": "Play the video: {title}",
   "pubJump": "Sections",
   "pubBlog": "Blog",
   "pubBooks": "Books and papers",

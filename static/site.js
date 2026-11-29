@@ -145,6 +145,16 @@ function copy(text, done, fallback) {
 document.addEventListener("click", function (e) {
   var b = e.target.closest(".play");
   if (b) return play(b);
+  var yt = e.target.closest(".yt");
+  if (yt) {
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + yt.dataset.yt + (yt.dataset.yt.indexOf("?") < 0 ? "?" : "&") + "autoplay=1";
+    f.title = yt.getAttribute("aria-label");
+    f.allow = "autoplay; fullscreen; picture-in-picture";
+    f.allowFullscreen = true;
+    f.className = "yt";
+    return yt.replaceWith(f);
+  }
   var p = e.target.closest(".pid");
   if (p) {
     var note = p.querySelector(".pid-done");

@@ -587,8 +587,11 @@ function pubRow(e) {
   const extra = (e.links || "").split(";").map((l) => l.split("|").map((x) => x.trim())).filter((l) => l[1]);
   const links = [["PDF", e.pdf], ["Video", e.video], ["Slides", e.slides], ...extra].filter((l) => l[1]).map(([label, url]) => `<a href="${esc(url)}">${esc(label)}</a>`).join("");
   const d = dateOf(e);
+  const [, yt, start] = (e.video || "").match(/youtube\.com\/watch\?v=([\w-]{11})(?:&t=(\d+))?/) || [];
+  // nothing loads from YouTube until someone presses play
+  const player = yt ? `<button class="yt" type="button" data-yt="${yt}${start ? `?start=${start}` : ""}" aria-label="${esc(t("pubPlay", { title: e.title }))}"><img src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></button>` : "";
   return `<li><time datetime="${esc(d)}">${dayMonth(d)}</time><div><a class="ptitle" href="${esc(href)}">${esc(e.title)}</a>
-<p class="pmeta">${[esc(venue), who].filter(Boolean).join(" · ")}</p>${e.note ? `<p class="pnote">${esc(e.note)}</p>` : ""}${links ? `<p class="plinks">${links}</p>` : ""}</div></li>`;
+<p class="pmeta">${[esc(venue), who].filter(Boolean).join(" · ")}</p>${e.note ? `<p class="pnote">${esc(e.note)}</p>` : ""}${player}${links ? `<p class="plinks">${links}</p>` : ""}</div></li>`;
 }
 
 // newest year first, newest entry first inside it

@@ -275,7 +275,7 @@ document.querySelectorAll(".cite-style").forEach(function (sel) {
 });
 
 document.querySelectorAll(".textlang").forEach(function (label) {
-  var item = label.closest(".item");
+  var item = label.closest(".item") || document;
   label.hidden = false;
   label.querySelector("select").addEventListener("change", function () {
     var code = this.value;

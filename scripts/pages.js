@@ -388,7 +388,7 @@ function player(it) {
 }
 
 const withRoles = (list) => list.map((p) => {
-  const shown = p.roles.filter((r) => r.toLowerCase() !== "participant");
+  const shown = p.roles.filter((r) => !["participant", "credited"].includes(r.toLowerCase()));
   return `${personLink(p.name)}${shown.length ? ` (${esc(roles(shown))})` : ""}`;
 }).join("<br>");
 
@@ -403,6 +403,8 @@ function subtitlers(tm, language, c) {
 
 // an item repeats a session field only when its own value is different
 const differs = (value, session) => (value && value !== session ? esc(value) : "");
+// Baleswari, also called Balesoria
+const variety = (tm, name = esc(varietyOf(tm.dialect || ""))) => [name, tm.dialectNames && t("alsoCalled", { names: esc(tm.dialectNames) })].filter(Boolean).join(", ");
 const samePeople = (a, b) => JSON.stringify(a.map((p) => [p.name, [...p.roles].sort()])) === JSON.stringify(b.map((p) => [p.name, [...p.roles].sort()]));
 
 // the parts an item shows on its session's page and on its own page
@@ -448,7 +450,7 @@ ${fields([
   ["fieldPartOf", `${t("session", { n: s.n })}, <code>${esc(arkName(s.id))}</code>`],
   ["fieldOtherTitles", [...(tm.extraTitles || []).filter((e) => e.langCode === c.iso).map((e) => e.text), ...(titleOf(it) !== x.name ? [x.name] : [])].map(esc).join("<br>")],
   ["fieldLanguage", isoOf(tm) && isoOf(tm) !== c.iso ? `${esc(tm.language)} (${esc(isoOf(tm))})` : ""],
-  ["fieldVariety", [tm.dialect !== s.variety ? esc(varietyOf(tm.dialect || "")) : "", tm.dialectNames && t("alsoCalled", { names: esc(tm.dialectNames) })].filter(Boolean).join(", ")],
+  ["fieldVariety", tm.dialect !== s.variety ? variety(tm) : ""],
   ["fieldPeople", samePeople(peopleOf(tm), s.people) ? "" : withRoles(peopleOf(tm))],
   ["fieldPlace", tm.recordingPlace && tm.recordingPlace !== s.place ? esc(placeOf(tm.recordingPlace)) : ""],
   ["fieldRecorded", differs(tm.date || tm.year, s.date)],
@@ -496,7 +498,7 @@ ${pid(it.id)}
 <details open><summary>${t("itemAbout")}</summary>
 ${fields([
   ["fieldLanguage", `<a href="${page(c.iso + "/")}">${esc(langOf(c))}</a> (${esc(isoOf(tm) || c.iso)})`],
-  ["fieldVariety", tm.dialect ? lectLink(it.lect !== c.lect && it.lect, varietyOf(tm.dialect)) : ""],
+  ["fieldVariety", tm.dialect ? variety(tm, lectLink(it.lect !== c.lect && it.lect, varietyOf(tm.dialect))) : ""],
   ["fieldPeople", withRoles(peopleOf(tm))],
   ["fieldPlace", esc(placeOf(tm.recordingPlace || s.place))],
   ["fieldRecorded", esc(tm.date || tm.year || s.date)],

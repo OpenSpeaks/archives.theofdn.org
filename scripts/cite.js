@@ -30,7 +30,7 @@ export function citations(it) {
   const title = plain(tm.title);
   const year = (String(tm.date || tm.year).match(/\d{4}/) || [""])[0];
   const kind = tm.fileType === "audio" ? "Audio recording" : "Video";
-  const lang = `${c.language} [${c.iso}]`;
+  const lang = `${c.language}${tm.dialect ? ` (${tm.dialect})` : ""} [${c.iso}]`;
   const url = arkUrl(it.id);
   const end = (s) => (/[.?!]$/.test(s) ? s : s + ".");
   return {
@@ -41,7 +41,7 @@ export function citations(it) {
   author = {${speakers.map(inverted).join(" and ")}},
   title = {${tex(title)}},${year ? `\n  year = {${year}},` : ""}
   howpublished = {${kind}, ${SITE}},
-  language = {${c.language}},
+  language = {${c.language}${tm.dialect ? ` (${tm.dialect})` : ""}},
   url = {${url}},
   note = {${arkName(it.id)}}
 }

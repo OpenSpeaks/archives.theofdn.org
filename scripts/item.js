@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// npm run new, ia, stage, update, refresh, webm. See CONTRIBUTING, "Add a recording"
+// npm run new, ia, stage, update, refresh, metadata, webm. See CONTRIBUTING, "Add a recording"
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, copyFileSync, statSync } from "node:fs";
 import { join, basename, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -335,7 +335,6 @@ async function refresh(id, rest) {
   const fresh = readJSON(from);
   if (isoOf(fresh) && isoOf(fresh) !== s.iso) fail(`${from} is a ${isoOf(fresh)} record, not ${s.iso}`);
   const rl = createInterface({ input: process.stdin, output: process.stdout });
-  const yes = async (q) => /^y/i.test((await rl.question(q + " (y/n) ")).trim());
   const t = { ...old };
   const added = [], kept = [], asked = [];
 
@@ -346,6 +345,8 @@ async function refresh(id, rest) {
 
   for (const k of Object.keys(fresh)) {
     if (k === "identifiers" || k === "extra") continue;
+    // the archive keeps its own short title, Commons can have a longer one
+    if (k === "title" && !blank(old.title)) { if (fresh.title !== old.title) kept.push(k); continue; }
     if (k.startsWith("_")) { t[k] = fresh[k]; continue; }
     const a = old[k], b = fresh[k];
     if (JSON.stringify(a) === JSON.stringify(b)) continue;
@@ -359,13 +360,19 @@ async function refresh(id, rest) {
   }
   console.log("");
   if (added.length) console.log("New from Tome: " + added.join(", "));
-  if (kept.length) console.log("Empty in Tome, kept from the archive: " + kept.join(", "));
+  if (kept.length) console.log("Kept from the archive: " + kept.join(", "));
   if (asked.length) console.log("Your choices: " + asked.join("; "));
 
   await refreshLinks(t, id);
+  await publish(id, s, t, rl);
+}
+
+// saves the record, checks it, then asks before it goes to the site and the IA
+async function publish(id, s, t, rl) {
+  const yes = async (q) => /^y/i.test((await rl.question(q + " (y/n) ")).trim());
   writeJSON(s.path, t);
   if (!check()) { rl.close(); fail(`\nNothing is published. Fix what's listed above and run this again.`); }
-  console.log(`\nTo look first, run npm run serve in another Terminal window: http://127.0.0.1:8765/${s.iso}-${s.session}/#${id}`);
+  console.log(`\nTo look first, run npm run serve in another Terminal window: http://127.0.0.1:8765/${id}/`);
   if (!(await yes(`Publish ${id} now?`))) { rl.close(); return console.log(`Saved, not published. Run this again when ready.`); }
   const rel = join("data", s.iso, s.session);
   const ok = run("git", ["pull", "--rebase", "--autostash", "-q"], { cwd: ROOT }) && run("git", ["add", rel], { cwd: ROOT })
@@ -376,6 +383,19 @@ async function refresh(id, rest) {
   rl.close();
 }
 
+// npm run metadata rnp001 title "Nostalgic past"  , with no value it shows the field
+async function metadata(id, [field, ...value]) {
+  const s = stored(id) || fail(`${id} isn't in the archive yet. Use npm run stage ${id}`);
+  const t = readJSON(s.path);
+  if (!field) return console.log(Object.keys(t).filter((k) => !blank(t[k]) && typeof t[k] !== "object").map((k) => `${k}: ${shown(t[k])}`).join("\n"));
+  if (!value.length) return console.log(`${field}: ${blank(t[field]) ? "(empty)" : shown(t[field])}`);
+  if (!(field in t)) fail(`${id} has no field called ${field}. Run npm run metadata ${id} to see them.`);
+  if (typeof t[field] === "object") fail(`${field} holds a list, so change it in Tome and use npm run refresh.`);
+  console.log(`${field}\n  was: ${shown(t[field])}\n  now: ${value.join(" ")}`);
+  t[field] = value.join(" ");
+  await publish(id, s, t, createInterface({ input: process.stdin, output: process.stdout }));
+}
+
 const [cmd, id, ...rest] = process.argv.slice(2);
-const commands = { new: () => newItem(id, rest[0]), ia: () => ia(id, rest), stage: () => stage(id), update: () => update(id, rest), refresh: () => refresh(id, rest), webm: () => webm(id) };
-(commands[cmd] || (() => fail("npm run new | ia | stage | update | refresh | webm")))();
+const commands = { new: () => newItem(id, rest[0]), ia: () => ia(id, rest), stage: () => stage(id), update: () => update(id, rest), refresh: () => refresh(id, rest), metadata: () => metadata(id, rest), webm: () => webm(id) };
+(commands[cmd] || (() => fail("npm run new | ia | stage | update | refresh | metadata | webm")))();

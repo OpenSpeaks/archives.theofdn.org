@@ -15,6 +15,7 @@
     "stage": "node scripts/item.js stage",
     "update": "node scripts/item.js update",
     "refresh": "node scripts/item.js refresh",
+    "metadata": "node scripts/item.js metadata",
     "webm": "node scripts/item.js webm",
     "mint": "node scripts/authority.js mint"
   }

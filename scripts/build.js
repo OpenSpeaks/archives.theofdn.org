@@ -9,6 +9,7 @@ import { dublinCore } from "./dublin-core.js";
 import { createHash } from "node:crypto";
 import { LANGS, setLang, prefix } from "./strings.js";
 import { loadAuthorities, linkRecords } from "./authority.js";
+import { citations } from "./cite.js";
 import { setPersonOf, personPage, languagePage, home, collectionPage, sessionPage, itemPage, wordlistPage, aboutPage, dataPage, arkPage, publicationsPage, postPage, feed, csvRows, langOf, PUB_SECTIONS } from "./pages.js";
 import { loadPosts } from "./posts.js";
 import { loadBib } from "./bibtex.js";
@@ -90,6 +91,7 @@ for (const c of collections) {
     for (const it of s.items) {
       write(`${s.id}/${it.id}.json`, it.raw);
       write(`${s.id}/${it.id}.dc.xml`, dublinCore(it));
+      write(`${s.id}/${it.id}.bib`, citations(it).bibtex);
       for (const sub of it.subtitles) {
         write(`${s.id}/${sub.file}`, sub.text);
         write(`${s.id}/${it.id}.${sub.language}.vtt`, toVtt(sub.text));
@@ -125,6 +127,7 @@ write("ark.json", JSON.stringify({ shoulder: ARK_SHOULDER, targets: ark }) + "\n
 
 write("data/records.json", JSON.stringify(Object.fromEntries(items.map((it) => [it.id, it.tome])), null, 2) + "\n");
 write("data/records.csv", csvRows(items));
+write("data/records.bib", items.map((it) => citations(it).bibtex).join("\n"));
 const dc = items.map((it) => dublinCore(it).replace(/^<\?xml[^>]*>\n/, "").replace(/^/gm, "  ").trimEnd());
 write("data/dublin-core.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<records>\n${dc.join("\n")}\n</records>\n`);
 

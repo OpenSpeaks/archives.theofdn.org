@@ -28,8 +28,7 @@ The archive publishes a recording first. The Internet Archive, Commons and Wikid
 4. Run `npm run stage kip002`. It copies the record and subtitles into `data/`, adds the Internet Archive link and builds the site.
 5. Run `npm run serve` to look at it, then `npm run push "add kip002"`.
 6. Run `npm run webm kip002` to make the Commons copy. Open `data/kip/r2/kip002.json` in Tome and upload to Commons and Wikidata.
-7. Save the record from Tome. Run `npm run update kip002` with the saved file's path, then `npm run push "kip002 updated"`.
-8. Run `npm run ia kip002 update go` so the Internet Archive item lists the Commons and Wikidata links.
+7. Save the record from Tome. Run `npm run refresh kip002` with the saved file's path. It asks about each field that changed, then publishes the item and updates the Internet Archive item.
 
 `npm run update` takes only the Commons file name, subtitle pages and Wikidata links from Tome's file. Add `all` to replace the whole record. Run it with no file later to pick up the Internet Archive's playable copy.
 
@@ -74,6 +73,8 @@ Run `npm run tome-sync`. It reads Tome's current source, saves its field list in
 5. Check it, then publish it, as below.
 
 Starting from the archive's own record keeps the fields Tome doesn't fill by itself, such as the poster and the speaker's photo under `extra`.
+
+In the terminal, `npm run refresh juy001` with the saved file's path does all of this. For each field that's different, it shows the archive's and Tome's versions and asks which to keep. Fields left empty in Tome, the identifiers and the photos stay as they are. It publishes only that item.
 
 ### In the terminal
 

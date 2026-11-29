@@ -66,6 +66,7 @@ img { max-width: 100%; display: block; }
 .wordmark { height: 34px; width: auto; max-width: 100%; fill: currentColor; }
 .wordmark .accent { fill: var(--orange); }
 header nav { display: flex; gap: 1.25rem; }
+.kebab { display: none; }
 header nav a { text-decoration: none; }
 header nav a:hover { text-decoration: underline; }
 .switch { display: flex; align-items: center; gap: 4px; }
@@ -177,6 +178,10 @@ footer .ticks { padding-block: 1rem .2rem; }
 .cite { border: 2px solid var(--line); padding: .8rem; font-size: .9rem; display: grid; gap: .4rem; }
 .cite span { font-weight: 800; color: var(--orange-ink); }
 .cite p { margin: 0; overflow-wrap: anywhere; }
+.cite p[data-style="bibtex"] { white-space: pre-wrap; font: .8rem/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.cite label { display: flex; align-items: center; gap: .6rem; }
+.cite select { font: 600 .85rem var(--text); padding: .2rem .3rem; border: 2px solid var(--line); background: var(--page); color: var(--ink); border-radius: 3px; }
+.cite-do { display: flex; align-items: center; gap: 1rem; font-weight: 700; }
 .copy { justify-self: start; font: 700 .85rem/1 var(--text); padding: .5rem .8rem; background: var(--ink); color: var(--page); border: 2px solid var(--ink); cursor: pointer; }
 .copy:hover { background: var(--page); color: var(--ink); }
 .recs { list-style: none; margin: 0; padding: 0; }
@@ -195,6 +200,8 @@ footer .ticks { padding-block: 1rem .2rem; }
 .view-side { grid-column: 1; grid-row: 1; display: grid; gap: 1rem; align-content: start; min-width: 0; }
 .with-face { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1.2rem; align-items: center; }
 .view-face { width: 6.5rem; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--page); }
+.spot { height: 15rem; border: 2px solid var(--line); background: var(--paper); }
+.pin.dot { width: 18px; height: 18px; }
 .view-credit { font-size: .8rem; margin: 0; }
 .view details { border-top: 2px solid var(--line); }
 .view summary { font: 800 1rem/1.2 var(--text); padding: .7rem 0; cursor: pointer; }
@@ -310,11 +317,37 @@ button.yt:hover::after, button.yt:focus-visible::after { border-left-color: #e85
 @media (max-width: 720px) {
   .two, .item, .view { grid-template-columns: 1fr; }
   .view-main, .view-side { grid-column: 1; grid-row: auto; }
+  .view-side { display: contents; }
+  .view-side > * { order: 1; }
+  .view-side > .pid { order: -1; }
   .fields div { grid-template-columns: 7rem minmax(0, 1fr); }
   .chead { grid-template-columns: 1fr; }
   .chead .project { font: 700 1.3rem/1.3 var(--text); margin: 1rem 0 .25rem; }
 .chead img { max-width: 20rem; }
   .bar { flex-wrap: wrap; }
+  /* phones: black header, menu behind the dots */
+  header.paper { background: #000 !important; color: #fdfbf7; border-bottom: 1px solid #555; }
+  header .bar { padding-block: .5rem; }
+  header .mark { color: #fdfbf7; width: 112px; overflow: hidden; }
+  /* bubble and /archives only, the words moved in beside the bubble */
+  header .wordmark g:first-child > :nth-child(-n+10) { display: none; }
+  header .wordmark g:last-child { transform: translateX(-212px); }
+  header a:hover { color: #ff7a45; }
+  header .wordmark { height: 32px; max-width: none; }
+  header .wordmark .accent { fill: #ff7a45; }
+  .kebab { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; background: none; border: 2px solid #fdfbf7; color: #fdfbf7; cursor: pointer; border-radius: 3px; }
+  .kebab svg { width: 5px; height: 20px; fill: currentColor; }
+  header :focus-visible { outline-color: #fdfbf7; }
+  header #menu, header .ticks { display: none; }
+  header.open #menu { display: flex; flex-direction: column; gap: 0; width: 100%; border-top: 2px solid #fdfbf7; }
+  header.open #menu > a { padding: .8rem 0; border-bottom: 1px solid #555; }
+  header.open #menu .switch { padding: .8rem 0; }
+  header.open .switch a, header.open .switch .on { border-color: #fdfbf7; }
+  header.open .switch .on { background: #fdfbf7; color: #000; }
+  header.open .switch a:hover { background: #fdfbf7; color: #000; }
+  header.open .ticks { display: flex; }
+  header.open .ticks a { background-image: linear-gradient(#c0623e, #c0623e); }
+  header.open .ticks .on { background-image: linear-gradient(#ff7a45, #ff7a45); }
   #atlas { height: 60vh; }
   .publist li { grid-template-columns: 1fr; gap: .25rem; }
 }

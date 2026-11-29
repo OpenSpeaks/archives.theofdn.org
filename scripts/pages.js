@@ -5,8 +5,11 @@ import { isoOf, plain, mediaUrl, posterUrl, peopleOf, QIDS, PROJECTS } from "./r
 import { personKey, languageKey } from "./data-strings.js";
 import { ROOT } from "./config.js";
 import { people, dateOf } from "./bibtex.js";
+import { citations } from "./cite.js";
 import { t, raw, lookup, page, getLang, LANGS, STRINGS, DATA, CLIENT } from "./strings.js";
 
+const PLACES = JSON.parse(readFileSync(join(ROOT, "data", "places.json"), "utf8"));
+const LEAFLET = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min";
 const LOGO = readFileSync(join(ROOT, "assets", "logo.svg"), "utf8").trim();
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -90,8 +93,11 @@ const role = (r) => {
 };
 const roles = (list) => list.map(role).join(", ");
 
+// Tome writes seconds, "6:18 min", "06 min 18 sec" or "1:02:05"
 function mins(s) {
-  const n = Math.round(Number(s));
+  const v = String(s || "");
+  const ms = /(\d+)\s*min\D+(\d+)\s*sec/i.exec(v);
+  const n = ms ? ms[1] * 60 + Number(ms[2]) : /:/.test(v) ? v.replace(/[^\d:]/g, "").split(":").reduce((t, x) => t * 60 + Number(x), 0) : Math.round(Number(v));
   if (!n) return "";
   return Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0");
 }
@@ -110,6 +116,15 @@ function fields(rows) {
 
 function citeBox(text) {
   return `<div class="cite"><span>${t("cite")}</span><p>${esc(text)}</p><button type="button" class="copy" data-cite="${esc(text)}">${t("copy")}</button></div>`;
+}
+
+const STYLES = [["chicago", "Chicago"], ["apa", "APA"], ["mla", "MLA"], ["bibtex", "BibTeX"]];
+
+function citeItem(it) {
+  const c = citations(it);
+  return `<div class="cite"><label><span>${t("cite")}</span> <select class="cite-style" aria-label="${t("citeStyle")}">${STYLES.map(([k, n]) => `<option value="${k}">${n}</option>`).join("")}</select></label>
+${STYLES.map(([k], i) => `<p data-style="${k}"${i ? " hidden" : ""}>${esc(c[k])}</p>`).join("")}
+<div class="cite-do"><button type="button" class="copy" data-cite="${esc(c.chicago)}">${t("copy")}</button><a href="${u(`${it.session.id}/${it.id}.bib`)}" download>${t("downloadBib")}</a></div></div>`;
 }
 
 // handle prefixes of the archives we deposit with
@@ -193,7 +208,8 @@ ${head}</head>
 <header class="paper">
   <div class="wrap bar">
     <a class="mark" href="${page("")}">${LOGO}</a>
-    <nav aria-label="${t("navMain")}">
+    <button type="button" class="kebab" aria-expanded="false" aria-controls="menu" aria-label="${t("navMenu")}"><svg viewBox="0 0 4 18" aria-hidden="true"><circle cx="2" cy="2" r="2"/><circle cx="2" cy="9" r="2"/><circle cx="2" cy="16" r="2"/></svg></button>
+    <nav id="menu" aria-label="${t("navMain")}">
       <a href="${page("")}#languages">${t("navLanguages")}</a>
       <a href="${page("data/")}">${t("navData")}</a>
       <a href="${page("publications/")}">${t("navPublications")}</a>
@@ -244,8 +260,8 @@ ${collections.map((c) => `<li><a href="${page(c.iso + "/")}"><span class="code">
 </ul></section>`;
   return shell({
     title: esc(site()), path: "", body, collections,
-    head: `<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">\n`,
-    script: `<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>\n<script>var places = ${JSON.stringify(places)};</script>\n`,
+    head: `<link rel="stylesheet" href="${LEAFLET}.css">\n`,
+    script: `<script src="${LEAFLET}.js"></script>\n<script>var places = ${JSON.stringify(places)};</script>\n`,
   });
 }
 
@@ -395,8 +411,6 @@ function itemParts(it) {
   const s = it.session;
   const c = s.collection;
   const name = plain(tm.title);
-  const year = (String(tm.date || tm.year).match(/\d{4}/) || [""])[0];
-  const cite = `${names(s.speakers)}${year ? ` (${year})` : ""}. ${name}. ${c.language} [${c.iso}]. ${site()}. ${arkUrl(it.id)}`;
   const ext = (tm.fileName?.split(".").pop() || tm.format || "").toLowerCase();
   const subtitleWhat = (x) => {
     const by = subtitlers(tm, x.language, c);
@@ -416,7 +430,7 @@ function itemParts(it) {
     picker: vs.length > 1 ? `<label class="textlang" hidden>${t("textIn")} <select>${vs.map((v) => `<option value="${v.code}"${v.code === now ? " selected" : ""}>${esc(versionName(v.code, c))}</option>`).join("")}</select></label>` : "",
     desc: tm.description ? `<p class="desc">${vs.length > 1 ? each("desc", "descLang") : esc(descOf(it))}</p>` : "",
     files: `<ul class="filelist">${files.map((f) => `<li><span class="fname">${esc(f.name)}</span><span class="fmeta">${f.what}</span>${pid(f.id)}<a class="get" href="${esc(f.href)}">${t("download")}</a></li>`).join("")}</ul>`,
-    cite: citeBox(cite),
+    cite: citeItem(it),
     metadata: `<a href="${u(`${s.id}/${it.id}.json`)}">${t("tomeRecord")}</a><br><a href="${u(`${s.id}/${it.id}.dc.xml`)}">${t("dublinCore")}</a>`,
   };
 }
@@ -464,6 +478,8 @@ export function itemPage(it, collections) {
   const lect = it.lect && it.lect !== c.lect ? lectLink(it.lect, lectName(it.lect)) : tm.dialect ? esc(varietyOf(tm.dialect)) : "";
   const face = s.portrait ? `<img class="view-face" src="${esc(s.portrait.src)}" alt="${esc(who(s.speakers[0]))}">` : "";
   const photo = s.portrait ? `<p class="view-credit">${t("creditsPhotoTop")} ${t("creditsPhoto", { of: esc(who(s.speakers[0])), by: esc(s.portrait.by.split(" / ").map(who).join(" / ")) })}</p>` : "";
+  const place = tm.recordingPlace || s.places[0] || "";
+  const spot = PLACES[place] && { ...PLACES[place], name: placeOf(place) };
   const body = `<div class="view-head"><div class="wrap${face ? " with-face" : ""}">${face}<div>
 <p class="crumbs"><a href="${page("")}#languages">${t("navLanguages")}</a> / <a href="${page(c.iso + "/")}">${esc(langOf(c))}</a> / <a href="${page(s.id + "/")}">${t("session", { n: s.n })}</a></p>
 <h1>${x.title}</h1>
@@ -495,10 +511,12 @@ ${fields([
   ["fieldMetadata", x.metadata],
 ])}
 </details>
+${spot ? `<div id="spot" class="spot" aria-label="${esc(t("mapOf", { place: spot.name }))}"></div>` : ""}
 ${photo}
 </div>
 </div>`;
-  return shell({ title: title(plain(titleOf(it)), langOf(c)), path: it.id + "/", body, collections, active: c.iso });
+  return shell({ title: title(plain(titleOf(it)), langOf(c)), path: it.id + "/", body, collections, active: c.iso,
+    ...(spot && { head: `<link rel="stylesheet" href="${LEAFLET}.css">\n`, script: `<script src="${LEAFLET}.js"></script>\n<script>var spot = ${JSON.stringify(spot)};</script>\n` }) });
 }
 
 export function sessionPage(s, collections) {
@@ -613,6 +631,7 @@ ${fields([
   ["dataTome", `<a href="${u("data/records.json")}">records.json</a>`],
   ["dataDublinCore", `<a href="${u("data/dublin-core.xml")}">dublin-core.xml</a>`],
   ["dataSpreadsheet", `<a href="${u("data/records.csv")}">records.csv</a>`],
+  ["dataBibtex", `<a href="${u("data/records.bib")}" download>records.bib</a>`],
   ["dataAuthority", `<a href="${u("data/authority.json")}">authority.json</a>`],
 ])}
 <p>${t("dataEach")}</p>

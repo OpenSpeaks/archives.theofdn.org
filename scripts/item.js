@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// npm run new, ia, stage, update, webm. See CONTRIBUTING, "Add a recording"
+// npm run new, ia, stage, update, refresh, webm. See CONTRIBUTING, "Add a recording"
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, copyFileSync, statSync } from "node:fs";
 import { join, basename, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
+import { createInterface } from "node:readline/promises";
 import { DATA_DIR, ROOT, arkUrl, ARK_NAAN, ARK_SHOULDER } from "./config.js";
 import { ITEM_ID, SESSION_DIR, isoOf, peopleOf, plain, projectsOf } from "./records.js";
 
@@ -293,6 +294,7 @@ async function update(id, rest) {
     if (rest.includes("all")) {
       // keep what the archive added
       for (const k of ["fileUrl", "firstPublishedUrl", "firstPublishedBy"]) if (!fresh[k] && t[k]) fresh[k] = t[k];
+      fresh.extra = { ...t.extra, ...fresh.extra };
       for (const i of t.identifiers || []) if (!(fresh.identifiers ||= []).some((x) => x.prop === i.prop)) fresh.identifiers.push(i);
       t = fresh;
       console.log(`Replaced the whole record with ${basename(from)}.`);
@@ -321,6 +323,59 @@ function webm(id) {
   if (run("ffmpeg", ["-hide_banner", "-i", join(d.dir, src), "-c:v", "libvpx-vp9", "-crf", "32", "-b:v", "0", "-row-mt", "1", "-c:a", "libopus", "-b:a", "128k", out])) console.log(`\n${out}`);
 }
 
+const blank = (v) => v == null || v === "" || (typeof v === "object" && !Object.keys(v).length);
+const shown = (v) => { const x = typeof v === "string" ? v : JSON.stringify(v); return x.length > 200 ? x.slice(0, 199) + "…" : x; };
+
+// npm run refresh kip002 <Tome save>: asks about each field that changed then publishes the item
+async function refresh(id, rest) {
+  const s = stored(id) || fail(`${id} isn't in the archive yet. Use npm run stage ${id}`);
+  const from = rest[0] || fail(`give the Tome file too, such as: npm run refresh ${id} ~/Desktop/${id}.json`);
+  if (!existsSync(from)) fail(`not found: ${from}`);
+  const old = readJSON(s.path);
+  const fresh = readJSON(from);
+  if (isoOf(fresh) && isoOf(fresh) !== s.iso) fail(`${from} is a ${isoOf(fresh)} record, not ${s.iso}`);
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  const yes = async (q) => /^y/i.test((await rl.question(q + " (y/n) ")).trim());
+  const t = { ...old };
+  const added = [], kept = [], asked = [];
+
+  // the archive's own identifiers and photos always stay
+  t.identifiers = [...(fresh.identifiers || [])];
+  for (const i of old.identifiers || []) if (!t.identifiers.some((x) => x.prop === i.prop)) t.identifiers.push(i);
+  t.extra = { ...old.extra, ...fresh.extra };
+
+  for (const k of Object.keys(fresh)) {
+    if (k === "identifiers" || k === "extra") continue;
+    if (k.startsWith("_")) { t[k] = fresh[k]; continue; }
+    const a = old[k], b = fresh[k];
+    if (JSON.stringify(a) === JSON.stringify(b)) continue;
+    if (blank(b)) { if (!blank(a)) kept.push(k); continue; }
+    if (blank(a)) { t[k] = b; added.push(k); continue; }
+    console.log(`\n${k}\n  osa:  ${shown(a)}\n  tome: ${shown(b)}`);
+    let pick = "";
+    while (pick !== "osa" && pick !== "tome") pick = (await rl.question("  Type osa to keep the archive's, or tome to take Tome's: ")).trim().toLowerCase();
+    t[k] = pick === "osa" ? a : b;
+    asked.push(`${k}: ${pick}`);
+  }
+  console.log("");
+  if (added.length) console.log("New from Tome: " + added.join(", "));
+  if (kept.length) console.log("Empty in Tome, kept from the archive: " + kept.join(", "));
+  if (asked.length) console.log("Your choices: " + asked.join("; "));
+
+  await refreshLinks(t, id);
+  writeJSON(s.path, t);
+  if (!check()) { rl.close(); fail(`\nNothing is published. Fix what's listed above and run this again.`); }
+  console.log(`\nTo look first, run npm run serve in another Terminal window: http://127.0.0.1:8765/${s.iso}-${s.session}/#${id}`);
+  if (!(await yes(`Publish ${id} now?`))) { rl.close(); return console.log(`Saved, not published. Run this again when ready.`); }
+  const rel = join("data", s.iso, s.session);
+  const ok = run("git", ["pull", "--rebase", "--autostash", "-q"], { cwd: ROOT }) && run("git", ["add", rel], { cwd: ROOT })
+    && run("git", ["commit", "-q", "-m", `${id} updated`, "--", rel], { cwd: ROOT }) && run("git", ["push", "-q"], { cwd: ROOT });
+  if (!ok) { rl.close(); fail("Publishing stopped. The message above says why."); }
+  console.log(`Published ${id}.`);
+  if (await yes("Update the Internet Archive item too?")) ia(id, ["update", "go"]);
+  rl.close();
+}
+
 const [cmd, id, ...rest] = process.argv.slice(2);
-const commands = { new: () => newItem(id, rest[0]), ia: () => ia(id, rest), stage: () => stage(id), update: () => update(id, rest), webm: () => webm(id) };
-(commands[cmd] || (() => fail("npm run new | ia | stage | update | webm")))();
+const commands = { new: () => newItem(id, rest[0]), ia: () => ia(id, rest), stage: () => stage(id), update: () => update(id, rest), refresh: () => refresh(id, rest), webm: () => webm(id) };
+(commands[cmd] || (() => fail("npm run new | ia | stage | update | refresh | webm")))();

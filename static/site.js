@@ -74,6 +74,16 @@ function drawMap() {
   });
 }
 
+// where one recording was made
+function drawSpot() {
+  var map = L.map("spot", { scrollWheelZoom: false, dragging: !L.Browser.mobile, zoomControl: true });
+  map.setView(spot.at, spot.zoom);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+  L.marker(spot.at, { title: spot.name, keyboard: false, icon: L.divIcon({ className: "", iconSize: [18, 18], html: '<div class="pin dot"></div>' }) }).addTo(map);
+}
+
 // CC button with one choice per subtitle track, inside the frame so it stays in full screen
 function ccMenu(v, frame, tracks) {
   var btn = document.createElement("button");
@@ -143,6 +153,12 @@ function copy(text, done, fallback) {
 }
 
 document.addEventListener("click", function (e) {
+  var k = e.target.closest(".kebab");
+  if (k) {
+    var open = k.getAttribute("aria-expanded") !== "true";
+    k.setAttribute("aria-expanded", String(open));
+    return document.querySelector("header").classList.toggle("open", open);
+  }
   var b = e.target.closest(".play");
   if (b) return play(b);
   var yt = e.target.closest(".yt");
@@ -170,7 +186,7 @@ document.addEventListener("click", function (e) {
     copy(cp.dataset.cite, function () {
       cp.textContent = STRINGS.copied;
     }, function () {
-      getSelection().selectAllChildren(cp.previousElementSibling);
+      getSelection().selectAllChildren(cp.closest(".cite").querySelector("p:not([hidden])"));
     });
   }
 });
@@ -249,6 +265,15 @@ function wordlist(box) {
 
 var sized;
 // title and description in another language
+document.querySelectorAll(".cite-style").forEach(function (sel) {
+  sel.addEventListener("change", function () {
+    var box = sel.closest(".cite"), cp = box.querySelector(".copy");
+    box.querySelectorAll("[data-style]").forEach(function (p) { p.hidden = p.getAttribute("data-style") !== sel.value; });
+    cp.dataset.cite = box.querySelector("[data-style=\"" + sel.value + "\"]").textContent;
+    cp.textContent = STRINGS.copy;
+  });
+});
+
 document.querySelectorAll(".textlang").forEach(function (label) {
   var item = label.closest(".item");
   label.hidden = false;
@@ -264,5 +289,6 @@ window.addEventListener("resize", function () {
 });
 
 if (window.places) drawMap();
+if (window.spot) drawSpot();
 document.querySelectorAll(".words").forEach(wordlist);
 texture();

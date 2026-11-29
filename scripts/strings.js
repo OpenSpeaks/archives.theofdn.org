@@ -32,4 +32,4 @@ export const raw = (key, vars = {}) => fill(lookup(key), vars);
 export const t = (key, vars = {}) => fill(esc(lookup(key)), vars);
 
 // names of strings site.js uses
-export const CLIENT = ["subtitles", "subtitlesOff", "linkCopied", "copied", "play", "playWord", "copyLink", "wordsShown", "wordsNone", "wordsFailed"];
+export const CLIENT = ["subtitles", "subtitlesOff", "linkCopied", "copy", "copied", "play", "playWord", "copyLink", "wordsShown", "wordsNone", "wordsFailed"];

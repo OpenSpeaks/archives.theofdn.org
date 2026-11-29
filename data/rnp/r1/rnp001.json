@@ -2,32 +2,38 @@
   "_version": "1.7",
   "fileName": "OpenSpeaks-rnp-Bimla-Badwal K.S. Badwal-Nostalgic Past.webm",
   "fileType": "video",
-  "fileUrl": "",
+  "fileUrl": "https://archive.org/download/osa-rnp001/rnp001.mp4",
   "format": "WebM",
   "duration": "378",
-  "title": "Nostalgic past",
-  "description": "Bimla Badwal and K.S. Badwal, a married couple who speak the Marcha dialect of Rongpo, talk in Marcha about the past in each other's home towns. Subhashish Panigrahi interviewed them in 2019 for his 2021 documentary MarginalizedAadhaar. Panigrahi edited unused or trimmed footage from the film and published it under the OpenSpeaks Archives project in 2025. Hindi subtitles are by Kimmi Pal, a Rongpo speaker and OpenSpeaks Fellow, with advice from Bhawani Pal and edits by Panigrahi, and the English translation is by Panigrahi.",
+  "title": "Conversation between Marcha-Rongpo speakers, Bimla and K.S. Badwal",
+  "description": "Bimla Badwal and K.S. Badwal, a married couple who speak the Marcha dialect of Rongpo, talk in Marcha about the past in each other's hometowns. Subhashish Panigrahi interviewed them in 2019 for his 2021 documentary MarginalizedAadhaar. Panigrahi edited unused or trimmed footage from the film and published it under the OpenSpeaks Archives project in 2025. Hindi subtitles are by Kimmi Pal, a Rongpo speaker and OpenSpeaks Fellow, with advice from Bhawani Pal and edits by Panigrahi, and the English translation is by Panigrahi.",
   "year": "",
-  "date": "",
-  "projectName": "MarginalizedAadhaar",
+  "date": "2025-12-03",
+  "projectName": "OpenSpeaks Archives",
   "language": "Rongpo",
   "languageISO": "rnp",
   "dialect": "Marcha",
-  "recordingPlace": "Chamoli district, Uttarakhand, India",
+  "recordingPlace": "Dehradun",
   "country": "India",
   "recordist": "",
   "interviewees": [
     {
-      "fullName": "K.S. Badwal",
-      "role": "Speaker"
-    },
-    {
       "fullName": "Bimla Badwal",
-      "role": "Speaker"
+      "wikidataQid": "",
+      "username": "",
+      "creatorName": "Bimla Badwal",
+      "gender": "female",
+      "role": "Participant",
+      "genderFromWikidata": true
     },
     {
-      "fullName": "Subhashish Panigrahi",
-      "role": "Interviewer, Copyright"
+      "fullName": "K.S. Badwal",
+      "wikidataQid": "",
+      "username": "",
+      "creatorName": "K.S. Badwal",
+      "gender": "male",
+      "role": "Participant",
+      "genderFromWikidata": true
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -39,9 +45,9 @@
       "value": "osa-rnp001"
     }
   ],
-  "firstPublishedTitle": "Nostalgic Past",
+  "firstPublishedTitle": "Nostalgic past",
   "firstPublishedBy": "OpenSpeaks Archives",
-  "firstPublishedByUrl": "https://theofdn.org/openspeaks/",
+  "firstPublishedByUrl": "https://archives.theofdn.org",
   "extra": {
     "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/OpenSpeaks-rnp-Bimla-Badwal_K.S._Badwal-Nostalgic_Past.webm/500px-OpenSpeaks-rnp-Bimla-Badwal_K.S._Badwal-Nostalgic_Past.webm.jpg",
     "portrait": {
@@ -50,11 +56,180 @@
     }
   },
   "subtitleLanguage": "hi",
-  "subtitlePageUrl": "https://commons.wikimedia.org/wiki/TimedText%3AOpenSpeaks-rnp-Bimla-Badwal_K.S._Badwal-Nostalgic_Past.webm.hi.srt",
+  "subtitlePageUrl": "https://commons.wikimedia.org/wiki/TimedText:OpenSpeaks-rnp-Bimla-Badwal_K.S._Badwal-Nostalgic_Past.webm.hi.srt",
   "additionalSubtitles": [],
   "subtitleCreators": "Kimmi Pal (subtitler)",
   "subtitleEditorsReviewers": "Kimmi Pal (reviewer), Bhawani Pal (advisor), Subhashish Panigrahi (editor)",
   "timedTextAuthors": {
     "TimedText:OpenSpeaks-rnp-Bimla-Badwal K.S. Badwal-Nostalgic Past.webm.hi.srt": "Psubhashish"
-  }
+  },
+  "_exportedAt": "2026-11-29T08:22:10.358Z",
+  "sourceType": "commons",
+  "sourceIdentifier": "OpenSpeaks-rnp-Bimla-Badwal K.S. Badwal-Nostalgic Past.webm",
+  "commonsChecked": "OpenSpeaks-rnp-Bimla-Badwal K.S. Badwal-Nostalgic Past.webm",
+  "color": "Color",
+  "sound": "Stereo",
+  "isOpenSpeaks": true,
+  "extraTitles": [
+    {
+      "langCode": "hi",
+      "text": "मार्चा-रोंगपो वक्ताओं, बिमला और के. एस. बडवाल के बीच बातचीत"
+    }
+  ],
+  "primaryDescLang": "en",
+  "extraDescriptions": [
+    {
+      "langCode": "hi",
+      "text": "बिमला बडवाल और के. एस. बडवाल, एक दंपति जो रोंगपो की मार्छा बोली बोलते हैं, मार्छा में एक-दूसरे के शहरों में अतीत के बारे में बात कर रहे हैं । शुभाशीष पाणिग्राही ने 2019 में अपनी 2021 की वृत्तचित्र मार्जिनलाइज्ड आधार के लिए उनका साक्षात्कार लिया था । पाणिग्राही ने फिल्म के अप्रयुक्त या छँटाई किए गए फुटेज को संपादित किया और इसे 2025 में ओपनस्पीक्स आर्काइव्स परियोजना के तहत प्रकाशित किया । हिंदी उपशीर्षक किम्मी पाल, एक रोंगपो वक्ता और ओपनस्पीक्स फेलो द्वारा, भवानी पाल की सलाह के साथ और पाणिग्राही द्वारा संपादित किए गए हैं, और अंग्रेजी अनुवाद पाणिग्राही के द्वारा किया गया है ।"
+    }
+  ],
+  "dialectNames": "Marcha",
+  "producer": "Subhashish Panigrahi",
+  "director": "Subhashish Panigrahi",
+  "cinematographer": "Subhashish Panigrahi",
+  "editor": "Subhashish Panigrahi",
+  "genre": "interview",
+  "topic": "language documentation, oral history, Rongpo language, Rongpa people",
+  "releaseDate": "2025-12-03",
+  "doi": "10.5240/5F6D-2953-862E-22B5-5DBD-2",
+  "imdb": "tt14546228",
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "frameworkEnabled": true,
+  "frameworkParams": {
+    "p1": false,
+    "p2": false,
+    "p3": false
+  },
+  "source": "{{own}}; [https://pad.ma/VBK/info Conversation between Marcha-Rongpo speakers, Bimla and K.S. Badwal] (OpenSpeaks Archives)",
+  "categories": "Files uploaded from OpenSpeaks Archives in 2025\nMedia related to WMF grant ID G-GS-2502-18088\nRongpo language\nRongpa people\nMarginalizedAadhaar (2021 film)\nBimla Badwal\nSubhashish Panigrahi\nK.S. Badwal",
+  "metadataBy": [
+    "[[User:Psubhashish]] (metadata editor)",
+    "[[User:Psubhashish|Subhashish Panigrahi]] (metadata editor)"
+  ],
+  "wikidataReview": false,
+  "people": [
+    {
+      "name": "Bimla Badwal",
+      "username": "",
+      "wikidataQid": "",
+      "creatorName": "Bimla Badwal",
+      "gender": "female",
+      "genderFromWikidata": true,
+      "roles": [
+        "credited",
+        "interviewee"
+      ]
+    },
+    {
+      "name": "K.S. Badwal",
+      "username": "",
+      "wikidataQid": "",
+      "creatorName": "K.S. Badwal",
+      "gender": "male",
+      "genderFromWikidata": true,
+      "roles": [
+        "credited",
+        "interviewee"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "Subhashish Panigrahi",
+      "gender": "male",
+      "genderFromWikidata": true,
+      "roles": [
+        "copyright",
+        "interviewer",
+        "director",
+        "producer",
+        "cinematographer",
+        "editor"
+      ]
+    },
+    {
+      "name": "Kimmi Pal",
+      "username": "",
+      "wikidataQid": "Q139416012",
+      "creatorName": "",
+      "gender": "female",
+      "genderFromWikidata": true,
+      "roles": [
+        "reviewer"
+      ]
+    },
+    {
+      "name": "Bhawani Pal",
+      "username": "",
+      "wikidataQid": "Q139416084",
+      "creatorName": "",
+      "gender": "female",
+      "genderFromWikidata": true,
+      "roles": [
+        "reviewer"
+      ]
+    }
+  ],
+  "describer": {
+    "name": "",
+    "wikidataQid": "",
+    "username": "Psubhashish"
+  },
+  "peopleConsent": false,
+  "oralHistory": {
+    "enabled": true,
+    "dialectDetails": "",
+    "recordingContext": "field_recording",
+    "recordingEquipment": "Lavalier microphone, DSLR camera",
+    "interviewer": "Subhashish Panigrahi",
+    "recorder": "",
+    "consentType": "verbal",
+    "consentInformed": true,
+    "consentRevocable": false,
+    "sensitiveContent": false,
+    "sensitiveContentNotes": "",
+    "consentRecordLocation": "Dehradun",
+    "communityReviewed": true,
+    "communityReviewDate": "2025-11-24",
+    "communityReviewNotes": "The review was conducted by Kimmi Pal in 2025 with advisory support from her mother, Bhawani Pal—both native Rongpo speakers and belonging to two generations. They listened to the recordings and subtitled them in Hindi. Tense usage raised some disagreement, later resolved through comparison with Hindi forms (target subtitle language). Minor dialectal differences occasionally hindered comprehension; these instances were marked. Bhawani, whose maternal family is from the speakers’ region, identified several dialect-specific words. Some audio sections had minor technical issues. Certain weaving-related terms lacked direct Hindi equivalents, reflecting localised cultural vocabulary.",
+    "communityReviewers": "Kimmi Pal, Bhawani Pal",
+    "transcriptAvailable": false,
+    "transcriptLanguages": "",
+    "transcriptWriter": "",
+    "transcriptEditor": "",
+    "transcriptDate": "",
+    "transcriptLink": "",
+    "additionalTranscripts": []
+  },
+  "wikidata": {
+    "item": "Q142329183",
+    "matches": {
+      "language:Rongpo language": "Q7365672",
+      "place:Dehradun": "Q199528",
+      "topic:language documentation": "Q1133221",
+      "topic:oral history": "Q558929",
+      "topic:Rongpo language": "Q7365672",
+      "topic:Rongpa people": "Q7365671",
+      "genre:interview": "Q178651",
+      "equipment:Lavalier microphone": "Q3312047",
+      "equipment:DSLR camera": "Q196342",
+      "project:OpenSpeaks Archives": "Q131755825",
+      "person:Subhashish Panigrahi": "Q28469412",
+      "person:Kimmi Pal": "Q139416012",
+      "person:Bhawani Pal": "Q139416084"
+    },
+    "descriptions": {},
+    "replace": {},
+    "remove": {},
+    "searched": true
+  },
+  "firstPublishedUrl": "https://archives.theofdn.org/rnp001/"
 }

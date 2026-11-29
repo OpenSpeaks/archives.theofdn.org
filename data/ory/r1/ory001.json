@@ -1,68 +1,209 @@
 {
- "_version": "1.7",
- "fileName": "OpenSpeaks-Ory-Balesoria-Musamoni Panigrahi-Matha Khanka Gita.webm",
- "fileType": "video",
- "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/OpenSpeaks-Ory-Balesoria-Musamoni_Panigrahi-Matha_Khanka_Gita.webm",
- "format": "WebM",
- "duration": "100",
- "title": "Matha Khanka gita",
- "description": "The late Musamoni Panigrahi sings \"Mathā Khaṅkā Bāhunā\" (\"ମଥା ଖଙ୍କା ବାହୁନା\"), a bahuna wedding song in the Baleswari dialect of Odia. Subhashish Panigrahi recorded her in Balasore, Odisha, India, in 2014, while making his 2022 documentary Nani Ma. The footage wasn't used in the film, and it was edited and published under the ବାଲେସରିଆ (Balesoria) project in 2024–2025. Odia and English subtitles are by Subhashish Panigrahi.",
- "year": "2014",
- "date": "2014-01-12",
- "projectName": "Balesoria, Nani Ma",
- "language": "Odia",
- "languageISO": "ory",
- "dialect": "Baleswari",
- "recordingPlace": "Balasore (Baleshwar), Odisha, India",
- "country": "India",
- "recordist": "Subhashish Panigrahi",
- "interviewees": [
-  {
-   "fullName": "Musamoni Panigrahi",
-   "wikidataQid": "Q116919174",
-   "role": "Speaker, Singer"
-  }
- ],
- "license": "cc-by-sa-4.0",
- "onCommons": true,
- "identifiers": [],
- "firstPublishedTitle": "Matha Khanka Gita",
- "firstPublishedBy": "OpenSpeaks Archives",
- "firstPublishedByUrl": "https://theofdn.org/openspeaks/",
- "extra": {
-  "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/OpenSpeaks-Ory-Balesoria-Musamoni_Panigrahi-Matha_Khanka_Gita.webm/500px-OpenSpeaks-Ory-Balesoria-Musamoni_Panigrahi-Matha_Khanka_Gita.webm.jpg"
- },
- "subtitleLanguage": "or",
- "subtitlePageUrl": "https://commons.wikimedia.org/wiki/TimedText%3AOpenSpeaks-Ory-Balesoria-Musamoni_Panigrahi-Matha_Khanka_Gita.webm.or.srt",
- "additionalSubtitles": [],
- "subtitleCreators": "",
- "timedTextAuthors": {
-  "TimedText:OpenSpeaks-Ory-Balesoria-Musamoni Panigrahi-Matha Khanka Gita.webm.or.srt": "Psubhashish"
- },
- "people": [
-  {
-   "name": "Musamoni Panigrahi",
-   "wikidataQid": "Q116919174",
-   "roles": [
-    "speaker",
-    "singer"
-   ]
+  "_version": "1.7",
+  "fileName": "OpenSpeaks-Ory-Balesoria-Musamoni Panigrahi-Matha Khanka Gita.webm",
+  "fileType": "video",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/OpenSpeaks-Ory-Balesoria-Musamoni_Panigrahi-Matha_Khanka_Gita.webm",
+  "format": "WebM",
+  "duration": "100",
+  "title": "Matha Khanka gita",
+  "description": "The late Musamoni Panigrahi sings \"Mathā Khaṅkā Bāhunā\" (\"ମଥା ଖଙ୍କା ବାହୁନା\"), a bahuna wedding song in the Baleswari dialect of Odia. Subhashish Panigrahi recorded her in Balasore, Odisha, India, in 2014, while making his 2022 documentary Nani Ma. The footage wasn't used in the film, and it was edited and published under the ବାଲେସରିଆ (Balesoria) project in 2024–2025. Odia and English subtitles are by Subhashish Panigrahi.",
+  "year": "2014",
+  "date": "2014-01-12",
+  "projectName": "Balesoria, Nani Ma",
+  "language": "Odia",
+  "languageISO": "ory",
+  "dialect": "Baleswari Odia",
+  "recordingPlace": "Balasore (Baleshwar), Odisha, India",
+  "country": "India",
+  "recordist": "Subhashish Panigrahi",
+  "interviewees": [
+    {
+      "fullName": "Musamoni Panigrahi (interviewee)",
+      "username": "",
+      "wikidataQid": "Q116919174",
+      "creatorName": "Musamoni Panigrahi",
+      "gender": "female",
+      "genderFromWikidata": true,
+      "role": "Speaker, Interviewee"
+    }
+  ],
+  "license": "cc-by-sa-4.0",
+  "onCommons": true,
+  "identifiers": [
+    {
+      "prop": "P8091",
+      "label": "Archival Resource Key",
+      "url": "https://n2t.net/$1",
+      "value": "ark:15056/osa-ory001"
+    }
+  ],
+  "firstPublishedTitle": "Matha Khanka gita",
+  "firstPublishedBy": "OpenSpeaks Archives",
+  "firstPublishedByUrl": "https://archives.theofdn.org/",
+  "extra": {
+    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/OpenSpeaks-Ory-Balesoria-Musamoni_Panigrahi-Matha_Khanka_Gita.webm/500px-OpenSpeaks-Ory-Balesoria-Musamoni_Panigrahi-Matha_Khanka_Gita.webm.jpg"
   },
-  {
-   "name": "Subhashish Panigrahi",
-   "wikidataQid": "Q28469412",
-   "roles": [
-    "recordist",
-    "copyright holder"
-   ]
-  }
- ],
- "copyrightHolders": [
-  {
-   "displayName": "Subhashish Panigrahi",
-   "creatorName": "Subhashish Panigrahi",
-   "wikidataQid": "Q28469412",
-   "username": ""
-  }
- ]
+  "subtitleLanguage": "or",
+  "subtitlePageUrl": "https://commons.wikimedia.org/wiki/TimedText%3AOpenSpeaks-Ory-Balesoria-Musamoni_Panigrahi-Matha_Khanka_Gita.webm.or.srt",
+  "additionalSubtitles": [],
+  "subtitleCreators": "Subhashish Panigrahi (subtitler)",
+  "timedTextAuthors": {
+    "TimedText:OpenSpeaks-Ory-Balesoria-Musamoni Panigrahi-Matha Khanka Gita.webm.or.srt": "Psubhashish"
+  },
+  "people": [
+    {
+      "name": "Musamoni Panigrahi (interviewee)",
+      "username": "",
+      "wikidataQid": "Q116919174",
+      "creatorName": "Musamoni Panigrahi",
+      "gender": "female",
+      "genderFromWikidata": true,
+      "roles": [
+        "credited",
+        "speaker",
+        "interviewee"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "Psubhashish",
+      "wikidataQid": "Q28469412",
+      "creatorName": "Subhashish Panigrahi",
+      "gender": "male",
+      "genderFromWikidata": true,
+      "roles": [
+        "documenter",
+        "archivist",
+        "copyright",
+        "interviewer",
+        "reviewer",
+        "director",
+        "producer",
+        "writer",
+        "cinematographer",
+        "editor"
+      ]
+    },
+    {
+      "name": "Laxmikanta Tripathy",
+      "username": "",
+      "wikidataQid": "Q107159196",
+      "creatorName": "",
+      "gender": "male",
+      "genderFromWikidata": true,
+      "roles": [
+        "reviewer"
+      ]
+    },
+    {
+      "name": "Anindita Sahoo",
+      "username": "",
+      "wikidataQid": "Q113383287",
+      "creatorName": "",
+      "gender": "female",
+      "genderFromWikidata": true,
+      "roles": [
+        "reviewer"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "Psubhashish",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412",
+      "creatorFrom": "Q28469412",
+      "lookedUp": "Psubhashish"
+    }
+  ],
+  "_exportedAt": "2026-11-29T11:39:19.291Z",
+  "sourceType": "commons",
+  "sourceIdentifier": "OpenSpeaks-Ory-Balesoria-Musamoni Panigrahi-Matha Khanka Gita.webm",
+  "commonsChecked": "OpenSpeaks-Ory-Balesoria-Musamoni Panigrahi-Matha Khanka Gita.webm",
+  "color": "Color",
+  "sound": "Stereo",
+  "isOpenSpeaks": true,
+  "primaryDescLang": "en",
+  "dialectNames": "Balesoria",
+  "producer": "Subhashish Panigrahi",
+  "director": "Subhashish Panigrahi",
+  "writer": "Subhashish Panigrahi",
+  "cinematographer": "Subhashish Panigrahi",
+  "editor": "Subhashish Panigrahi",
+  "genre": "interview",
+  "topic": "language documentation, oral history, Baleswari Odia, Nani Ma",
+  "releaseDate": "2025-01-14",
+  "doi": "10.5240/EC35-88D4-F77D-4284-3302-5",
+  "frameworkEnabled": true,
+  "frameworkParams": {
+    "p1": true,
+    "p2": true,
+    "p3": true
+  },
+  "source": "{{own}}",
+  "categories": "Uploaded with video2commons\nBalesoria\nFiles uploaded from OpenSpeaks Archives in 2025\nNani_Ma_(2022_film)\nOdia language\nSubhashish Panigrahi\nMusamoni Panigrahi (interviewee)",
+  "wikidataReview": true,
+  "describer": {
+    "name": "",
+    "wikidataQid": "",
+    "username": "Psubhashish"
+  },
+  "peopleConsent": true,
+  "oralHistory": {
+    "enabled": true,
+    "dialectDetails": "",
+    "recordingContext": "field_recording",
+    "recordingEquipment": "Lavalier microphone, DSLR camera",
+    "interviewer": "Subhashish Panigrahi",
+    "recorder": "",
+    "consentType": "verbal",
+    "consentInformed": true,
+    "consentRevocable": false,
+    "sensitiveContent": false,
+    "sensitiveContentNotes": "",
+    "consentRecordLocation": "",
+    "communityReviewed": true,
+    "communityReviewDate": "2015-01-14",
+    "communityReviewNotes": "This interview predates and helped lay the foundation for OpenSpeaks. It is part of several interviews between 2014 and 2015 that collectively contributed to the 2022 documentary film, Nani Ma. Subhashish Panigrahi first reviewed the interview in 2015, and Anindita Sahoo and Laxmikanta Tripathy later reviewed it during 2021-2022 during the production of Nani Ma.",
+    "communityReviewers": "Subhashish Panigrahi, Laxmikanta Tripathy, Anindita Sahoo",
+    "transcriptAvailable": false,
+    "transcriptLanguages": "",
+    "transcriptWriter": "",
+    "transcriptEditor": "",
+    "transcriptDate": "",
+    "transcriptLink": "",
+    "additionalTranscripts": []
+  },
+  "wikidata": {
+    "item": "Q142331046",
+    "matches": {
+      "person:Musamoni Panigrahi": "Q116919174",
+      "language:Baleswari Odia": "Q4850727",
+      "place:Balasore": "Q641098",
+      "project:Balesoria": "Q131855835",
+      "genre:interview": "Q178651",
+      "topic:language documentation": "Q1133221",
+      "topic:oral history": "Q558929",
+      "topic:Baleswari Odia": "Q4850727",
+      "topic:Nani Ma": "Q130366106",
+      "language:Odia": "Q33810",
+      "equipment:Lavalier microphone": "Q3312047",
+      "equipment:DSLR camera": "Q196342",
+      "project:OpenSpeaks Archives": "Q131755825",
+      "person:Musamoni Panigrahi (interviewee)": "Q116919174",
+      "person:Subhashish Panigrahi": "Q28469412",
+      "person:Laxmikanta Tripathy": "Q107159196",
+      "person:Anindita Sahoo": "Q113383287"
+    },
+    "descriptions": {
+      "recording": "oral history interview in Balesoria Odia on wedding song"
+    },
+    "replace": {},
+    "remove": {},
+    "searched": true
+  },
+  "sourceFromHolders": false,
+  "isFilm": true,
+  "firstPublishedUrl": "https://archives.theofdn.org/ory001/"
 }

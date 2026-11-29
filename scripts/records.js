@@ -90,6 +90,8 @@ export function load(dataDir) {
         const path = join(base, dir, name);
         const tome = read(path, errors);
         if (!tome) continue;
+        // Tome can write "Baleswari Odia" for the Baleswari variety of Odia
+        if (tome.dialect?.endsWith(" " + col.language)) tome.dialect = tome.dialect.slice(0, -col.language.length - 1);
         const item = { id, n: Number(im[2]), session, tome, raw: readFileSync(path, "utf8"), path: `${iso}/${dir}/${name}` };
         item.subtitles = subs.filter((s) => s[1] === id).map((s) => ({ language: s[2], file: s[0], text: readFileSync(join(base, dir, s[0]), "utf8") }));
         session.items.push(item);

@@ -326,6 +326,10 @@ function webm(id) {
   if (run("ffmpeg", ["-hide_banner", "-i", join(d.dir, src), "-c:v", "libvpx-vp9", "-crf", "32", "-b:v", "0", "-row-mt", "1", "-c:a", "libopus", "-b:a", "128k", out])) console.log(`\n${out}`);
 }
 
+const sameLanguage = (a, b) => {
+  const name = (x) => { try { return new Intl.DisplayNames(["en"], { type: "language", fallback: "none" }).of(x); } catch { return undefined; } };
+  return typeof a === "string" && typeof b === "string" && (name(a) === b || name(b) === a);
+};
 const blank = (v) => v == null || v === "" || (typeof v === "object" && !Object.keys(v).length);
 const shown = (v) => { const x = typeof v === "string" ? v : JSON.stringify(v); return x.length > 200 ? x.slice(0, 199) + "…" : x; };
 
@@ -355,9 +359,14 @@ async function refresh(id, rest) {
     if (JSON.stringify(a) === JSON.stringify(b)) continue;
     if (blank(b)) { if (!blank(a)) kept.push(k); continue; }
     if (blank(a)) { t[k] = b; added.push(k); continue; }
+    // "or" and "Odia" are the same subtitle language
+    if (sameLanguage(a, b)) { kept.push(k); continue; }
     console.log(`\n${k}\n  osa:  ${shown(a)}\n  tome: ${shown(b)}`);
     let pick = "";
-    while (pick !== "osa" && pick !== "tome") pick = (await rl.question("  Type osa to keep the archive's, or tome to take Tome's: ")).trim().toLowerCase();
+    while (!pick) {
+      const x = (await rl.question("  Press Return to keep osa, or type t for tome: ")).trim().toLowerCase();
+      pick = ["", "o", "osa"].includes(x) ? "osa" : ["t", "tome"].includes(x) ? "tome" : "";
+    }
     t[k] = pick === "osa" ? a : b;
     asked.push(`${k}: ${pick}`);
   }

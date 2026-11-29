@@ -427,7 +427,7 @@ function itemSection(it) {
   const c = s.collection;
   const x = itemParts(it);
   return `<article class="item" id="${it.id}"><div class="item-play">${player(it)}</div>
-<div class="item-meta"><h3>${x.title}</h3>
+<div class="item-meta"><h3><a href="${page(it.id + "/")}">${x.title}</a></h3>
 ${x.picker}
 ${pid(it.id)}
 ${fields([

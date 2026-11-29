@@ -9,7 +9,7 @@ import { dublinCore } from "./dublin-core.js";
 import { createHash } from "node:crypto";
 import { LANGS, setLang, prefix } from "./strings.js";
 import { loadAuthorities, linkRecords } from "./authority.js";
-import { setPersonOf, personPage, languagePage, home, collectionPage, sessionPage, wordlistPage, aboutPage, dataPage, arkPage, publicationsPage, postPage, feed, csvRows, langOf, PUB_SECTIONS } from "./pages.js";
+import { setPersonOf, personPage, languagePage, home, collectionPage, sessionPage, itemPage, wordlistPage, aboutPage, dataPage, arkPage, publicationsPage, postPage, feed, csvRows, langOf, PUB_SECTIONS } from "./pages.js";
 import { loadPosts } from "./posts.js";
 import { loadBib } from "./bibtex.js";
 import { dataStrings } from "./data-strings.js";
@@ -71,6 +71,7 @@ for (const lang of LANGS) {
     write(`${at}${c.iso}/index.html`, collectionPage(c, collections));
     for (const w of c.wordlists) write(`${at}${w.id}/index.html`, wordlistPage(w, collections));
     for (const s of c.sessions) write(`${at}${s.id}/index.html`, sessionPage(s, collections));
+    for (const s of c.sessions) for (const it of s.items) write(`${at}${it.id}/index.html`, itemPage(it, collections));
   }
 }
 setLang("en");

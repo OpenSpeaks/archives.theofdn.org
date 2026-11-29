@@ -389,7 +389,8 @@ function subtitlers(tm, language, c) {
 const differs = (value, session) => (value && value !== session ? esc(value) : "");
 const samePeople = (a, b) => JSON.stringify(a.map((p) => [p.name, [...p.roles].sort()])) === JSON.stringify(b.map((p) => [p.name, [...p.roles].sort()]));
 
-function itemSection(it) {
+// the parts an item shows on its session's page and on its own page
+function itemParts(it) {
   const tm = it.tome;
   const s = it.session;
   const c = s.collection;
@@ -409,14 +410,29 @@ function itemSection(it) {
   const vs = versions(it);
   const now = vs.some((v) => v.code === getLang() && (v.titleLang === v.code || v.descLang === v.code)) ? getLang() : "en";
   const each = (field, lang) => vs.map((v) => `<span lang="${v[lang]}" data-v="${v.code}"${v.code === now ? "" : " hidden"}>${esc(v[field])}</span>`).join("");
-  const picker = vs.length > 1 ? `<label class="textlang" hidden>${t("textIn")} <select>${vs.map((v) => `<option value="${v.code}"${v.code === now ? " selected" : ""}>${esc(versionName(v.code, c))}</option>`).join("")}</select></label>` : "";
+  return {
+    name,
+    title: vs.length > 1 ? each("title", "titleLang") : esc(titleOf(it)),
+    picker: vs.length > 1 ? `<label class="textlang" hidden>${t("textIn")} <select>${vs.map((v) => `<option value="${v.code}"${v.code === now ? " selected" : ""}>${esc(versionName(v.code, c))}</option>`).join("")}</select></label>` : "",
+    desc: tm.description ? `<p class="desc">${vs.length > 1 ? each("desc", "descLang") : esc(descOf(it))}</p>` : "",
+    files: `<ul class="filelist">${files.map((f) => `<li><span class="fname">${esc(f.name)}</span><span class="fmeta">${f.what}</span>${pid(f.id)}<a class="get" href="${esc(f.href)}">${t("download")}</a></li>`).join("")}</ul>`,
+    cite: citeBox(cite),
+    metadata: `<a href="${u(`${s.id}/${it.id}.json`)}">${t("tomeRecord")}</a><br><a href="${u(`${s.id}/${it.id}.dc.xml`)}">${t("dublinCore")}</a>`,
+  };
+}
+
+function itemSection(it) {
+  const tm = it.tome;
+  const s = it.session;
+  const c = s.collection;
+  const x = itemParts(it);
   return `<article class="item" id="${it.id}"><div class="item-play">${player(it)}</div>
-<div class="item-meta"><h3>${vs.length > 1 ? each("title", "titleLang") : esc(titleOf(it))}</h3>
-${picker}
+<div class="item-meta"><h3>${x.title}</h3>
+${x.picker}
 ${pid(it.id)}
 ${fields([
   ["fieldPartOf", `${t("session", { n: s.n })}, <code>${esc(arkName(s.id))}</code>`],
-  ["fieldOtherTitles", [...(tm.extraTitles || []).filter((e) => e.langCode === c.iso).map((e) => e.text), ...(titleOf(it) !== name ? [name] : [])].map(esc).join("<br>")],
+  ["fieldOtherTitles", [...(tm.extraTitles || []).filter((e) => e.langCode === c.iso).map((e) => e.text), ...(titleOf(it) !== x.name ? [x.name] : [])].map(esc).join("<br>")],
   ["fieldLanguage", isoOf(tm) && isoOf(tm) !== c.iso ? `${esc(tm.language)} (${esc(isoOf(tm))})` : ""],
   ["fieldVariety", [tm.dialect !== s.variety ? esc(varietyOf(tm.dialect || "")) : "", tm.dialectNames && t("alsoCalled", { names: esc(tm.dialectNames) })].filter(Boolean).join(", ")],
   ["fieldPeople", samePeople(peopleOf(tm), s.people) ? "" : withRoles(peopleOf(tm))],
@@ -429,13 +445,60 @@ ${fields([
   ["fieldLength", mins(tm.duration)],
   ["fieldLicence", esc(LICENCE[tm.license] || tm.license)],
   ["fieldDeposited", deposits(it)],
-  ["fieldMetadata", `<a href="${u(`${s.id}/${it.id}.json`)}">${t("tomeRecord")}</a><br><a href="${u(`${s.id}/${it.id}.dc.xml`)}">${t("dublinCore")}</a>`],
+  ["fieldMetadata", x.metadata],
 ])}
-${tm.description ? `<p class="desc">${vs.length > 1 ? each("desc", "descLang") : esc(descOf(it))}</p>` : ""}
+${x.desc}
 <h4>${t("files")}</h4>
-<ul class="filelist">${files.map((f) => `<li><span class="fname">${esc(f.name)}</span><span class="fmeta">${f.what}</span>${pid(f.id)}<a class="get" href="${esc(f.href)}">${t("download")}</a></li>`).join("")}</ul>
-${citeBox(cite)}
+${x.files}
+${x.cite}
 </div></article>`;
+}
+
+// one recording on its own: who and what in the band, the record beside the player
+export function itemPage(it, collections) {
+  const tm = it.tome;
+  const s = it.session;
+  const c = s.collection;
+  const x = itemParts(it);
+  const speakers = peopleOf(tm).filter((p) => p.roles.some((r) => /speak|sing|narrat|interviewee/i.test(r)));
+  const lect = it.lect && it.lect !== c.lect ? lectLink(it.lect, lectName(it.lect)) : tm.dialect ? esc(varietyOf(tm.dialect)) : "";
+  const face = s.portrait ? `<img class="view-face" src="${esc(s.portrait.src)}" alt="${esc(who(s.speakers[0]))}">` : "";
+  const photo = s.portrait ? `<p class="view-credit">${t("creditsPhotoTop")} ${t("creditsPhoto", { of: esc(who(s.speakers[0])), by: esc(s.portrait.by.split(" / ").map(who).join(" / ")) })}</p>` : "";
+  const body = `<div class="view-head"><div class="wrap${face ? " with-face" : ""}">${face}<div>
+<p class="crumbs"><a href="${page("")}#languages">${t("navLanguages")}</a> / <a href="${page(c.iso + "/")}">${esc(langOf(c))}</a> / <a href="${page(s.id + "/")}">${t("session", { n: s.n })}</a></p>
+<h1>${x.title}</h1>
+<p class="view-by">${[(speakers.length ? speakers : s.speakers.map((name) => ({ name }))).map((p) => personLink(p.name)).join(", "), lect, esc(tm.date || tm.year || s.date || "")].filter(Boolean).join(" · ")}</p>
+</div></div></div>
+<div class="wrap view">
+<div class="view-main">${player(it)}${x.picker}
+${x.desc}
+<details open><summary>${t("files")}</summary>${x.files}</details>
+<details open><summary>${t("cite")}</summary>${x.cite}</details>
+</div>
+<div class="view-side">
+${pid(it.id)}
+<details open><summary>${t("itemAbout")}</summary>
+${fields([
+  ["fieldLanguage", `<a href="${page(c.iso + "/")}">${esc(langOf(c))}</a> (${esc(isoOf(tm) || c.iso)})`],
+  ["fieldVariety", tm.dialect ? lectLink(it.lect !== c.lect && it.lect, varietyOf(tm.dialect)) : ""],
+  ["fieldPeople", withRoles(peopleOf(tm))],
+  ["fieldPlace", esc(placeOf(tm.recordingPlace || s.place))],
+  ["fieldRecorded", esc(tm.date || tm.year || s.date)],
+  ["fieldRecordedBy", esc(who(tm.recordist || s.recordist || ""))],
+  ["fieldEditedBy", esc(tm.editor && who(tm.editor))],
+  ["fieldEquipment", esc(tm.oralHistory?.recordingEquipment)],
+  ["fieldLength", mins(tm.duration)],
+  ["fieldLicence", esc(LICENCE[tm.license] || tm.license)],
+  ["fieldPartOf", `<a href="${page(s.id + "/")}">${t("session", { n: s.n })}</a>`],
+  [s.projects.length > 1 ? "fieldProjects" : "fieldProject", s.projects.map(projectLink).join("<br>")],
+  ["fieldDeposited", deposits(it)],
+  ["fieldMetadata", x.metadata],
+])}
+</details>
+${photo}
+</div>
+</div>`;
+  return shell({ title: title(plain(titleOf(it)), langOf(c)), path: it.id + "/", body, collections, active: c.iso });
 }
 
 export function sessionPage(s, collections) {

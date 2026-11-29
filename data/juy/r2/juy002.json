@@ -34,6 +34,11 @@
       "label": "Handle ID",
       "url": "https://hdl.handle.net/$1",
       "value": "2196/bkq3a00y-hkhf-belu-q4p4-wpwen833lcvb"
+    },
+    {
+      "prop": "P724",
+      "label": "Internet Archive ID",
+      "value": "osa-juy002"
     }
   ],
   "firstPublishedTitle": "Social Impact of Aadhaar",

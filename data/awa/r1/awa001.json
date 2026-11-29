@@ -64,7 +64,13 @@
   "doi": "",
   "eidr": "",
   "imdb": "",
-  "identifiers": [],
+  "identifiers": [
+    {
+      "prop": "P724",
+      "label": "Internet Archive ID",
+      "value": "osa-awa001"
+    }
+  ],
   "subtitleLanguage": "awa",
   "subtitlePageUrl": "https://commons.wikimedia.org/wiki/TimedText%3AOpenSpeaks-awa-Shailendra-Kumar-Mishra-Agriculture.webm.awa.srt",
   "subtitleCreators": "Subhashish Panigrahi (subtitler)",

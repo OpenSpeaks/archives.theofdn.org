@@ -70,6 +70,8 @@
   "wordLists": "Word lists",
   "otherFiles": "Other files in this collection",
   "items": "Items",
+  "itemAbout": "About this recording",
+  "creditsPhotoTop": "Photo at top:",
   "files": "Files",
   "itemOne": "{n} item",
   "itemMany": "{n} items",

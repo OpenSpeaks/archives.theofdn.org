@@ -218,6 +218,9 @@ async function commonsHas(fileName) {
   return pages.length > 0 && !("missing" in pages[0]);
 }
 
+// Tome sometimes gives the two-letter code (or for ory) so the language name decides too
+const otherLanguage = (fresh, t, iso) => isoOf(fresh) && isoOf(fresh) !== iso && fresh.language !== t.language;
+
 async function refreshLinks(t, id) {
   const ident = (t.identifiers || []).find((i) => i.prop === "P724")?.value;
   if (ident && (!t.fileUrl || /archive\.org/.test(t.fileUrl))) {
@@ -290,7 +293,7 @@ async function update(id, rest) {
   if (from) {
     if (!existsSync(from)) fail(`not found: ${from}`);
     const fresh = readJSON(from);
-    if (isoOf(fresh) && isoOf(fresh) !== s.iso) fail(`${from} is a ${isoOf(fresh)} record, not ${s.iso}`);
+    if (otherLanguage(fresh, t, s.iso)) fail(`${from} is a ${fresh.language || isoOf(fresh)} record, not ${s.iso}`);
     if (rest.includes("all")) {
       // keep what the archive added
       for (const k of ["fileUrl", "firstPublishedUrl", "firstPublishedBy"]) if (!fresh[k] && t[k]) fresh[k] = t[k];
@@ -333,7 +336,7 @@ async function refresh(id, rest) {
   if (!existsSync(from)) fail(`not found: ${from}`);
   const old = readJSON(s.path);
   const fresh = readJSON(from);
-  if (isoOf(fresh) && isoOf(fresh) !== s.iso) fail(`${from} is a ${isoOf(fresh)} record, not ${s.iso}`);
+  if (otherLanguage(fresh, old, s.iso)) fail(`${from} is a ${fresh.language || isoOf(fresh)} record, not ${s.iso}`);
   const rl = createInterface({ input: process.stdin, output: process.stdout });
   const t = { ...old };
   const added = [], kept = [], asked = [];
@@ -344,7 +347,7 @@ async function refresh(id, rest) {
   t.extra = { ...old.extra, ...fresh.extra };
 
   for (const k of Object.keys(fresh)) {
-    if (k === "identifiers" || k === "extra") continue;
+    if (k === "identifiers" || k === "extra" || k === "languageISO") continue;
     // the archive keeps its own short title, Commons can have a longer one
     if (k === "title" && !blank(old.title)) { if (fresh.title !== old.title) kept.push(k); continue; }
     if (k.startsWith("_")) { t[k] = fresh[k]; continue; }

@@ -24,6 +24,10 @@
     {
       "fullName": "Bimla Badwal",
       "role": "Speaker"
+    },
+    {
+      "fullName": "Subhashish Panigrahi",
+      "role": "Interviewer, Copyright"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -48,8 +52,8 @@
   "subtitleLanguage": "hi",
   "subtitlePageUrl": "https://commons.wikimedia.org/wiki/TimedText%3AOpenSpeaks-rnp-Bimla-Badwal_K.S._Badwal-Nostalgic_Past.webm.hi.srt",
   "additionalSubtitles": [],
-  "subtitleCreators": "Kimmi Pal (author)",
-  "subtitleEditorsReviewers": "Bhawani Pal (advisor), Subhashish Panigrahi (editor)",
+  "subtitleCreators": "Kimmi Pal (subtitler)",
+  "subtitleEditorsReviewers": "Kimmi Pal (reviewer), Bhawani Pal (advisor), Subhashish Panigrahi (editor)",
   "timedTextAuthors": {
     "TimedText:OpenSpeaks-rnp-Bimla-Badwal K.S. Badwal-Nostalgic Past.webm.hi.srt": "Psubhashish"
   }

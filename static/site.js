@@ -103,7 +103,9 @@ function ccMenu(v, frame, tracks) {
     b.textContent = label;
     b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
     b.onclick = function () {
-      for (var k = 0; k < v.textTracks.length; k++) v.textTracks[k].mode = k === i ? "showing" : "disabled";
+      var on = frame.classList.contains("audio") ? "hidden" : "showing";
+      for (var k = 0; k < v.textTracks.length; k++) v.textTracks[k].mode = k === i ? on : "disabled";
+      if (frame.cue) frame.cue.textContent = "";
       menu.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       menu.hidden = true;
       btn.setAttribute("aria-expanded", "false");
@@ -117,6 +119,22 @@ function ccMenu(v, frame, tracks) {
   };
   frame.appendChild(btn);
   frame.appendChild(menu);
+}
+
+// browsers draw no subtitles over sound alone, so the page draws the line itself
+function cues(v, frame) {
+  var p = document.createElement("p");
+  p.className = "cue";
+  frame.appendChild(p);
+  frame.cue = p;
+  for (var k = 0; k < v.textTracks.length; k++) {
+    var tr = v.textTracks[k];
+    tr.mode = k === 0 ? "hidden" : "disabled";
+    tr.oncuechange = function () {
+      if (this.mode === "disabled") return;
+      p.textContent = Array.prototype.map.call(this.activeCues || [], function (c) { return c.text; }).join("\n");
+    };
+  }
 }
 
 function play(b) {
@@ -137,6 +155,7 @@ function play(b) {
   });
   var full = frame.parentNode.querySelector(".full");
   frame.replaceChildren(v);
+  if (frame.classList.contains("audio")) cues(v, frame);
   if (tracks.length) ccMenu(v, frame, tracks);
   if (full) {
     full.hidden = false;

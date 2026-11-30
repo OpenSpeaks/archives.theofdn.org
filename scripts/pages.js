@@ -393,8 +393,11 @@ function player(it) {
     const poster = posterUrl(tm);
     return `<div class="frame">${poster ? `<img src="${esc(poster)}" alt="" loading="lazy">` : ""}</div>`;
   }
-  if (tm.fileType === "audio") return `<div class="sound"><audio controls preload="none" src="${esc(src)}"></audio></div>`;
-  return `<div class="frame"><img src="${esc(posterUrl(tm))}" alt="" loading="lazy"><button type="button" class="play" data-src="${esc(src)}" data-tracks="${esc(JSON.stringify(tracks))}">${t("play")}${mins(tm.duration) ? " " + mins(tm.duration) : ""}</button></div>
+  const audio = tm.fileType === "audio";
+  if (audio && !tracks.length) return `<div class="sound"><audio controls preload="none" src="${esc(src)}"></audio></div>`;
+  // audio with subtitles plays in the video frame so the cues show
+  const poster = audio ? "" : `<img src="${esc(posterUrl(tm))}" alt="" loading="lazy">`;
+  return `<div class="frame${audio ? " audio" : ""}">${poster}<button type="button" class="play" data-src="${esc(src)}" data-tracks="${esc(JSON.stringify(tracks))}">${t("play")}${mins(tm.duration) ? " " + mins(tm.duration) : ""}</button></div>
 <button type="button" class="full" hidden>${t("fullScreen")}</button>`;
 }
 

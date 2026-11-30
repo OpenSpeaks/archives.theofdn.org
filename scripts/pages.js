@@ -13,6 +13,22 @@ const PLACES = JSON.parse(readFileSync(join(ROOT, "data", "places.json"), "utf8"
 // a short name like "Dehradun" falls back to the full one in places.json
 const placeAt = (p) => (PLACES[p] || PLACES[Object.keys(PLACES).find((k) => k.startsWith(p + ", "))])?.at;
 
+// several places in short: "Balasore and Mayurbhanj, Odisha, India"
+// keeps the shared tail once and, before it, the largest unit of each place
+function shortPlaces(list) {
+  const full = list.map((p) => (p.includes(", ") ? p : Object.keys(PLACES).find((k) => k.startsWith(p + ", ")) || p));
+  const parts = [...new Set(full)].map((p) => p.split(", "));
+  if (parts.length === 1) return placeOf(full[0]);
+  let shared = 0;
+  while (parts.every((x) => x.length > shared + 1 && x.at(-1 - shared) === parts[0].at(-1 - shared))) shared++;
+  if (!shared) return parts.map((x) => placeOf(x.join(", "))).join("; ");
+  const unit = (u) => {
+    const own = dt(`place.${u}`, "") || dt(`place.${u} district`, "") || u;
+    return own.replace(/ \(.*\)$/, "").replace(/ (district|ଜିଲ୍ଲା)$/, "");
+  };
+  return names([...new Set(parts.map((x) => unit(x.at(-1 - shared))))]) + ", " + placeOf(parts[0].slice(-shared).join(", "));
+}
+
 // one pin per recording place, languages recorded there together
 export function pins(collections) {
   const at = new Map();
@@ -282,7 +298,7 @@ export function home(collections, places) {
 </section>
 <section class="map-band" aria-label="${t("homeMap")}"><div id="atlas"></div></section>
 <section class="wrap index" id="languages"><h2>${t("navLanguages")}</h2><ul class="langs">
-${collections.map((c) => `<li><a href="${page(c.iso + "/")}"><span class="code">${c.iso.toUpperCase()}</span><span><span class="lname">${esc(langOf(c))}</span><span class="lplace">${esc(c.places.map(placeOf).join("; "))}</span></span><span class="num">${t("homeCount", { sessions: c.sessions.length, items: count(c) })}</span></a></li>`).join("\n")}
+${collections.map((c) => `<li><a href="${page(c.iso + "/")}"><span class="code">${c.iso.toUpperCase()}</span><span><span class="lname">${esc(langOf(c))}</span><span class="lplace">${esc(shortPlaces(c.places))}</span></span><span class="num">${t("homeCount", { sessions: c.sessions.length, items: count(c) })}</span></a></li>`).join("\n")}
 </ul></section>`;
   return shell({
     title: esc(site()), path: "", body, collections,

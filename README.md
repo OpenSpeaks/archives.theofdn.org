@@ -1,5 +1,7 @@
 # OpenSpeaks Archives
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24684619.svg)](https://doi.org/10.5281/zenodo.24684619)
+
 Recordings made with speakers of Indigenous and endangered languages in South Asia, published by OpenSpeaks Archives. The website is hosted by O Foundation.
 
 ## Run it

@@ -1,6 +1,6 @@
 {
   "_version": "1.7",
-  "fileName": "",
+  "fileName": "OpenSpeaks-ory-Odia-Subhashish Panigrahi-Damayanti Beshra-oral history.flac",
   "fileType": "audio",
   "fileUrl": "https://archive.org/download/osa-ory004/ory004.mp3",
   "format": "WAV",
@@ -22,42 +22,60 @@
     {
       "fullName": "Damayanti Beshra",
       "wikidataQid": "Q31322404",
-      "role": "Interviewee"
+      "username": "",
+      "creatorName": "",
+      "gender": "female",
+      "role": "Speaker, Interviewee",
+      "genderFromWikidata": true
     }
   ],
   "people": [
     {
       "name": "Damayanti Beshra",
+      "username": "",
       "wikidataQid": "Q31322404",
-      "creatorName": "Damayanti Beshra",
+      "creatorName": "",
+      "gender": "female",
+      "genderFromWikidata": true,
       "roles": [
-        "interviewee",
-        "speaker"
+        "credited",
+        "speaker",
+        "interviewee"
       ]
     },
     {
       "name": "Subhashish Panigrahi",
-      "username": "Psubhashish",
+      "username": "",
       "wikidataQid": "Q28469412",
       "creatorName": "Subhashish Panigrahi",
+      "gender": "male",
+      "genderFromWikidata": true,
       "roles": [
-        "interviewer",
+        "archivist",
+        "copyright",
         "recordist",
-        "copyright"
+        "reviewer",
+        "editor"
       ]
     }
   ],
   "copyrightHolders": [
     {
+      "username": "",
       "displayName": "Subhashish Panigrahi",
       "creatorName": "Subhashish Panigrahi",
-      "wikidataQid": "Q28469412",
-      "username": "Psubhashish"
+      "wikidataQid": "Q28469412"
     }
   ],
   "license": "cc-by-sa-4.0",
-  "onCommons": false,
+  "onCommons": true,
   "identifiers": [
+    {
+      "prop": "P8091",
+      "label": "Archival Resource Key",
+      "url": "https://n2t.net/$1",
+      "value": "ark:15056/osa-ory004"
+    },
     {
       "prop": "P724",
       "label": "Internet Archive ID",
@@ -65,8 +83,113 @@
     }
   ],
   "firstPublishedBy": "OpenSpeaks Archives",
-  "firstPublishedUrl": "https://n2t.net/ark:15056/osa-ory004",
+  "firstPublishedUrl": "https://archives.theofdn.org/ory004/",
   "subtitleLanguage": "or",
   "subtitleCreators": "Subhashish Panigrahi (subtitler)",
-  "isrc": "CB-BYH-22-00653"
+  "isrc": "CB-BYH-22-00653",
+  "extra": {},
+  "_exportedAt": "2026-11-30T16:51:21.614Z",
+  "sourceType": "commons",
+  "sourceIdentifier": "OpenSpeaks-ory-Odia-Subhashish Panigrahi-Damayanti Beshra-oral history.flac",
+  "commonsChecked": "OpenSpeaks-ory-Odia-Subhashish Panigrahi-Damayanti Beshra-oral history.flac",
+  "color": "Color",
+  "sound": "Stereo",
+  "isOpenSpeaks": true,
+  "extraTitles": [
+    {
+      "langCode": "or",
+      "text": "ବାଲେଶ୍ୱର ଏବଂ ମୟୂରଭଞ୍ଜର ଓଡ଼ିଆ ଉପଭାଷା ବିଷୟରେ ଦମୟନ୍ତୀ ବେଶ୍ରା ଆଲୋଚନା କରୁଛନ୍ତି"
+    }
+  ],
+  "extraDescriptions": [
+    {
+      "langCode": "or",
+      "text": "ଦମୟନ୍ତୀ ବେଶ୍ରା ଶୁଭାଶିଷ ପାଣିଗ୍ରାହୀଙ୍କ ସହ ଓଡ଼ିଶାର ବାଲେଶ୍ୱର ଏବଂ ମୟୂରଭଞ୍ଜ ଅଞ୍ଚଳର ମହିଳାମାନଙ୍କ ଜୀବନ ଏବଂ ବିଶେଷ କରି ସାନ୍ତାଳ ମହିଳାମାନଙ୍କ ଜୀବନ ବିଷୟରେ ଆଲୋଚନା କରନ୍ତି । ଯେଉଁ ମହିଳାମାନଙ୍କୁ ବିଦ୍ୟାଳୟରୁ ବାହାର କରିଦିଆଯାଇଥିଲା, ସେମାନେ କିପରି ଲୋକ ସାହିତ୍ୟ ମଧ୍ୟରେ ନିଜସ୍ୱ ଏକ ସଂସ୍କୃତି ସୃଷ୍ଟି କରିଥିଲେ, ସେମାନଙ୍କ ଯନ୍ତ୍ରଣା ଏବଂ ସେମାନଙ୍କ ଉପରେ ହେଉଥିବା ଅତ୍ୟାଚାର ବିଷୟରେ ଗୀତ ଏବଂ କାହାଣୀ ସହିତ ସେ ବର୍ଣ୍ଣନା କରିଛନ୍ତି । ସେ ମୟୂରଭଞ୍ଜର ବାଲେଶ୍ୱରୀ (ଉତ୍ତର ଓଡ଼ିଆ, ପ୍ରାୟ ୧୧:୦୦ରେ) ଏବଂ ପ୍ରାୟ ୧୬:୧୦ରୁ ୧୭:୫୦ ପର୍ଯ୍ୟନ୍ତ, ଏହି ମୟୂରଭଞ୍ଜିଆ ଓଡ଼ିଆରେ ଉଦାହରଣମାନ ଦେଇଛନ୍ତି । ଦମୟନ୍ତୀ ବେଶ୍ରା ସାନ୍ତାଳୀ ଏବଂ ଓଡ଼ିଆ ଭାଷାରେ ଲେଖନ୍ତି, ଓଡ଼ିଆରେ ପିଏଚଡି କରିଛନ୍ତି ଏବଂ ୨୦୨୦ ରେ ପଦ୍ମଶ୍ରୀରେ ପୁରସ୍କୃତ ହୋଇଛନ୍ତି । ଶୁଭାଶିଷ ପାଣିଗ୍ରାହୀ ୨୩ ସେପ୍ଟେମ୍ବର ୨୦୨୨ରେ ଦୂରରୁ ତାଙ୍କ ଡକ୍ୟୁମେଣ୍ଟାରୀ ''ନାନୀ ମା'' ପାଇଁ ସାକ୍ଷାତକାର ରେକର୍ଡ କରିଥିଲେ ଏବଂ ବେଶ୍ରା ବାରିପଦାରୁ ଯୋଗ ଦେଇଥିଲେ ।"
+    }
+  ],
+  "tk": {
+    "on": true,
+    "kind": "songs, stories or oral literature",
+    "community": "Santal people",
+    "contact": "Damayanti Besra",
+    "noAI": true,
+    "commercial": true
+  },
+  "editor": "Subhashish Panigrahi",
+  "genre": "interview",
+  "topic": "oral history, language documentation, Baleswari Odia, Santal people",
+  "releaseDate": "2022-09-23",
+  "doi": "10.5240/EC35-88D4-F77D-4284-3302-5",
+  "subtitlePageUrl": "https://commons.wikimedia.org/wiki/TimedText:OpenSpeaks-ory-Odia-Subhashish_Panigrahi-Damayanti_Beshra-oral_history.flac.or.srt",
+  "frameworkEnabled": true,
+  "frameworkParams": {
+    "p1": false,
+    "p2": false,
+    "p3": false
+  },
+  "source": "{{Creator:Subhashish Panigrahi}}",
+  "categories": "Odia language\nSubhashish Panigrahi\nDamayanti Beshra",
+  "metadataBy": [
+    "[[User:Psubhashish]] (metadata creator)"
+  ],
+  "wikidataReview": false,
+  "describer": {
+    "name": "Subhashish Panigrahi",
+    "wikidataQid": "Q28469412",
+    "username": ""
+  },
+  "peopleConsent": true,
+  "oralHistory": {
+    "enabled": true,
+    "dialectDetails": "",
+    "recordingContext": "field_recording",
+    "recordingEquipment": "Digital audio recorder",
+    "interviewer": "",
+    "recorder": "",
+    "consentType": "verbal",
+    "consentInformed": true,
+    "consentRevocable": false,
+    "sensitiveContent": false,
+    "sensitiveContentNotes": "",
+    "consentRecordLocation": "Baripada",
+    "communityReviewed": true,
+    "communityReviewDate": "2022-09-23",
+    "communityReviewNotes": "This interview with Damayanti Beshra was conducted remotely during the production of Nani Ma and was reviewed soon after the recording by Subhashish Panigrahi. A small part of it was published in the film, and the whole interview was published along with the rest of the film footage. It was then subtitled in Odia and English in 2026.",
+    "communityReviewers": "Subhashish Panigrahi",
+    "transcriptAvailable": false,
+    "transcriptLanguages": "",
+    "transcriptWriter": "",
+    "transcriptEditor": "",
+    "transcriptDate": "",
+    "transcriptLink": "",
+    "additionalTranscripts": []
+  },
+  "wikidata": {
+    "item": "Q142338859",
+    "matches": {
+      "language:Odia": "Q33810",
+      "place:Baripada": "Q712356",
+      "topic:oral history": "Q558929",
+      "topic:language documentation": "Q1133221",
+      "topic:Baleswari Odia": "Q4850727",
+      "topic:Santal people": "Q1260346",
+      "genre:interview": "Q178651",
+      "equipment:Digital audio recorder": "Q121590573",
+      "project:Nani Ma": "Q130366106",
+      "language:Baleswari": "Q4850727",
+      "community:Santal people": "Q1260346",
+      "person:Damayanti Besra": "Q31322404",
+      "person:Anindita Sahoo": "Q113383287",
+      "person:Laxmikanta Tripathy": "Q107159196",
+      "person:Damayanti Beshra": "Q31322404",
+      "person:Subhashish Panigrahi": "Q28469412",
+      "project:OpenSpeaks Archives": "Q131755825"
+    },
+    "descriptions": {},
+    "replace": {},
+    "remove": {},
+    "searched": true
+  },
+  "firstPublishedTitle": "Interview with Damayanti Beshra",
+  "firstPublishedByUrl": "https://archives.theofdn.org/"
 }

@@ -130,3 +130,7 @@ export function load(dataDir) {
   }
   return { collections, items, errors };
 }
+
+// ISRC (Wikidata P1243), kept as CBBYH2200653 and shown as CB-BYH-22-00653
+export const isrcOf = (t) => (t.identifiers || []).find((i) => i.prop === "P1243" && i.value?.trim())?.value.toUpperCase().replace(/[^A-Z0-9]/g, "") || "";
+export const isrcShown = (code) => code.replace(/^(..)(...)(..)(.....)$/, "$1-$2-$3-$4");

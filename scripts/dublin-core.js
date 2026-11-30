@@ -1,6 +1,6 @@
 // Dublin Core (oai_dc) for one item, from its Tome record
 import { arkUrl, SITE_NAME } from "./config.js";
-import { isoOf, peopleOf, plain, projectsOf, PROJECTS } from "./records.js";
+import { isoOf, peopleOf, plain, projectsOf, PROJECTS, isrcOf } from "./records.js";
 
 const x = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]);
 
@@ -32,7 +32,7 @@ export function dcFields(item) {
   add("type", t.fileType === "audio" ? "Sound" : "MovingImage");
   add("format", t.mimeType || MIME[t.format] || (t.fileName?.endsWith(".webm") ? "video/webm" : t.format));
   add("identifier", arkUrl(item.id));
-  for (const i of (t.identifiers || []).filter((x) => x.value?.trim())) add("identifier", i.prop === "P1184" ? `https://hdl.handle.net/${i.value}` : i.value);
+  for (const i of (t.identifiers || []).filter((x) => x.value?.trim())) add("identifier", i.prop === "P1184" ? `https://hdl.handle.net/${i.value}` : i.prop === "P1243" ? `urn:isrc:${isrcOf(t)}` : i.value);
   add("language", isoOf(t));
   for (const s of item.subtitles) add("relation", arkUrl(`${item.id}/${s.language}/srt`));
   add("coverage", t.recordingPlace);

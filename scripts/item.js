@@ -5,7 +5,7 @@ import { join, basename, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { createInterface } from "node:readline/promises";
 import { DATA_DIR, ROOT, arkUrl, ARK_NAAN, ARK_SHOULDER } from "./config.js";
-import { ITEM_ID, SESSION_DIR, isoOf, peopleOf, plain, projectsOf } from "./records.js";
+import { ITEM_ID, SESSION_DIR, isoOf, peopleOf, plain, projectsOf, isrcOf } from "./records.js";
 
 // media and drafts wait here, outside the repo
 const INCOMING = resolve(process.env.OSA_INCOMING || join(ROOT, "..", "incoming"));
@@ -153,7 +153,7 @@ function iaMetadata(t, id) {
     licenseurl: licenceUrl,
     publisher: "OpenSpeaks Archives",
     source: arkUrl(id),
-    "external-identifier": [`urn:ark:${ARK_NAAN}/${ARK_SHOULDER}${id}`, item && `urn:wikidata:${item}`].filter(Boolean),
+    "external-identifier": [`urn:ark:${ARK_NAAN}/${ARK_SHOULDER}${id}`, item && `urn:wikidata:${item}`, isrcOf(t) && `urn:isrc:${isrcOf(t)}`].filter(Boolean),
   };
   return Object.fromEntries(Object.entries(md).filter(([, v]) => (Array.isArray(v) ? v.length : v)));
 }

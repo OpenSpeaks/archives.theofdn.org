@@ -170,6 +170,8 @@ footer .ticks { padding-block: 1rem .2rem; }
 .play:hover { background: #000; color: #fff; }
 .sound { border: 2px solid var(--line); padding: .7rem; display: grid; gap: .5rem; }
 .sound audio { width: 100%; }
+.ext-ids { margin-top: 1.5rem; font-size: .9rem; }
+.ext-ids h4 { margin: 0 0 .3rem; }
 
 /* Records */
 .display.small { font-size: clamp(2.2rem, 5.5vw, 4.2rem); }

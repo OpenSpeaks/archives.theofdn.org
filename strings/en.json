@@ -44,6 +44,8 @@
   "fieldEquipment": "Equipment",
   "fieldLength": "Length",
   "fieldLicence": "Licence",
+  "fieldIsrc": "ISRC",
+  "externalIds": "Other identifiers",
   "fieldMetadata": "Metadata",
   "fieldSpeaker": "Speaker",
   "fieldRecordedWith": "Recorded with",

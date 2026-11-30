@@ -28,6 +28,7 @@ for (const it of items) {
   if (!LICENCES.includes(t.license)) errors.push(`${where}: "license" should be one of ${LICENCES.join(", ")}`);
   if (!(t.interviewees || []).some((p) => p.fullName)) errors.push(`${where}: name at least one person in "interviewees"`);
   if (!t.fileUrl && !t.fileName && !(t.identifiers || []).length) errors.push(`${where}: add a "fileUrl", a Commons "fileName" or an identifier where it can be watched`);
+  for (const i of (t.identifiers || []).filter((x) => x.prop === "P1243" && x.value?.trim())) if (!/^[A-Z]{2}[A-Z0-9]{3}\d{7}$/.test(i.value.toUpperCase().replace(/[^A-Z0-9]/g, ""))) errors.push(`${where}: ISRC "${i.value}" should look like CB-BYH-22-00653`);
   if (t._version !== tome.version) warnings.push(`${where}: Tome ${t._version}, current is ${tome.version}; run npm run tome-sync`);
   if (t.fileType === "video" && !it.subtitles.length) warnings.push(`${where}: no subtitle files yet`);
 }

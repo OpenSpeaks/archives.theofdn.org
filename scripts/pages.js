@@ -1,7 +1,7 @@
 import { BASE, SITE_URL, arkName, arkUrl } from "./config.js";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { isoOf, plain, mediaUrl, posterUrl, peopleOf, QIDS, PROJECTS } from "./records.js";
+import { isoOf, plain, mediaUrl, posterUrl, peopleOf, QIDS, PROJECTS, isrcOf, isrcShown } from "./records.js";
 import { personKey, languageKey } from "./data-strings.js";
 import { ROOT } from "./config.js";
 import { createHash } from "node:crypto";
@@ -454,12 +454,18 @@ function itemParts(it) {
   };
 }
 
+// IDs other bodies gave the recording; kept low in the left column
+function externalIds(tm) {
+  const rows = [["fieldIsrc", esc(isrcShown(isrcOf(tm)))]];
+  return rows.some((r) => r[1]) ? `<div class="ext-ids"><h4>${t("externalIds")}</h4>${fields(rows)}</div>` : "";
+}
+
 function itemSection(it) {
   const tm = it.tome;
   const s = it.session;
   const c = s.collection;
   const x = itemParts(it);
-  return `<article class="item" id="${it.id}"><div class="item-play">${player(it)}</div>
+  return `<article class="item" id="${it.id}"><div class="item-play">${player(it)}${externalIds(tm)}</div>
 <div class="item-meta"><h3><a href="${page(it.id + "/")}">${x.title}</a></h3>
 ${x.picker}
 ${pid(it.id)}
@@ -509,6 +515,7 @@ export function itemPage(it, collections) {
 ${x.desc}
 <details open><summary>${t("files")}</summary>${x.files}</details>
 <details open><summary>${t("cite")}</summary>${x.cite}</details>
+${externalIds(tm)}
 </div>
 <div class="view-side">
 ${pid(it.id)}

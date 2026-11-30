@@ -55,13 +55,8 @@
   ],
   "license": "cc-by-sa-4.0",
   "onCommons": false,
-  "identifiers": [
-    {
-      "prop": "P1243",
-      "label": "ISRC",
-      "value": "CB-BYH-22-00053"
-    }
-  ],
+  "identifiers": [],
   "firstPublishedBy": "OpenSpeaks Archives",
-  "firstPublishedUrl": "https://n2t.net/ark:15056/osa-sat001"
+  "firstPublishedUrl": "https://n2t.net/ark:15056/osa-sat001",
+  "isrc": "CB-BYH-22-00053"
 }

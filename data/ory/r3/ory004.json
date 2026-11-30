@@ -59,11 +59,6 @@
   "onCommons": false,
   "identifiers": [
     {
-      "prop": "P1243",
-      "label": "ISRC",
-      "value": "CB-BYH-22-00653"
-    },
-    {
       "prop": "P724",
       "label": "Internet Archive ID",
       "value": "osa-ory004"
@@ -72,5 +67,6 @@
   "firstPublishedBy": "OpenSpeaks Archives",
   "firstPublishedUrl": "https://n2t.net/ark:15056/osa-ory004",
   "subtitleLanguage": "or",
-  "subtitleCreators": "Subhashish Panigrahi (subtitler)"
+  "subtitleCreators": "Subhashish Panigrahi (subtitler)",
+  "isrc": "CB-BYH-22-00653"
 }

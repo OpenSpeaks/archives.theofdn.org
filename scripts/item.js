@@ -164,8 +164,26 @@ function metadataArgs(md, flag) {
 
 // npm run ia kip002 [go]           upload a new item
 // npm run ia kip001 update [go]  rewrite an item's metadata from the archive's record
+// npm run ia kip002 copy olditem/file.wav [go]  copy a file already on IA into the new item
 function ia(id, flags) {
   const go = flags.includes("go");
+  if (flags.includes("copy")) {
+    const from = flags.find((f) => f.includes("/")) || fail("give the file to copy, such as nani-ma-audio-x/x.wav");
+    const d = draftDir(id) || fail(`no folder for ${id}; run npm run new first`);
+    const recordPath = join(d.dir, id + ".json");
+    if (!existsSync(recordPath)) fail(`save the Tome record as ${recordPath}`);
+    const t = readJSON(recordPath);
+    const ident = iaIdOf(t, id);
+    const to = `${ident}/${id}.${from.split(".").pop().toLowerCase()}`;
+    const md = iaMetadata(t, id);
+    console.log(JSON.stringify({ from, to, ...md }, null, 2));
+    if (!go) return console.log("\nDry run. Add go to copy.");
+    if (!run("ia", ["copy", from, to, "--replace-metadata", "--ignore-file-metadata", ...metadataArgs(md, "-m")])) fail("copy failed");
+    const ids = (t.identifiers ||= []);
+    if (!ids.some((i) => i.prop === "P724")) ids.push({ prop: "P724", label: "Internet Archive ID", value: ident });
+    writeJSON(recordPath, t);
+    return console.log(`\nhttps://archive.org/details/${ident}\nThe file shows there once the Internet Archive has processed it, which can take hours.\nNext: npm run stage ${id}`);
+  }
   if (flags.includes("update")) {
     const s = stored(id) || fail(`${id} isn't in data/ yet`);
     const t = readJSON(s.path);

@@ -1,0 +1,75 @@
+{
+  "_version": "1.7",
+  "fileName": "",
+  "fileType": "audio",
+  "fileUrl": "https://archive.org/download/nani-ma-audio-damayanti-beshra/damayanti-beshra-a.mp3",
+  "format": "WAV",
+  "duration": "2009",
+  "title": "Interview with Damayanti Beshra",
+  "description": "Damayanti Beshra talks with Subhashish Panigrahi about the lives of women, and of Santal women in particular, in the Balasore and Mayurbhanj region of Odisha. She describes how women who were kept out of school made a culture of their own within folk literature, with songs and stories about their pain and the oppression they lived with. She gives examples in Mayurbhanjia Odia, the Mayurbhanj form of Baleswari (Northern) Odia, at about 11:00 and from about 16:10 to 17:50. Damayanti Beshra writes in Santali and Odia, has a PhD in Odia and received the Padma Shri in 2020. Subhashish Panigrahi recorded the interview remotely on 23 September 2022, with her joining from Baripada, for his documentary Nani Ma.",
+  "primaryDescLang": "en",
+  "year": "2022",
+  "date": "2022-09-23",
+  "projectName": "Nani Ma",
+  "language": "Odia",
+  "languageISO": "ory",
+  "dialect": "Baleswari Odia",
+  "dialectNames": "Mayurbhanj Odia, Mayurbhanjia",
+  "recordingPlace": "Baripada, Mayurbhanj, Odisha, India",
+  "country": "India",
+  "recordist": "Subhashish Panigrahi",
+  "interviewees": [
+    {
+      "fullName": "Damayanti Beshra",
+      "wikidataQid": "Q31322404",
+      "role": "Interviewee"
+    }
+  ],
+  "people": [
+    {
+      "name": "Damayanti Beshra",
+      "wikidataQid": "Q31322404",
+      "creatorName": "Damayanti Beshra",
+      "roles": [
+        "interviewee",
+        "speaker"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "Psubhashish",
+      "wikidataQid": "Q28469412",
+      "creatorName": "Subhashish Panigrahi",
+      "roles": [
+        "interviewer",
+        "recordist",
+        "copyright"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412",
+      "username": "Psubhashish"
+    }
+  ],
+  "license": "cc-by-sa-4.0",
+  "onCommons": false,
+  "identifiers": [
+    {
+      "prop": "P1243",
+      "label": "ISRC",
+      "value": "CB-BYH-22-00653"
+    },
+    {
+      "prop": "P724",
+      "label": "Internet Archive ID",
+      "value": "osa-ory004"
+    }
+  ],
+  "firstPublishedBy": "OpenSpeaks Archives",
+  "firstPublishedUrl": "https://n2t.net/ark:15056/osa-ory004",
+  "subtitleLanguage": "or"
+}

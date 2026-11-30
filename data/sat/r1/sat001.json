@@ -1,0 +1,67 @@
+{
+  "_version": "1.7",
+  "fileName": "",
+  "fileType": "audio",
+  "fileUrl": "https://archive.org/download/nani-ma-damayanti-besra-santali-intro/damayanti-besra-santali-intro.mp3",
+  "format": "WAV",
+  "duration": "81",
+  "title": "Damayanti Beshra introduces herself",
+  "description": "Damayanti Beshra introduces herself in Santali. Subhashish Panigrahi recorded it remotely on 22 September 2022, with her joining from Baripada, for his documentary Nani Ma. It's a separate recording from her Odia interview (osa-ory004).",
+  "primaryDescLang": "en",
+  "year": "2022",
+  "date": "2022-09-22",
+  "projectName": "Nani Ma",
+  "language": "Santali",
+  "languageISO": "sat",
+  "dialect": "",
+  "recordingPlace": "Baripada, Mayurbhanj, Odisha, India",
+  "country": "India",
+  "recordist": "Subhashish Panigrahi",
+  "interviewees": [
+    {
+      "fullName": "Damayanti Beshra",
+      "wikidataQid": "Q31322404",
+      "role": "Speaker"
+    }
+  ],
+  "people": [
+    {
+      "name": "Damayanti Beshra",
+      "wikidataQid": "Q31322404",
+      "creatorName": "Damayanti Beshra",
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "Psubhashish",
+      "wikidataQid": "Q28469412",
+      "creatorName": "Subhashish Panigrahi",
+      "roles": [
+        "interviewer",
+        "recordist",
+        "copyright"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412",
+      "username": "Psubhashish"
+    }
+  ],
+  "license": "cc-by-sa-4.0",
+  "onCommons": false,
+  "identifiers": [
+    {
+      "prop": "P1243",
+      "label": "ISRC",
+      "value": "CB-BYH-22-00053"
+    }
+  ],
+  "firstPublishedBy": "OpenSpeaks Archives",
+  "firstPublishedUrl": "https://n2t.net/ark:15056/osa-sat001"
+}

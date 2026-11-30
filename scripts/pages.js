@@ -10,6 +10,26 @@ import { citations } from "./cite.js";
 import { t, raw, lookup, page, getLang, LANGS, STRINGS, DATA, CLIENT } from "./strings.js";
 
 const PLACES = JSON.parse(readFileSync(join(ROOT, "data", "places.json"), "utf8"));
+// a short name like "Dehradun" falls back to the full one in places.json
+const placeAt = (p) => (PLACES[p] || PLACES[Object.keys(PLACES).find((k) => k.startsWith(p + ", "))])?.at;
+
+// one pin per recording place, languages recorded there together
+export function pins(collections) {
+  const at = new Map();
+  for (const c of collections) {
+    for (const it of c.sessions.flatMap((s) => s.items)) {
+      const place = it.tome.recordingPlace || c.place;
+      const xy = placeAt(place) || c.map;
+      const key = xy.join();
+      if (!at.has(key)) at.set(key, { at: xy, place: placeOf(place), langs: [] });
+      const pin = at.get(key);
+      const l = pin.langs.find((x) => x.iso === c.iso) || pin.langs[pin.langs.push({ iso: c.iso, name: langOf(c), items: 0 }) - 1];
+      l.items++;
+    }
+  }
+  return [...at.values()];
+}
+
 const LEAFLET = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min";
 const LOGO = readFileSync(join(ROOT, "assets", "logo.svg"), "utf8").trim();
 
@@ -149,20 +169,12 @@ function ticks(collections, active) {
   return collections.map((c) => `<a href="${page(c.iso + "/")}" class="${c.iso === active ? "on" : ""}" title="${esc(langOf(c))}" aria-label="${esc(langOf(c))}"${c.iso === active ? ' aria-current="page"' : ""}></a>`).join("");
 }
 
-function subtitleCredits(s) {
-  const found = new Set();
-  for (const it of s.items) for (const x of it.subtitles) for (const p of subtitlers(it.tome, x.language, s.collection)) found.add(p.replace(/ \([^)]*\)$/, ""));
-  return [...found];
-}
-
-function credits(people, recordists, photos, subtitlersList = []) {
+function credits(photos) {
   const seen = new Set();
   const pics = photos.filter((p) => p && !seen.has(p.src) && seen.add(p.src));
+  if (!pics.length) return "";
   return `<section class="credits-page"><h2>${t("creditsTitle")}</h2>
-<p>${t("creditsPeople", { names: esc(names(people.map(who))) })}</p>
-${recordists.length ? `<p>${t("creditsRecorded", { names: esc(names(recordists.map(who))) })}</p>` : ""}
-${subtitlersList.length ? `<p>${t("creditsSubtitles", { names: esc(names(subtitlersList.map(who))) })}</p>` : ""}
-${pics.length ? `<p>${t("creditsPhotos", { list: pics.map((p) => t("creditsPhoto", { of: esc(p.of), by: esc(p.by.split(" / ").map(who).join(" / ")) })).join("; ") })}</p>` : ""}
+<p>${t("creditsPhotos", { list: pics.map((p) => t("creditsPhoto", { of: esc(p.of), by: esc(p.by.split(" / ").map(who).join(" / ")) })).join("; ") })}</p>
 </section>`;
 }
 
@@ -270,7 +282,7 @@ export function home(collections, places) {
 </section>
 <section class="map-band" aria-label="${t("homeMap")}"><div id="atlas"></div></section>
 <section class="wrap index" id="languages"><h2>${t("navLanguages")}</h2><ul class="langs">
-${collections.map((c) => `<li><a href="${page(c.iso + "/")}"><span class="code">${c.iso.toUpperCase()}</span><span><span class="lname">${esc(langOf(c))}</span><span class="lplace">${esc(placeOf(c.place))}</span></span><span class="num">${t("homeCount", { sessions: c.sessions.length, items: count(c) })}</span></a></li>`).join("\n")}
+${collections.map((c) => `<li><a href="${page(c.iso + "/")}"><span class="code">${c.iso.toUpperCase()}</span><span><span class="lname">${esc(langOf(c))}</span><span class="lplace">${esc(c.places.map(placeOf).join("; "))}</span></span><span class="num">${t("homeCount", { sessions: c.sessions.length, items: count(c) })}</span></a></li>`).join("\n")}
 </ul></section>`;
   return shell({
     title: esc(site()), path: "", body, collections,
@@ -293,8 +305,6 @@ export function collectionPage(c, collections) {
   }
   const projects = [...new Set(c.sessions.flatMap((s) => s.projects))];
   const varieties = [...groups.keys()].filter(Boolean);
-  const people = [...new Set(c.sessions.flatMap((s) => s.people.map((p) => p.name)))];
-  const recordists = [...new Set(c.sessions.flatMap((s) => s.recordists))];
   const photos = [c.cover && { ...c.cover, of: raw("cover") }, ...c.sessions.map((s) => s.portrait && { ...s.portrait, of: who(s.people[0]?.name || "") })];
   const extras = c.extras.length ? `<h2 class="sub">${t("otherFiles")}</h2>
 <ul class="filelist">${c.extras.map((x) => `<li id="${x.id.split("-")[1]}"><span class="fname">${esc(x.title)}</span><span class="fmeta">${esc(x.fileName)}</span>${pid(x.id)}<a class="get" href="${esc(x.url)}">${t("open")}</a></li>`).join("")}</ul>` : "";
@@ -306,7 +316,7 @@ ${fields([
   ["fieldLanguage", `${lectLink(c.lect, langOf(c))} (${c.iso})`],
   ["fieldVarieties", varieties.map((v) => lectLink(varietyLect(c, v), varietyOf(v))).join(", ")],
   ["fieldProjects", projects.map(projectLink).join("<br>")],
-  ["fieldPlace", esc(placeOf(c.place))],
+  ["fieldPlace", c.places.map((p) => esc(placeOf(p))).join("<br>")],
   ["fieldSessions", String(c.sessions.length)],
   ["fieldItems", String(count(c))],
   ["fieldDeposited", (c.deposits || []).map((d) => `<a href="${esc(d.url)}">${esc(d.label)}</a>`).join("<br>")],
@@ -316,7 +326,7 @@ ${citeBox(`${c.language} [${c.iso}]. ${site()}. ${arkUrl(c.iso)}`)}
 ${[...groups].map(([variety, list]) => `<h2 class="sub">${variety ? esc(varietyOf(variety)) : t("recordingSessions")}</h2>\n<ol class="recs">${list.map(sessionRow).join("")}</ol>`).join("\n")}
 ${c.wordlists.length ? `<h2 class="sub">${t("wordLists")}</h2>\n<ol class="recs">${c.wordlists.map((w) => `<li><a href="${page(w.id + "/")}"><span class="noimg"></span><span><span class="lname">${esc(dt(`${w.id}.title`, w.title))}</span><span class="lplace">${esc(who(w.speaker))}${w.dialect ? `, ${esc(varietyOf(w.dialect))}` : ""}</span></span><span class="num">${t("wordCount", { n: w.words.length.toLocaleString("en-IN") })}</span></a></li>`).join("")}</ol>` : ""}
 ${extras}
-${credits([...people, ...c.wordlists.map((w) => w.speaker)].filter((p, i, a) => a.indexOf(p) === i), recordists, photos)}
+${credits(photos)}
 </div>`;
   return shell({ title: title(langOf(c)), path: c.iso + "/", body, collections, active: c.iso });
 }
@@ -548,7 +558,6 @@ ${photo}
 export function sessionPage(s, collections) {
   const c = s.collection;
   const people = s.speakers;
-  const everyone = s.people.map((p) => p.name);
   const session = t("session", { n: s.n });
   const body = `<div class="wrap collection">
 <p class="crumbs"><a href="${page("")}#languages">${t("navLanguages")}</a> / <a href="${page(c.iso + "/")}">${esc(langOf(c))}</a>${s.variety ? ` / ${esc(varietyOf(s.variety))}` : ""} / ${session}</p>
@@ -565,7 +574,7 @@ ${fields([
 ])}
 <h2 class="sub">${t("items")}</h2>
 <div class="items">${s.items.map(itemSection).join("\n")}</div>
-${credits(everyone, s.recordists, [s.portrait && { ...s.portrait, of: who(people[0]) }], subtitleCredits(s))}
+${credits([s.portrait && { ...s.portrait, of: who(people[0]) }])}
 </div>`;
   return shell({ title: title(`${names(people.map(who))}, ${langOf(c)}`), path: s.id + "/", body, collections, active: c.iso });
 }
@@ -600,7 +609,6 @@ ${w.description ? `<p class="desc">${esc(dt(`${w.id}.description`, w.description
 <div class="pager"><button type="button" class="prev">${t("previous")}</button><button type="button" class="next">${t("next")}</button></div>
 <audio class="sayer" preload="none"></audio>
 </div>
-${credits([w.speaker], w.recordist ? [w.recordist] : [], [])}
 </div>`;
   return shell({ title: title(dt(`${w.id}.title`, w.title)), path: w.id + "/", body, collections, active: c.iso });
 }
@@ -651,18 +659,37 @@ export function arkPage(collections) {
   return shell({ title: title(raw("arkHeading")), path: null, body, collections, script });
 }
 
+const CROSSWALK = JSON.parse(readFileSync(join(ROOT, "schema", "crosswalk.json"), "utf8"));
+const CROSSWALK_COLS = ["field", "meaning", "dc", "csv", "bibtex"];
+
+export const crosswalkCsv = () => [CROSSWALK_COLS, ...CROSSWALK.map((r) => CROSSWALK_COLS.map((k) => r[k]))]
+  .map((row) => row.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n") + "\n";
+
 export function dataPage(collections, total) {
+  const files = [
+    ["dataTome", "records.json", "dataTomeAbout"],
+    ["dataDublinCore", "dublin-core.xml", "dataDublinCoreAbout"],
+    ["dataSpreadsheet", "records.csv", "dataSpreadsheetAbout"],
+    ["dataBibtex", "records.bib", "dataBibtexAbout"],
+    ["dataAuthority", "authority.json", "dataAuthorityAbout"],
+    ["dataCrosswalk", "crosswalk.csv", "dataCrosswalkAbout"],
+  ];
   const body = `<div class="wrap prose">
 <h1 class="display small">${t("dataTitle")}</h1>
 <p>${t("dataIntro", { n: total })}</p>
-${fields([
-  ["dataTome", `<a href="${u("data/records.json")}">records.json</a>`],
-  ["dataDublinCore", `<a href="${u("data/dublin-core.xml")}">dublin-core.xml</a>`],
-  ["dataSpreadsheet", `<a href="${u("data/records.csv")}">records.csv</a>`],
-  ["dataBibtex", `<a href="${u("data/records.bib")}" download>records.bib</a>`],
-  ["dataAuthority", `<a href="${u("data/authority.json")}">authority.json</a>`],
-])}
+<h2>${t("dataDownloads")}</h2>
+${fields(files.map(([k, f, about]) => [k, `<a href="${u("data/" + f)}"${f.endsWith(".bib") || f.endsWith(".csv") ? " download" : ""}>${f}</a><br>${t(about)}`]))}
 <p>${t("dataEach")}</p>
+<h2>${t("dataLevelsTitle")}</h2>
+<p>${t("dataLevels")}</p>
+<h2 id="fields">${t("dataFieldsTitle")}</h2>
+<p>${t("dataFieldsIntro", { link: `<a href="https://gitlab.wikimedia.org/toolforge-repos/tome">Tome</a>`, schema: `<a href="https://github.com/OpenSpeaks/archives.theofdn.org/blob/main/schema/tome.json">schema/tome.json</a>` })}</p>
+</div>
+<div class="wrap table-wrap"><table class="crosswalk">
+<thead><tr>${["dataColField", "dataColMeaning", "dataColDc", "dataColCsv", "dataColBibtex"].map((k) => `<th scope="col">${t(k)}</th>`).join("")}</tr></thead>
+<tbody>${CROSSWALK.map((r) => `<tr><th scope="row"><code>${esc(r.field)}</code></th><td>${esc(r.meaning)}</td><td>${esc(r.dc)}</td><td>${esc(r.csv)}</td><td>${esc(r.bibtex)}</td></tr>`).join("\n")}</tbody>
+</table></div>
+<div class="wrap prose">
 <p>${t("dataReuse", { link: `<a href="${page("about/")}#reuse">${t("dataReuseLink")}</a>` })}</p>
 </div>`;
   return shell({ title: title(raw("navData")), path: "data/", body, collections });
@@ -673,7 +700,7 @@ export function csvRows(items) {
   const q = (v) => `"${String(v ?? "").replaceAll('"', '""')}"`;
   const rows = items.map((it) => {
     const tm = it.tome;
-    return [it.id, arkName(it.id), it.session.id, plain(tm.title), tm.language, isoOf(tm), tm.dialect, names((tm.interviewees || []).map((p) => p.fullName)), tm.recordingPlace, tm.date || tm.year, tm.recordist, tm.fileType, tm.duration, tm.license, it.subtitles.map((s) => s.language).join(" ")].map(q).join(",");
+    return [it.id, arkName(it.id), it.session.id, plain(tm.title), tm.language, isoOf(tm), tm.dialect, names(peopleOf(tm).map((p) => p.name)), tm.recordingPlace, tm.date || tm.year, tm.recordist, tm.fileType, tm.duration, tm.license, it.subtitles.map((s) => s.language).join(" ")].map(q).join(",");
   });
   return [cols.join(","), ...rows].join("\n") + "\n";
 }

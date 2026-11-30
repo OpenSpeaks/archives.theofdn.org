@@ -128,6 +128,10 @@ footer .ticks { padding-block: 1rem .2rem; }
 .pin-label.left { left: auto; right: 100%; margin: 0 4px 0 0; }
 .near .pin-label, .pin.on .pin-label, .leaflet-marker-icon:hover .pin-label, .leaflet-marker-icon:focus .pin-label { display: block; }
 .leaflet-marker-icon:hover, .leaflet-marker-icon:focus { z-index: 1000 !important; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { border-radius: 0; box-shadow: none; border: 2px solid #000; }
+.pin-place { margin: 0 0 .3rem !important; font: 700 .8rem/1.3 var(--text); }
+.pin-langs { margin: 0; padding: 0; list-style: none; font: 700 .9rem/1.6 var(--text); }
+.pin-langs a { color: #000; }
 
 /* Language index */
 .index { padding-block: 3rem 1rem; }
@@ -363,3 +367,10 @@ button.yt:hover::after, button.yt:focus-visible::after { border-left-color: #e85
   * { scroll-behavior: auto !important; }
 }
 [tabindex="-1"]:focus { outline: none; }
+
+/* Field crosswalk */
+.table-wrap { overflow-x: auto; margin-block: 1rem 2rem; }
+.crosswalk { border-collapse: collapse; font-size: .88rem; min-width: 52rem; }
+.crosswalk th, .crosswalk td { text-align: left; vertical-align: top; padding: .45rem .75rem .45rem 0; border-bottom: 1px solid var(--line); }
+.crosswalk thead th { border-bottom: 2px solid var(--line); font-weight: 800; }
+.crosswalk tbody th { font-weight: 700; white-space: nowrap; }

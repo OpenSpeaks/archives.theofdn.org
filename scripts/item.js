@@ -199,13 +199,13 @@ function ia(id, flags) {
   console.log(`\nhttps://archive.org/details/${ident}\nNext: npm run stage ${id}`);
 }
 
-// the playable copy: IA's h.264 when it has made one, else the original
+// the playable copy: IA's h.264 or MP3 when it has made one, else the original
 // unless Commons has a lighter webm
 async function iaFileUrl(ident, onCommons) {
   try {
     const r = await fetch(`https://archive.org/metadata/${ident}`, { headers: UA });
     const files = (await r.json()).files || [];
-    const pick = files.find((f) => f.format === "h.264") || files.find((f) => /\.(mp3|ogg)$/i.test(f.name) && f.source === "original") || (!onCommons && files.find((f) => /\.(mp4|webm|mp3|ogg)$/i.test(f.name) && f.source === "original") || files.find((f) => MEDIA.test(f.name) && f.source === "original"));
+    const pick = files.find((f) => f.format === "h.264") || files.find((f) => f.format === "VBR MP3") || files.find((f) => /\.(mp3|ogg)$/i.test(f.name) && f.source === "original") || (!onCommons && files.find((f) => /\.(mp4|webm|mp3|ogg)$/i.test(f.name) && f.source === "original") || files.find((f) => MEDIA.test(f.name) && f.source === "original"));
     return pick ? `https://archive.org/download/${ident}/${encodeURIComponent(pick.name)}` : "";
   } catch {
     return null;

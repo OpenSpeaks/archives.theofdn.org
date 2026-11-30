@@ -127,6 +127,18 @@ function cues(v, frame) {
   p.className = "cue";
   frame.appendChild(p);
   frame.cue = p;
+  // no picture means the browser never fades its controls, so fade them here
+  var timer;
+  function wake() {
+    v.controls = true;
+    frame.classList.remove("idle");
+    clearTimeout(timer);
+    if (!v.paused) timer = setTimeout(function () { v.controls = false; frame.classList.add("idle"); }, 3000);
+  }
+  ["mousemove", "touchstart", "keydown", "focusin"].forEach(function (e) { frame.addEventListener(e, wake); });
+  v.addEventListener("play", wake);
+  v.addEventListener("pause", wake);
+  v.addEventListener("click", function () { if (!v.controls) wake(); });
   for (var k = 0; k < v.textTracks.length; k++) {
     var tr = v.textTracks[k];
     tr.mode = k === 0 ? "hidden" : "disabled";

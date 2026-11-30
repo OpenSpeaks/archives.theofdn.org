@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { isoOf, plain, mediaUrl, posterUrl, peopleOf, QIDS, PROJECTS } from "./records.js";
 import { personKey, languageKey } from "./data-strings.js";
 import { ROOT } from "./config.js";
+import { createHash } from "node:crypto";
 import { people, dateOf } from "./bibtex.js";
 import { citations } from "./cite.js";
 import { t, raw, lookup, page, getLang, LANGS, STRINGS, DATA, CLIENT } from "./strings.js";
@@ -15,6 +16,8 @@ const LOGO = readFileSync(join(ROOT, "assets", "logo.svg"), "utf8").trim();
 export const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 // files and data stay at the root for every language
 const u = (path) => BASE + path.replace(/^\//, "");
+// the CDN keeps style.css and site.js for hours, so each build links them by content
+const versioned = (name) => u(name) + "?v=" + createHash("md5").update(readFileSync(join(ROOT, "static", name))).digest("hex").slice(0, 8);
 const site = () => raw("siteName");
 
 // names and record text in the page language, from strings/data/<code>.json
@@ -212,7 +215,7 @@ ${path === null ? "" : LANGS.map((l) => `<link rel="alternate" hreflang="${l}" h
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Inter+Tight:wght@600..900&display=swap">
-<link rel="stylesheet" href="${u("style.css")}">
+<link rel="stylesheet" href="${versioned("style.css")}">
 ${head}</head>
 <body>
 <a class="skip" href="#main">${t("skip")}</a>
@@ -248,7 +251,7 @@ ${body}
   <div class="wrap credits"><p>${t("footNote", { year: new Date().getFullYear(), site: esc(site()), host: t("hostName"), cc: `<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>`, code: `<a href="https://github.com/OpenSpeaks/archives.theofdn.org/blob/main/LICENSE">${t("siteCode")}</a>` })}</p></div>
 </footer>
 <script>var STRINGS = ${JSON.stringify(strings).replace(/</g, "\\u003c")};</script>
-${script}<script src="${u("site.js")}"></script>
+${script}<script src="${versioned("site.js")}"></script>
 </body>
 </html>
 `;

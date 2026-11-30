@@ -159,6 +159,9 @@ footer .ticks { padding-block: 1rem .2rem; }
 .frame.audio { aspect-ratio: 16 / 9; }
 .cue { position: absolute; left: 0; right: 0; bottom: 3.6rem; margin: 0 auto; width: fit-content; max-width: 92%; padding: .2rem .5rem; background: #000; color: #fff; font: 600 1.1rem/1.4 var(--text); text-align: center; white-space: pre-line; }
 .cue:empty { display: none; }
+.frame:fullscreen .cue { font-size: 2.2rem; bottom: 5.5rem; }
+.frame.idle .cue { bottom: 1rem; }
+.frame.idle { cursor: none; }
 .play {
   position: absolute; left: 0; bottom: 0;
   background: #e8521b; color: #000; border: 0; border-top: 2px solid #000; border-right: 2px solid #000;

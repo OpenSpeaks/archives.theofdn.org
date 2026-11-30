@@ -1,0 +1,40 @@
+{
+  "title": "OpenSpeaks Archives",
+  "upload_type": "dataset",
+  "description": "<p>Recordings made with speakers of Indigenous and endangered languages in India, Nepal and Sri Lanka, with their metadata, subtitles and word lists. The records are kept in Tome's JSON format and also published as Dublin Core, CSV and BibTeX. Browse it at <a href=\"https://archives.theofdn.org/\">archives.theofdn.org</a>.</p>",
+  "creators": [
+    {
+      "name": "Panigrahi, Subhashish",
+      "affiliation": "O Foundation",
+      "orcid": "0000-0002-3665-8184"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "O Foundation",
+      "type": "HostingInstitution"
+    }
+  ],
+  "license": "cc-by-sa-4.0",
+  "keywords": [
+    "language documentation",
+    "oral knowledge",
+    "endangered languages",
+    "Indigenous languages",
+    "South Asia",
+    "open data"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://archives.theofdn.org/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ],
+  "communities": [
+    {
+      "identifier": "ofdn"
+    }
+  ],
+  "language": "eng"
+}

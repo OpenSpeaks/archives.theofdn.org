@@ -59,18 +59,27 @@ function drawMap() {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
   places.forEach(function (p) {
-    var size = 26 + Math.min(p.items, 8) * 2;
+    var items = p.langs.reduce(function (n, l) { return n + l.items; }, 0);
+    var name = p.langs.map(function (l) { return l.name; }).join(", ");
+    var size = 26 + Math.min(items, 8) * 2;
     var label = document.createElement("span");
-    // label on the left when another language sits just to the east
+    // label on the left when another place sits just to the east
     var crowded = places.some(function (q) { return q !== p && q.at[1] > p.at[1] && q.at[1] - p.at[1] < 4 && Math.abs(q.at[0] - p.at[0]) < 1.2; });
     label.className = "pin-label" + (crowded ? " left" : "");
-    label.textContent = p.name;
+    label.textContent = name;
     var icon = L.divIcon({
       className: "", iconSize: [size, size],
-      html: '<div class="pin" style="width:' + size + "px;height:" + size + 'px">' + p.items + label.outerHTML + "</div>"
+      html: '<div class="pin" style="width:' + size + "px;height:" + size + 'px">' + items + label.outerHTML + "</div>"
     });
-    L.marker(p.at, { icon: icon, title: p.name, keyboard: true }).addTo(map)
-      .on("click", function () { location.href = p.iso + "/"; });
+    var pin = L.marker(p.at, { icon: icon, title: name + " (" + p.place + ")", keyboard: true }).addTo(map);
+    if (p.langs.length === 1) pin.on("click", function () { location.href = p.langs[0].iso + "/"; });
+    else pin.bindPopup('<p class="pin-place"></p><ul class="pin-langs">' + p.langs.map(function (l) {
+      return '<li><a href="' + l.iso + '/"></a></li>';
+    }).join("") + "</ul>").on("popupopen", function (e) {
+      var box = e.popup.getElement();
+      box.querySelector(".pin-place").textContent = p.place;
+      box.querySelectorAll(".pin-langs a").forEach(function (a, i) { a.textContent = p.langs[i].name; });
+    });
   });
 }
 

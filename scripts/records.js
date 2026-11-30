@@ -125,6 +125,8 @@ export function load(dataDir) {
       col.sessions.push(session);
     }
     col.sessions.sort((a, b) => a.n - b.n);
+    col.places = [...new Set(col.sessions.flatMap((s) => s.places))];
+    if (!col.places.length) col.places = [col.place];
     col.wordlists = loadWordlists(join(base, "words"), col, errors);
     collections.push(col);
   }

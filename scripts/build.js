@@ -10,7 +10,7 @@ import { createHash } from "node:crypto";
 import { LANGS, setLang, prefix } from "./strings.js";
 import { loadAuthorities, linkRecords } from "./authority.js";
 import { citations } from "./cite.js";
-import { setPersonOf, personPage, languagePage, home, collectionPage, sessionPage, itemPage, wordlistPage, aboutPage, dataPage, arkPage, publicationsPage, postPage, feed, csvRows, langOf, PUB_SECTIONS } from "./pages.js";
+import { setPersonOf, personPage, languagePage, home, collectionPage, sessionPage, itemPage, wordlistPage, aboutPage, dataPage, arkPage, publicationsPage, postPage, feed, csvRows, crosswalkCsv, pins, PUB_SECTIONS } from "./pages.js";
 import { loadPosts } from "./posts.js";
 import { loadBib } from "./bibtex.js";
 import { dataStrings } from "./data-strings.js";
@@ -63,8 +63,7 @@ const folder = (name) => createHash("md5").update(name.replaceAll(" ", "_")).dig
 for (const lang of LANGS) {
   setLang(lang);
   const at = prefix(lang);
-  const places = collections.map((c) => ({ iso: c.iso, name: langOf(c), at: c.map, items: c.sessions.reduce((n, s) => n + s.items.length, 0) }));
-  write(at + "index.html", home(collections, places));
+  write(at + "index.html", home(collections, pins(collections)));
   write(at + "about/index.html", aboutPage(collections));
   write(at + "data/index.html", dataPage(collections, items.length));
   write(at + "publications/index.html", publicationsPage(publications, posts, collections));
@@ -129,6 +128,7 @@ write("ark.json", JSON.stringify({ shoulder: ARK_SHOULDER, targets: ark }) + "\n
 
 write("data/records.json", JSON.stringify(Object.fromEntries(items.map((it) => [it.id, it.tome])), null, 2) + "\n");
 write("data/records.csv", csvRows(items));
+write("data/crosswalk.csv", crosswalkCsv());
 write("data/records.bib", items.map((it) => citations(it).bibtex).join("\n"));
 const dc = items.map((it) => dublinCore(it).replace(/^<\?xml[^>]*>\n/, "").replace(/^/gm, "  ").trimEnd());
 write("data/dublin-core.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<records>\n${dc.join("\n")}\n</records>\n`);

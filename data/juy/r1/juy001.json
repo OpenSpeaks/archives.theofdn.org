@@ -67,11 +67,17 @@
       "label": "Handle ID",
       "url": "https://hdl.handle.net/$1",
       "value": "2196/3w58t43k-scb4-2kxj-t564-afv5qj9c9x2e"
+    },
+    {
+      "prop": "P8091",
+      "label": "Archival Resource Key",
+      "url": "https://n2t.net/$1",
+      "value": "ark:15056/osa-juy001"
     }
   ],
   "subtitleLanguage": "en",
   "subtitlePageUrl": "https://commons.wikimedia.org/wiki/TimedText:OpenSpeaks-Juy-Juray-Manjula_Bhuyan-Opino_Gomango-Aadhaar_and_Information_Access.webm.en.srt",
-  "subtitleCreators": "Subhashish Panigrahi (subtitler)",
+  "subtitleCreators": "Dinabandhu Gamango (subtitler), Subhashish Panigrahi (editor)",
   "subtitleEditorsReviewers": "",
   "additionalSubtitles": [],
   "copyrightHolders": [
@@ -94,9 +100,7 @@
   "categories": "Juray language\nManjula Bhuyan\nSubhashish Panigrahi",
   "otherFields": "",
   "metadataBy": [],
-  "timedTextAuthors": {
-    "TimedText:OpenSpeaks-Juy-Juray-Manjula Bhuyan-Opino Gomango-Aadhaar and Information Access.webm.en.srt": "Psubhashish"
-  },
+  "timedTextAuthors": {},
   "wikidataReview": false,
   "interviewees": [
     {
@@ -210,21 +214,20 @@
   "wikidata": {
     "item": "Q142294617",
     "matches": {
-      "place:Rayagada district": "Q2577997",
+      "language:Juray": "Q6314963",
       "place:Jholasahi": "Q141777138",
-      "project:Juray language documentation": "Q139801338",
-      "genre:interview": "Q178651",
       "topic:language documentation": "Q1133221",
       "topic:oral history": "Q558929",
       "topic:Juray": "Q6314963",
-      "person:Manjula Bhuyan": "Q138762809",
-      "person:Opino Gomango": "Q113517841",
-      "person:Subhashish Panigrahi": "Q28469412",
-      "person:Dinabandhu Gamango": "Q138978470",
-      "language:Juray": "Q6314963",
+      "genre:interview": "Q178651",
       "equipment:Lavalier microphone": "Q3312047",
       "equipment:DSLR camera": "Q196342",
-      "project:OpenSpeaks Archives": "Q131755825"
+      "project:Juray language documentation": "Q139801338",
+      "project:OpenSpeaks Archives": "Q131755825",
+      "person:Manjula Bhuyan": "Q138762809",
+      "person:Subhashish Panigrahi": "Q28469412",
+      "person:Opino Gomango": "Q113517841",
+      "person:Dinabandhu Gamango": "Q138978470"
     },
     "descriptions": {},
     "replace": {},

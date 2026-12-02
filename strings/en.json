@@ -21,7 +21,7 @@
   "hostName": "O Foundation",
 
   "homeTitle": "voices in {n} languages, from the people who speak them.",
-  "homeLede": "{sessions} recording sessions with {items} videos and sound files, and {words} recorded words, made with speakers in India, Nepal and Sri Lanka. Choose a language on the map or from the list.",
+  "homeLede": "{words} recorded words and {items} videos and sound files from {sessions} recording sessions, made with speakers in India, Nepal and Sri Lanka. Choose a language on the map or from the list.",
   "homeMap": "Map of the languages",
   "homeCount": "{sessions} rec. / {items}",
 
@@ -139,7 +139,7 @@
   "aboutIntro": "OpenSpeaks Archives is an open access digital public archive for community-led audio-visual documentation of mother tongues and local languages from South Asia. Communities own the knowledge kept in this archive and own a copy of their recording. The archive also deposits to various other archives and contributes to Wikimedia projects and communities, and the open knowledge movement. It currently lists recordings in {n} languages.",
   "aboutArrangedTitle": "How the archive is arranged",
   "aboutArranged": "Each language has a collection, and a collection holds recording sessions. A session is one sitting with a speaker or a group. Each video or sound recording in it is an item, with its subtitles and other files. Some collections also hold word lists of pronunciation recordings.",
-  "aboutCounts": "The archive has {sessions} sessions with {items} items, {subtitles} subtitle files and {words} recorded words.",
+  "aboutCounts": "The archive has {words} recorded words, {items} items from {sessions} sessions and {subtitles} subtitle files.",
   "aboutIdsTitle": "Identifiers",
   "aboutIds": "Each collection, session, item, file and word has an identifier that stays the same if the website moves, such as {example}. The copy button next to an identifier copies its link.",
   "aboutDepositsTitle": "Deposits",

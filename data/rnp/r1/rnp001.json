@@ -13,13 +13,13 @@
   "language": "Rongpo",
   "languageISO": "rnp",
   "dialect": "Marcha",
-  "recordingPlace": "Dehradun",
+  "recordingPlace": "Dehradun, Uttarakhand, India",
   "country": "India",
   "recordist": "",
   "interviewees": [
     {
       "fullName": "Bimla Badwal",
-      "wikidataQid": "",
+      "wikidataQid": "Q138769659",
       "username": "",
       "creatorName": "Bimla Badwal",
       "gender": "female",
@@ -28,7 +28,7 @@
     },
     {
       "fullName": "K.S. Badwal",
-      "wikidataQid": "",
+      "wikidataQid": "Q138769667",
       "username": "",
       "creatorName": "K.S. Badwal",
       "gender": "male",
@@ -103,9 +103,9 @@
   ],
   "frameworkEnabled": true,
   "frameworkParams": {
-    "p1": false,
-    "p2": false,
-    "p3": false
+    "p1": true,
+    "p2": true,
+    "p3": true
   },
   "source": "{{own}}; [https://pad.ma/VBK/info Conversation between Marcha-Rongpo speakers, Bimla and K.S. Badwal] (OpenSpeaks Archives)",
   "categories": "Files uploaded from OpenSpeaks Archives in 2025\nMedia related to WMF grant ID G-GS-2502-18088\nRongpo language\nRongpa people\nMarginalizedAadhaar (2021 film)\nBimla Badwal\nSubhashish Panigrahi\nK.S. Badwal",
@@ -118,7 +118,7 @@
     {
       "name": "Bimla Badwal",
       "username": "",
-      "wikidataQid": "",
+      "wikidataQid": "Q138769659",
       "creatorName": "Bimla Badwal",
       "gender": "female",
       "genderFromWikidata": true,
@@ -130,7 +130,7 @@
     {
       "name": "K.S. Badwal",
       "username": "",
-      "wikidataQid": "",
+      "wikidataQid": "Q138769667",
       "creatorName": "K.S. Badwal",
       "gender": "male",
       "genderFromWikidata": true,

@@ -101,6 +101,7 @@
   "subtitlesOff": "Off",
   "tomeRecord": "Tome record (JSON)",
   "dublinCore": "Dublin Core (XML)",
+  "recordPdf": "Record (PDF)",
   "commonsUser": "{name} (Wikimedia Commons user)",
   "and": " and ",
   "cover": "Cover",

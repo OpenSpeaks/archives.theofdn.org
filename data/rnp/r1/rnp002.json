@@ -9,25 +9,31 @@
   "description": "K.S. Badwal and Bimla Badwal, a married couple who speak the Marcha dialect of Rongpo, talk about their wedding many decades ago. Subhashish Panigrahi interviewed them in 2019 for his 2021 documentary MarginalizedAadhaar. Panigrahi edited unused or trimmed footage from the film and published it under the OpenSpeaks Archives project in 2025. Hindi subtitles are by Kimmi Pal, a Rongpo speaker and OpenSpeaks Fellow, with advice from Bhawani Pal and edits by Panigrahi, and the English translation is by Panigrahi.",
   "year": "",
   "date": "",
-  "projectName": "MarginalizedAadhaar",
+  "projectName": "OpenSpeaks Archives",
   "language": "Rongpo",
   "languageISO": "rnp",
   "dialect": "Marcha",
-  "recordingPlace": "Chamoli district, Uttarakhand, India",
+  "recordingPlace": "Dehradun, Uttarakhand, India",
   "country": "India",
   "recordist": "",
   "interviewees": [
     {
       "fullName": "K.S. Badwal",
-      "role": "Speaker"
+      "wikidataQid": "Q138769667",
+      "username": "",
+      "creatorName": "K.S. Badwal",
+      "gender": "male",
+      "role": "Participant",
+      "genderFromWikidata": true
     },
     {
       "fullName": "Bimla Badwal",
-      "role": "Speaker"
-    },
-    {
-      "fullName": "Subhashish Panigrahi",
-      "role": "Interviewer, Copyright"
+      "wikidataQid": "Q138769659",
+      "username": "",
+      "creatorName": "Bimla Badwal",
+      "gender": "female",
+      "role": "Participant",
+      "genderFromWikidata": true
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -39,9 +45,9 @@
       "value": "osa-rnp002"
     }
   ],
-  "firstPublishedTitle": "Wedding Ceremony",
+  "firstPublishedTitle": "Wedding ceremony",
   "firstPublishedBy": "OpenSpeaks Archives",
-  "firstPublishedByUrl": "https://theofdn.org/openspeaks/",
+  "firstPublishedByUrl": "https://archives.theofdn.org",
   "extra": {
     "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/OpenSpeaks-rnp-Marcha-K.S._Bharwal-Bimla_Bharwal-Wedding_Ceremony.webm/500px-OpenSpeaks-rnp-Marcha-K.S._Bharwal-Bimla_Bharwal-Wedding_Ceremony.webm.jpg",
     "portrait": {
@@ -56,5 +62,124 @@
   "subtitleEditorsReviewers": "Kimmi Pal (reviewer), Bhawani Pal (advisor), Subhashish Panigrahi (editor)",
   "timedTextAuthors": {
     "TimedText:OpenSpeaks-rnp-Marcha-K.S. Bharwal-Bimla Bharwal-Wedding Ceremony.webm.hi.srt": "Psubhashish"
+  },
+  "firstPublishedUrl": "https://archives.theofdn.org/rnp002/",
+  "color": "Color",
+  "sound": "Stereo",
+  "isOpenSpeaks": true,
+  "dialectNames": "Marcha",
+  "producer": "Subhashish Panigrahi",
+  "director": "Subhashish Panigrahi",
+  "cinematographer": "Subhashish Panigrahi",
+  "editor": "Subhashish Panigrahi",
+  "genre": "interview",
+  "topic": "language documentation, oral history, Rongpo language, Rongpa people",
+  "releaseDate": "2026-03-31",
+  "doi": "10.5240/5F6D-2953-862E-22B5-5DBD-2",
+  "imdb": "tt14546228",
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "frameworkEnabled": true,
+  "frameworkParams": {
+    "p1": true,
+    "p2": true,
+    "p3": true
+  },
+  "source": "{{own}}; [https://pad.ma/VFR/info OpenSpeaks Rongpo Language Documentation: Wedding Event of Bimla and K.S. Badwal] (OpenSpeaks Archives)",
+  "categories": "Files uploaded from OpenSpeaks Archives in 2026\nMedia related to WMF grant ID G-GS-2502-18088\nRongpo language\nRongpa people\nMarginalizedAadhaar (2021 film)\nBimla Badwal\nSubhashish Panigrahi\nK.S. Badwal",
+  "people": [
+    {
+      "name": "K.S. Badwal",
+      "username": "",
+      "wikidataQid": "Q138769667",
+      "creatorName": "K.S. Badwal",
+      "gender": "male",
+      "genderFromWikidata": true,
+      "roles": [
+        "credited",
+        "interviewee"
+      ]
+    },
+    {
+      "name": "Bimla Badwal",
+      "username": "",
+      "wikidataQid": "Q138769659",
+      "creatorName": "Bimla Badwal",
+      "gender": "female",
+      "genderFromWikidata": true,
+      "roles": [
+        "credited",
+        "interviewee"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "Subhashish Panigrahi",
+      "gender": "male",
+      "genderFromWikidata": true,
+      "roles": [
+        "copyright",
+        "interviewer",
+        "director",
+        "producer",
+        "cinematographer",
+        "editor"
+      ]
+    },
+    {
+      "name": "Kimmi Pal",
+      "username": "",
+      "wikidataQid": "Q139416012",
+      "creatorName": "",
+      "gender": "female",
+      "genderFromWikidata": true,
+      "roles": [
+        "reviewer"
+      ]
+    },
+    {
+      "name": "Bhawani Pal",
+      "username": "",
+      "wikidataQid": "Q139416084",
+      "creatorName": "",
+      "gender": "female",
+      "genderFromWikidata": true,
+      "roles": [
+        "reviewer"
+      ]
+    }
+  ],
+  "oralHistory": {
+    "enabled": true,
+    "dialectDetails": "",
+    "recordingContext": "field_recording",
+    "recordingEquipment": "Lavalier microphone, DSLR camera",
+    "interviewer": "Subhashish Panigrahi",
+    "recorder": "",
+    "consentType": "verbal",
+    "consentInformed": true,
+    "consentRevocable": false,
+    "sensitiveContent": false,
+    "sensitiveContentNotes": "",
+    "consentRecordLocation": "Dehradun",
+    "communityReviewed": true,
+    "communityReviewDate": "2025-11-24",
+    "communityReviewNotes": "The review was conducted by Kimmi Pal in 2025 with advisory support from her mother, Bhawani Pal—both native Rongpo speakers and belonging to two generations. They listened to the recordings and subtitled them in Hindi. Tense usage raised some disagreement, later resolved through comparison with Hindi forms (target subtitle language). Minor dialectal differences occasionally hindered comprehension; these instances were marked. Bhawani, whose maternal family is from the speakers’ region, identified several dialect-specific words. Some audio sections had minor technical issues. Certain weaving-related terms lacked direct Hindi equivalents, reflecting localised cultural vocabulary.",
+    "communityReviewers": "Kimmi Pal, Bhawani Pal",
+    "transcriptAvailable": false,
+    "transcriptLanguages": "",
+    "transcriptWriter": "",
+    "transcriptEditor": "",
+    "transcriptDate": "",
+    "transcriptLink": "",
+    "additionalTranscripts": []
   }
 }

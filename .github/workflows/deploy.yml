@@ -25,6 +25,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      # Inter and Devanagari for the record PDFs
+      - run: sudo apt-get update && sudo apt-get install -y fonts-inter fonts-noto-core
+      - uses: actions/cache@v4
+        with:
+          path: .cache/pdf
+          key: pdf-${{ github.run_id }}
+          restore-keys: pdf-
       - id: pages
         uses: actions/configure-pages@v5
       - run: npm run validate

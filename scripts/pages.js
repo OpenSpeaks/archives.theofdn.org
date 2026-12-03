@@ -476,7 +476,7 @@ function itemParts(it) {
     desc: tm.description ? `<p class="desc">${vs.length > 1 ? each("desc", "descLang") : esc(descOf(it))}</p>` : "",
     files: `<ul class="filelist">${files.map((f) => `<li><span class="fname">${esc(f.name)}</span><span class="fmeta">${f.what}</span>${pid(f.id)}<a class="get" href="${esc(f.href)}">${t("download")}</a></li>`).join("")}</ul>`,
     cite: citeItem(it),
-    metadata: `<a href="${u(`${s.id}/${it.id}.json`)}">${t("tomeRecord")}</a><br><a href="${u(`${s.id}/${it.id}.dc.xml`)}">${t("dublinCore")}</a>`,
+    metadata: `<a href="${u(`${s.id}/${it.id}.json`)}">${t("tomeRecord")}</a><br><a href="${u(`${s.id}/${it.id}.dc.xml`)}">${t("dublinCore")}</a><br><a href="${u(`${s.id}/${it.id}.pdf`)}">${t("recordPdf")}</a>`,
   };
 }
 

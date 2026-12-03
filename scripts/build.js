@@ -16,6 +16,7 @@ import { loadBib } from "./bibtex.js";
 import { dataStrings } from "./data-strings.js";
 import { syncStrings } from "./sync-strings.js";
 import { applyEnEdits } from "./en-edits.js";
+import { browser, cachedPdf, pruneCache } from "./record-pdf.js";
 
 const pages = [];
 function write(rel, content) {
@@ -93,6 +94,7 @@ for (const c of collections) {
       write(`${s.id}/${it.id}.json`, it.raw);
       write(`${s.id}/${it.id}.dc.xml`, dublinCore(it));
       write(`${s.id}/${it.id}.bib`, citations(it).bibtex);
+      if (browser) cachedPdf(it, join(OUT_DIR, s.id, `${it.id}.pdf`));
       for (const sub of it.subtitles) {
         write(`${s.id}/${sub.file}`, sub.text);
         write(`${s.id}/${it.id}.${sub.language}.vtt`, toVtt(sub.text));
@@ -153,5 +155,7 @@ ${pages.map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join("\n")}
 </urlset>
 `);
 
+if (browser) pruneCache();
+else console.warn("No Chrome, Brave or Chromium found, so no record PDFs.");
 const subs = items.reduce((n, it) => n + it.subtitles.length, 0);
 console.log(`Built ${collections.length} collections, ${collections.reduce((n, c) => n + c.sessions.length, 0)} sessions, ${items.length} items, ${subs} subtitle files.`);

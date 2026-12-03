@@ -700,7 +700,7 @@ ${fields(files.map(([k, f, about]) => [k, `<a href="${u("data/" + f)}"${f.endsWi
 <p>${t("dataLevels")}</p>
 <h2 id="ids">${t("dataIdsTitle")}</h2>
 <p>${t("dataIds", { example: `<code>ark:${ARK_NAAN}/${ARK_SHOULDER}</code>` })}</p>
-<p>${t("dataIdsElsewhere")}</p>
+<p>${t("dataIdsElsewhere")}</p><p>${t("dataReconcile", { url: `<code>${SITE_URL}reconcile</code>` })}</p>
 <h2 id="fields">${t("dataFieldsTitle")}</h2>
 <p>${t("dataFieldsIntro", { link: `<a href="https://tome.toolforge.org/">Tome</a>`, schema: `<a href="https://github.com/OpenSpeaks/archives.theofdn.org/blob/main/schema/tome.json">schema/tome.json</a>` })}</p>
 </div>

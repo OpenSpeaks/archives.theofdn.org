@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { ROOT, DATA_DIR, OUT_DIR, STATIC_DIR, SITE_URL, ARK_SHOULDER } from "./config.js";
-import { mediaUrl } from "./records.js";
+import { mediaUrl, plain } from "./records.js";
 import { load } from "./records.js";
 import { dublinCore } from "./dublin-core.js";
 import { createHash } from "node:crypto";
@@ -127,6 +127,21 @@ for (const c of collections) {
   }
 }
 write("ark.json", JSON.stringify({ shoulder: ARK_SHOULDER, targets: ark }) + "\n");
+
+// names for the OpenRefine reconciliation service in worker/
+const names = [
+  ...auth.people.map((a) => ({ id: a.id, type: "person", name: a.name, alternates: a.otherNames, description: a.description })),
+  ...auth.languages.map((v) => ({ id: v.id, type: "language", name: v.name, alternates: [...v.otherNames, v.iso, v.glottolog].filter(Boolean), description: v.level })),
+];
+for (const c of collections) {
+  names.push({ id: c.iso, type: "collection", name: c.language, alternates: [c.iso], description: c.place });
+  for (const w of c.wordlists) names.push({ id: w.id, type: "wordlist", name: w.title, alternates: [], description: [w.speaker, w.date].filter(Boolean).join(", ") });
+  for (const s of c.sessions) {
+    names.push({ id: s.id, type: "session", name: `${c.language} session ${s.n}`, alternates: [s.speakers.join(", ")], description: [s.speakers.join(", "), s.date, s.place].filter(Boolean).join("; ") });
+    for (const it of s.items) names.push({ id: it.id, type: "item", name: plain(it.tome.title), alternates: (it.tome.extraTitles || []).map((x) => x.text).filter(Boolean), description: `${c.language}, ${s.date}` });
+  }
+}
+write("data/names.json", JSON.stringify(names) + "\n");
 
 write("data/records.json", JSON.stringify(Object.fromEntries(items.map((it) => [it.id, it.tome])), null, 2) + "\n");
 write("data/records.csv", csvRows(items));

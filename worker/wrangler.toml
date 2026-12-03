@@ -1,0 +1,10 @@
+name = "osa-reconcile"
+main = "src/index.js"
+compatibility_date = "2026-12-04"
+
+[vars]
+SITE_URL = "https://archives.theofdn.org/"
+
+[[routes]]
+pattern = "archives.theofdn.org/reconcile*"
+zone_name = "theofdn.org"

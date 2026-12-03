@@ -56,6 +56,12 @@
   "sequenceNumber": "10",
   "identifiers": [
     {
+      "prop": "P8091",
+      "label": "Archival Resource Key",
+      "url": "https://n2t.net/$1",
+      "value": "ark:15056/osa-mjw010"
+    },
+    {
       "prop": "P724",
       "label": "Internet Archive ID",
       "value": "osa-mjw-r1"

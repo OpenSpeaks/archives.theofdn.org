@@ -54,7 +54,14 @@
   "license": "cc-by-sa-4.0",
   "onCommons": true,
   "sequenceNumber": "5",
-  "identifiers": [],
+  "identifiers": [
+    {
+      "prop": "P8091",
+      "label": "Archival Resource Key",
+      "url": "https://n2t.net/$1",
+      "value": "ark:15056/osa-mjw005"
+    }
+  ],
   "firstPublishedBy": "OpenSpeaks Archives",
   "firstPublishedByUrl": "https://theofdn.org/openspeaks/"
 }

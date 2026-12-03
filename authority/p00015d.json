@@ -1,0 +1,23 @@
+{
+  "name": "Musamoni Panigrahi",
+  "otherNames": [],
+  "description": "Indian Odia-language speaker",
+  "born": "1920",
+  "died": "2017-10-02",
+  "languagesSpoken": [
+    {
+      "wikidata": "Q33810",
+      "name": "Odia"
+    }
+  ],
+  "occupations": [
+    {
+      "wikidata": "Q1934684",
+      "name": "homemaker"
+    }
+  ],
+  "image": "Musamoni Panigrahi.jpg",
+  "imageBy": "Subhashish Panigrahi",
+  "imageLicence": "CC BY-SA 4.0",
+  "wikidata": "Q116919174"
+}

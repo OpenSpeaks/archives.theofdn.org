@@ -1,0 +1,29 @@
+{
+  "name": "Anindita Sahoo",
+  "otherNames": [
+    "Anindita Sahu",
+    "Sahu, Anindita",
+    "Aninditā Sāhu"
+  ],
+  "description": "Indian linguist",
+  "born": "",
+  "died": "",
+  "languagesSpoken": [
+    {
+      "wikidata": "Q33810",
+      "name": "Odia"
+    },
+    {
+      "wikidata": "Q1860",
+      "name": "English"
+    }
+  ],
+  "occupations": [
+    {
+      "wikidata": "Q5669847",
+      "name": "assistant professor"
+    }
+  ],
+  "image": "",
+  "wikidata": "Q113383287"
+}

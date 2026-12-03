@@ -1,0 +1,33 @@
+{
+  "name": "Manjula Bhuyan",
+  "otherNames": [
+    "Manjula Sabar"
+  ],
+  "description": "native speaker of Juray language",
+  "born": "",
+  "died": "",
+  "languagesSpoken": [
+    {
+      "wikidata": "Q6314963",
+      "name": "Juray"
+    },
+    {
+      "wikidata": "Q33810",
+      "name": "Odia"
+    },
+    {
+      "wikidata": "Q13284",
+      "name": "Sora"
+    }
+  ],
+  "occupations": [
+    {
+      "wikidata": "Q131512",
+      "name": "farmer"
+    }
+  ],
+  "image": "Manjula Bhuyan (cropped).jpg",
+  "imageBy": "Subhashish Panigrahi",
+  "imageLicence": "CC BY-SA 4.0",
+  "wikidata": "Q138762809"
+}

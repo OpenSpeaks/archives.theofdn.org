@@ -1,0 +1,33 @@
+{
+  "name": "Damayanti Beshra",
+  "otherNames": [
+    "Damayanti Besra"
+  ],
+  "description": "Santali language writer",
+  "born": "1962-02-19",
+  "died": "",
+  "languagesSpoken": [
+    {
+      "wikidata": "Q33965",
+      "name": "Santali"
+    },
+    {
+      "wikidata": "Q33810",
+      "name": "Odia"
+    }
+  ],
+  "occupations": [
+    {
+      "wikidata": "Q36180",
+      "name": "writer"
+    },
+    {
+      "wikidata": "Q49757",
+      "name": "poet"
+    }
+  ],
+  "image": "Damayanti Beshra.jpg",
+  "imageBy": "Ramjit Tudu",
+  "imageLicence": "CC BY-SA 4.0",
+  "wikidata": "Q31322404"
+}

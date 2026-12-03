@@ -1,0 +1,48 @@
+{
+  "name": "Uday Raj Aaley",
+  "otherNames": [
+    "Uday Raj Aley",
+    "Aaley, Uday Raj",
+    "Uday Ale",
+    "Uday Aale"
+  ],
+  "description": "language researcher, writer and activist from Nepal",
+  "born": "",
+  "died": "",
+  "languagesSpoken": [
+    {
+      "wikidata": "Q33823",
+      "name": "Nepali"
+    },
+    {
+      "wikidata": "Q33630",
+      "name": "Kusunda"
+    },
+    {
+      "wikidata": "Q34035",
+      "name": "Tharu"
+    }
+  ],
+  "occupations": [
+    {
+      "wikidata": "Q1650915",
+      "name": "researcher"
+    },
+    {
+      "wikidata": "Q141808422",
+      "name": "language documenter"
+    },
+    {
+      "wikidata": "Q46034607",
+      "name": "interviewer"
+    },
+    {
+      "wikidata": "Q2195681",
+      "name": "subtitler"
+    }
+  ],
+  "image": "Uday Raj Aaley.jpg",
+  "imageBy": "Subhashish Panigrahi",
+  "imageLicence": "CC BY-SA 4.0",
+  "wikidata": "Q108217430"
+}

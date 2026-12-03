@@ -702,7 +702,7 @@ ${fields(files.map(([k, f, about]) => [k, `<a href="${u("data/" + f)}"${f.endsWi
 <p>${t("dataIds", { example: `<code>ark:${ARK_NAAN}/${ARK_SHOULDER}</code>` })}</p>
 <p>${t("dataIdsElsewhere")}</p>
 <h2 id="fields">${t("dataFieldsTitle")}</h2>
-<p>${t("dataFieldsIntro", { link: `<a href="https://gitlab.wikimedia.org/toolforge-repos/tome">Tome</a>`, schema: `<a href="https://github.com/OpenSpeaks/archives.theofdn.org/blob/main/schema/tome.json">schema/tome.json</a>` })}</p>
+<p>${t("dataFieldsIntro", { link: `<a href="https://tome.toolforge.org/">Tome</a>`, schema: `<a href="https://github.com/OpenSpeaks/archives.theofdn.org/blob/main/schema/tome.json">schema/tome.json</a>` })}</p>
 </div>
 <div class="wrap table-wrap"><table class="crosswalk">
 <thead><tr>${["dataColField", "dataColMeaning", "dataColDc", "dataColCsv", "dataColBibtex"].map((k) => `<th scope="col">${t(k)}</th>`).join("")}</tr></thead>

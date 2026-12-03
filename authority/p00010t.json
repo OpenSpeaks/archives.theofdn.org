@@ -1,0 +1,37 @@
+{
+  "name": "Dinabandhu Gamango",
+  "otherNames": [
+    "Dinabandhu Gomango"
+  ],
+  "description": "Indian Juray-language speaker",
+  "born": "",
+  "died": "",
+  "languagesSpoken": [
+    {
+      "wikidata": "Q6314963",
+      "name": "Juray"
+    }
+  ],
+  "occupations": [
+    {
+      "wikidata": "Q131512",
+      "name": "farmer"
+    },
+    {
+      "wikidata": "Q54855620",
+      "name": "transcriber"
+    },
+    {
+      "wikidata": "Q333634",
+      "name": "translator"
+    },
+    {
+      "wikidata": "Q2195681",
+      "name": "subtitler"
+    }
+  ],
+  "image": "Dinabandhu Gamango 01 (cropped).png",
+  "imageBy": "Psubhashish",
+  "imageLicence": "CC BY-SA 4.0",
+  "wikidata": "Q138978470"
+}

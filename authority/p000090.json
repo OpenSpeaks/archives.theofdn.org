@@ -1,0 +1,50 @@
+{
+  "name": "Opino Gomango",
+  "otherNames": [
+    "Gomango, Opino",
+    "Apina Gamāṅga"
+  ],
+  "description": "Indian Sora-language researcher",
+  "born": "",
+  "died": "",
+  "languagesSpoken": [
+    {
+      "wikidata": "Q13284",
+      "name": "Sora"
+    },
+    {
+      "wikidata": "Q33810",
+      "name": "Odia"
+    },
+    {
+      "wikidata": "Q1860",
+      "name": "English"
+    }
+  ],
+  "occupations": [
+    {
+      "wikidata": "Q1650915",
+      "name": "researcher"
+    },
+    {
+      "wikidata": "Q46034607",
+      "name": "interviewer"
+    },
+    {
+      "wikidata": "Q54855620",
+      "name": "transcriber"
+    },
+    {
+      "wikidata": "Q2195681",
+      "name": "subtitler"
+    },
+    {
+      "wikidata": "Q333634",
+      "name": "translator"
+    }
+  ],
+  "image": "Opino Gomango (cropped).jpg",
+  "imageBy": "Subhashish Panigrahi",
+  "imageLicence": "CC BY-SA 4.0",
+  "wikidata": "Q113517841"
+}

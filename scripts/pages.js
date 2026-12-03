@@ -1,4 +1,4 @@
-import { BASE, SITE_URL, arkName, arkUrl } from "./config.js";
+import { BASE, SITE_URL, ARK_NAAN, ARK_SHOULDER, arkName, arkUrl } from "./config.js";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { isoOf, plain, mediaUrl, posterUrl, peopleOf, QIDS, PROJECTS, isrcOf, isrcShown } from "./records.js";
@@ -698,6 +698,9 @@ ${fields(files.map(([k, f, about]) => [k, `<a href="${u("data/" + f)}"${f.endsWi
 <p>${t("dataEach")}</p>
 <h2>${t("dataLevelsTitle")}</h2>
 <p>${t("dataLevels")}</p>
+<h2 id="ids">${t("dataIdsTitle")}</h2>
+<p>${t("dataIds", { example: `<code>ark:${ARK_NAAN}/${ARK_SHOULDER}</code>` })}</p>
+<p>${t("dataIdsElsewhere")}</p>
 <h2 id="fields">${t("dataFieldsTitle")}</h2>
 <p>${t("dataFieldsIntro", { link: `<a href="https://gitlab.wikimedia.org/toolforge-repos/tome">Tome</a>`, schema: `<a href="https://github.com/OpenSpeaks/archives.theofdn.org/blob/main/schema/tome.json">schema/tome.json</a>` })}</p>
 </div>

@@ -1,0 +1,103 @@
+{
+  "name": "Subhashish Panigrahi",
+  "otherNames": [
+    "psubhashish",
+    "Subha Panigrahi",
+    "Subha"
+  ],
+  "description": "Indian-Canadian Wikimedian, author, documentary filmmaker",
+  "born": "",
+  "died": "",
+  "languagesSpoken": [
+    {
+      "wikidata": "Q1860",
+      "name": "English"
+    },
+    {
+      "wikidata": "Q33810",
+      "name": "Odia"
+    }
+  ],
+  "occupations": [
+    {
+      "wikidata": "Q5154983",
+      "name": "community association manager"
+    },
+    {
+      "wikidata": "Q36180",
+      "name": "writer"
+    },
+    {
+      "wikidata": "Q1235146",
+      "name": "documentary filmmaker"
+    },
+    {
+      "wikidata": "Q131524",
+      "name": "entrepreneur"
+    },
+    {
+      "wikidata": "Q816432",
+      "name": "project manager"
+    },
+    {
+      "wikidata": "Q1208175",
+      "name": "camera operator"
+    },
+    {
+      "wikidata": "Q2195681",
+      "name": "subtitler"
+    },
+    {
+      "wikidata": "Q2526255",
+      "name": "film director"
+    },
+    {
+      "wikidata": "Q3282637",
+      "name": "film producer"
+    },
+    {
+      "wikidata": "Q28389",
+      "name": "screenwriter"
+    },
+    {
+      "wikidata": "Q222344",
+      "name": "cinematographer"
+    },
+    {
+      "wikidata": "Q7042855",
+      "name": "film editor"
+    },
+    {
+      "wikidata": "Q7927905",
+      "name": "video editor"
+    },
+    {
+      "wikidata": "Q141808422",
+      "name": "language documenter"
+    },
+    {
+      "wikidata": "Q635734",
+      "name": "archivist"
+    },
+    {
+      "wikidata": "Q46034607",
+      "name": "interviewer"
+    },
+    {
+      "wikidata": "Q333634",
+      "name": "translator"
+    },
+    {
+      "wikidata": "Q12759015",
+      "name": "sound recordist"
+    },
+    {
+      "wikidata": "Q1607826",
+      "name": "editor"
+    }
+  ],
+  "image": "Wikimedia-Futures-Lab-26-Portraits-27.jpg",
+  "imageBy": "Jason Ekvidi",
+  "imageLicence": "CC BY-SA 4.0",
+  "wikidata": "Q28469412"
+}

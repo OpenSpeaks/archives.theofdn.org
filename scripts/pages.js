@@ -253,9 +253,9 @@ ${head}</head>
     <button type="button" class="kebab" aria-expanded="false" aria-controls="menu" aria-label="${t("navMenu")}"><svg viewBox="0 0 4 18" aria-hidden="true"><circle cx="2" cy="2" r="2"/><circle cx="2" cy="9" r="2"/><circle cx="2" cy="16" r="2"/></svg></button>
     <nav id="menu" aria-label="${t("navMain")}">
       <a href="${page("")}#languages">${t("navLanguages")}</a>
-      <a href="${page("data/")}">${t("navData")}</a>
-      <a href="${page("publications/")}">${t("navPublications")}</a>
-      <a href="${page("about/")}">${t("navAbout")}</a>
+      <a href="${page("data/")}"${path === "data/" ? ' aria-current="page"' : ""}>${t("navData")}</a>
+      <a href="${page("publications/")}"${path === "publications/" ? ' aria-current="page"' : ""}>${t("navPublications")}</a>
+      <a href="${page("about/")}"${path === "about/" ? ' aria-current="page"' : ""}>${t("navAbout")}</a>
       ${switcher(path)}
     </nav>
   </div>

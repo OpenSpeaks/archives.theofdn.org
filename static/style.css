@@ -69,6 +69,7 @@ header nav { display: flex; gap: 1.25rem; }
 .kebab { display: none; }
 header nav a { text-decoration: none; }
 header nav a:hover { text-decoration: underline; }
+header nav a[aria-current="page"] { color: var(--orange-ink); }
 .switch { display: flex; align-items: center; gap: 4px; }
 .switch a, .switch .on { display: grid; place-items: center; min-width: 32px; height: 28px; padding: 0 6px; border: 2px solid var(--ink); line-height: 1; }
 .switch svg { height: 13px; width: auto; fill: currentColor; }
@@ -344,7 +345,7 @@ button.yt:hover::after, button.yt:focus-visible::after { border-left-color: #e85
   /* bubble and /archives only, the words moved in beside the bubble */
   header .wordmark g:first-child > :nth-child(-n+10) { display: none; }
   header .wordmark g:last-child { transform: translateX(-212px); }
-  header a:hover { color: #ff7a45; }
+  header a:hover, header nav a[aria-current="page"] { color: #ff7a45; }
   header .wordmark { height: 32px; max-width: none; }
   header .wordmark .accent { fill: #ff7a45; }
   .kebab { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; background: none; border: 2px solid #fdfbf7; color: #fdfbf7; cursor: pointer; border-radius: 3px; }

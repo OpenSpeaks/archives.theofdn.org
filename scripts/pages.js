@@ -226,6 +226,7 @@ export function shell({ title, path, body, collections, active = "", head = "", 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { document.documentElement.dataset.theme = localStorage.theme || ""; } catch (e) {}</script>
 <title>${title}</title>
 <meta name="description" content="${t("metaDescription")}">
 <meta name="robots" content="noai, noimageai">
@@ -257,6 +258,7 @@ ${head}</head>
       <a href="${page("publications/")}"${path === "publications/" ? ' aria-current="page"' : ""}>${t("navPublications")}</a>
       <a href="${page("about/")}"${path === "about/" ? ' aria-current="page"' : ""}>${t("navAbout")}</a>
       ${switcher(path)}
+      <button type="button" class="night" aria-pressed="false" aria-label="${t("nightMode")}" title="${t("nightMode")}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1a7 7 0 1 0 9 9A6 6 0 0 1 6 1z"/></svg></button>
     </nav>
   </div>
   <div class="wrap"><nav class="ticks" aria-label="${t("navLanguages")}">${ticks(collections, active)}</nav></div>

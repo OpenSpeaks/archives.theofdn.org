@@ -5,7 +5,7 @@ function paper(el) {
   var cv = document.createElement("canvas");
   cv.width = w; cv.height = h;
   var cx = cv.getContext("2d");
-  var dark = getComputedStyle(document.body).color !== "rgb(0, 0, 0)";
+  var dark = isDark();
   var img = cx.createImageData(w, h), d = img.data;
   var base = dark ? [34, 31, 26] : [230, 226, 218];
   for (var i = 0; i < d.length; i += 4) {
@@ -188,6 +188,13 @@ function play(b) {
   v.play();
 }
 
+// stored choice wins over the system setting
+var night = document.querySelector(".night");
+function isDark() {
+  return getComputedStyle(document.body).color !== "rgb(0, 0, 0)";
+}
+if (night) night.setAttribute("aria-pressed", String(isDark()));
+
 function copy(text, done, fallback) {
   navigator.clipboard.writeText(text).then(done, fallback);
 }
@@ -198,6 +205,13 @@ document.addEventListener("click", function (e) {
     var open = k.getAttribute("aria-expanded") !== "true";
     k.setAttribute("aria-expanded", String(open));
     return document.querySelector("header").classList.toggle("open", open);
+  }
+  if (e.target.closest(".night")) {
+    var theme = isDark() ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.theme = theme; } catch (err) {}
+    night.setAttribute("aria-pressed", String(theme === "dark"));
+    return texture();
   }
   var b = e.target.closest(".play");
   if (b) return play(b);

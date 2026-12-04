@@ -45,6 +45,7 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 2px
 a:hover { color: var(--orange-ink); }
 :focus-visible { outline: 3px solid var(--orange-ink); outline-offset: 2px; }
 img { max-width: 100%; display: block; }
+::selection { background: var(--orange); color: #000; }
 
 .wrap {
   max-width: 76rem;
@@ -76,6 +77,9 @@ header nav a[aria-current="page"] { color: var(--orange-ink); }
 .switch [lang="or"] svg { height: 16px; }
 .switch .on { background: var(--ink); color: var(--paper); }
 .switch a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+.night { display: grid; place-items: center; width: 32px; height: 28px; padding: 0; background: none; border: 2px solid var(--ink); color: var(--ink); cursor: pointer; border-radius: 3px; }
+.night svg { width: 14px; height: 14px; fill: currentColor; }
+.night:hover, .night[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 
 .ticks { display: flex; gap: 6px; padding-block: .4rem 1rem; }
 .ticks a, .ticks span {
@@ -358,6 +362,8 @@ button.yt:hover::after, button.yt:focus-visible::after { border-left-color: #e85
   header.open .switch a, header.open .switch .on { border-color: #fdfbf7; }
   header.open .switch .on { background: #fdfbf7; color: #000; }
   header.open .switch a:hover { background: #fdfbf7; color: #000; }
+  header.open .night { margin-block: .8rem; border-color: #fdfbf7; color: #fdfbf7; }
+  header.open .night:hover, header.open .night[aria-pressed="true"] { background: #fdfbf7; color: #000; }
   header.open .ticks { display: flex; }
   header.open .ticks a { background-image: linear-gradient(#c0623e, #c0623e); }
   header.open .ticks .on { background-image: linear-gradient(#ff7a45, #ff7a45); }

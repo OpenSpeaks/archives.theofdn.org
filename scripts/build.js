@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds dist/: home, a page per collection and per session in each language, and the data downloads
-import { readdirSync, readFileSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { readdirSync, readFileSync, mkdirSync, writeFileSync, rmSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { ROOT, DATA_DIR, OUT_DIR, STATIC_DIR, SITE_URL, ARK_SHOULDER } from "./config.js";
 import { mediaUrl, plain } from "./records.js";
@@ -12,6 +12,7 @@ import { loadAuthorities, linkRecords } from "./authority.js";
 import { citations } from "./cite.js";
 import { setPersonOf, personPage, languagePage, home, collectionPage, sessionPage, itemPage, wordlistPage, aboutPage, dataPage, arkPage, publicationsPage, postPage, feed, csvRows, crosswalkCsv, pins, PUB_SECTIONS } from "./pages.js";
 import { loadPosts } from "./posts.js";
+const POSTS_DIR = join(ROOT, "posts");
 import { loadBib } from "./bibtex.js";
 import { dataStrings } from "./data-strings.js";
 import { syncStrings } from "./sync-strings.js";
@@ -82,6 +83,7 @@ for (const a of [...auth.people, ...auth.languages]) write(`${a.id}/${a.id}.json
 write("data/authority.json", JSON.stringify(Object.fromEntries([...auth.people, ...auth.languages].map(({ items, wordlists, ...a }) => [a.id, a])), null, 2) + "\n");
 write("ark/index.html", arkPage(collections));
 for (const p of posts) write(`blog/${p.slug}/index.html`, postPage(p, collections));
+if (existsSync(POSTS_DIR)) for (const f of readdirSync(POSTS_DIR)) if (!f.endsWith(".md")) write(`blog/${f}`, readFileSync(join(POSTS_DIR, f)));
 if (posts.length) write("blog/feed.xml", feed(posts));
 
 for (const c of collections) {

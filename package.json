@@ -18,6 +18,7 @@
     "metadata": "node scripts/item.js metadata",
     "webm": "node scripts/item.js webm",
     "mint": "node scripts/authority.js mint",
-    "pdf": "node scripts/record-pdf.js"
+    "pdf": "node scripts/record-pdf.js",
+    "elar": "node scripts/elar.js"
   }
 }

@@ -1,0 +1,45 @@
+{
+  "name": "Prateek Pattanaik",
+  "otherNames": [
+    "Pratīka Paṭṭanāẏaka",
+    "Pratīka Paṭṭanāyaka"
+  ],
+  "description": "Odissi musician, researcher",
+  "born": "",
+  "died": "",
+  "languagesSpoken": [
+    {
+      "wikidata": "Q33810",
+      "name": "Odia"
+    },
+    {
+      "wikidata": "Q1860",
+      "name": "English"
+    }
+  ],
+  "occupations": [
+    {
+      "wikidata": "Q1650915",
+      "name": "researcher"
+    },
+    {
+      "wikidata": "Q177220",
+      "name": "singer"
+    },
+    {
+      "wikidata": "Q36180",
+      "name": "writer"
+    },
+    {
+      "wikidata": "Q639669",
+      "name": "musician"
+    }
+  ],
+  "image": "Prateek Pattanaik (cropped).jpg",
+  "imageBy": "Saileshpat",
+  "imageLicence": "CC BY-SA 4.0",
+  "wikidata": "Q120489852",
+  "usernames": [
+    "Prateek Pattanaik"
+  ]
+}

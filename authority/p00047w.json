@@ -1,0 +1,24 @@
+{
+  "name": "Arun Gour",
+  "otherNames": [
+    "Arun Prasad",
+    "Arun Prasad Gour"
+  ],
+  "description": "Indian environmentalist",
+  "born": "",
+  "died": "",
+  "languagesSpoken": [
+    {
+      "wikidata": "Q80017402",
+      "name": "Jaunpuri dialect"
+    }
+  ],
+  "occupations": [
+    {
+      "wikidata": "Q3578589",
+      "name": "environmentalist"
+    }
+  ],
+  "image": "",
+  "wikidata": "Q135778497"
+}

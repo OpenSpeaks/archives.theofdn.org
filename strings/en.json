@@ -10,7 +10,7 @@
   "navMain": "Main",
   "navLanguages": "Languages",
   "navPeople": "People",
-  "peopleIntro": "{n} people are named in the records: speakers, interviewers, recordists, photographers, subtitlers, reviewers and others. Many hold more than one role.",
+  "peopleIntro": "The {items} records in {languages} languages are an outcome of the labour of {n} people listed below. Click on their names to see the sessions they have contributed to.",
   "peoplePhoto": "Photo by {by}",
   "peopleCommons": "Wikimedia Commons contributors",
   "peopleCommonsIntro": "They made or edited subtitle tracks on Wikimedia Commons and are credited by their usernames.",

@@ -448,7 +448,7 @@ export function peoplePage(collections) {
   };
   const body = `<div class="wrap collection">
 <h1 class="display small">${t("navPeople")}</h1>
-<p>${t("peopleIntro", { n: ours.length })}</p>
+<p>${t("peopleIntro", { items: collections.flatMap((c) => c.sessions.flatMap((s) => s.items)).length, languages: collections.length, n: list.length })}</p>
 <ul class="people">${ours.map(card).join("")}</ul>
 ${commons.length ? `<h2 class="sub">${t("peopleCommons")}</h2>
 <p>${t("peopleCommonsIntro")}</p>

@@ -18,6 +18,7 @@
     "metadata": "node scripts/item.js metadata",
     "webm": "node scripts/item.js webm",
     "mint": "node scripts/authority.js mint",
+    "people": "node scripts/authority.js people",
     "pdf": "node scripts/record-pdf.js"
   }
 }

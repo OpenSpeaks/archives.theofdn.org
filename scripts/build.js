@@ -10,7 +10,7 @@ import { createHash } from "node:crypto";
 import { LANGS, setLang, prefix } from "./strings.js";
 import { loadAuthorities, linkRecords } from "./authority.js";
 import { citations } from "./cite.js";
-import { setPersonOf, personPage, languagePage, home, collectionPage, sessionPage, itemPage, wordlistPage, aboutPage, dataPage, arkPage, publicationsPage, postPage, feed, csvRows, crosswalkCsv, pins, PUB_SECTIONS } from "./pages.js";
+import { setPersonOf, personPage, peoplePage, languagePage, home, collectionPage, sessionPage, itemPage, wordlistPage, aboutPage, dataPage, arkPage, publicationsPage, postPage, feed, csvRows, crosswalkCsv, pins, PUB_SECTIONS } from "./pages.js";
 import { loadPosts } from "./posts.js";
 const POSTS_DIR = join(ROOT, "posts");
 import { loadBib } from "./bibtex.js";
@@ -67,6 +67,7 @@ for (const lang of LANGS) {
   const at = prefix(lang);
   write(at + "index.html", home(collections, pins(collections)));
   write(at + "about/index.html", aboutPage(collections));
+  write(at + "people/index.html", peoplePage(collections));
   write(at + "data/index.html", dataPage(collections, items.length));
   write(at + "publications/index.html", publicationsPage(publications, posts, collections));
   for (const a of auth.people) write(`${at}${a.id}/index.html`, personPage(a, collections));

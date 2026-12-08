@@ -254,6 +254,7 @@ ${head}</head>
     <button type="button" class="kebab" aria-expanded="false" aria-controls="menu" aria-label="${t("navMenu")}"><svg viewBox="0 0 4 18" aria-hidden="true"><circle cx="2" cy="2" r="2"/><circle cx="2" cy="9" r="2"/><circle cx="2" cy="16" r="2"/></svg></button>
     <nav id="menu" aria-label="${t("navMain")}">
       <a href="${page("")}#languages">${t("navLanguages")}</a>
+      <a href="${page("people/")}"${path === "people/" ? ' aria-current="page"' : ""}>${t("navPeople")}</a>
       <a href="${page("data/")}"${path === "data/" ? ' aria-current="page"' : ""}>${t("navData")}</a>
       <a href="${page("publications/")}"${path === "publications/" ? ' aria-current="page"' : ""}>${t("navPublications")}</a>
       <a href="${page("about/")}"${path === "about/" ? ' aria-current="page"' : ""}>${t("navAbout")}</a>
@@ -269,7 +270,7 @@ ${body}
 <footer class="paper">
   <div class="wrap"><div class="ticks" aria-hidden="true">${collections.map((c) => `<span class="${c.iso === active ? "on" : ""}"></span>`).join("")}</div></div>
   <div class="wrap footcols">
-    <nav aria-label="${t("footArchive")}"><h2>${t("footArchive")}</h2><ul><li><a href="${page("about/")}">${t("navAbout")}</a></li><li><a href="${page("")}#languages">${t("navLanguages")}</a></li><li><a href="${page("data/")}">${t("navData")}</a></li><li><a href="${page("publications/")}">${t("navPublications")}</a></li></ul></nav>
+    <nav aria-label="${t("footArchive")}"><h2>${t("footArchive")}</h2><ul><li><a href="${page("about/")}">${t("navAbout")}</a></li><li><a href="${page("")}#languages">${t("navLanguages")}</a></li><li><a href="${page("people/")}">${t("navPeople")}</a></li><li><a href="${page("data/")}">${t("navData")}</a></li><li><a href="${page("publications/")}">${t("navPublications")}</a></li></ul></nav>
     <nav aria-label="${t("footGuides")}"><h2>${t("footGuides")}</h2><ul><li><a href="https://archivingthepresent.cc/manual/appendix-b/">${t("guideFramework")}</a></li><li><a href="https://archivingthepresent.cc/manual/appendix-a/">${t("guideStyle")}</a></li></ul></nav>
     <nav aria-label="${t("footTools")}"><h2>${t("footTools")}</h2><ul><li><a href="https://tome.toolforge.org/">Tome</a></li><li><a href="https://subtitler.toolforge.org/">Subtitler</a></li><li><a href="https://bento.toolforge.org/">Bento</a></li></ul></nav>
   </div>
@@ -387,6 +388,73 @@ ${a.items.length ? `<h2 class="sub">${t("items")}</h2>\n${itemRows(a.items)}` : 
 ${wordlistRows(a.wordlists)}
 </div>`;
   return shell({ title: title(name), path: a.id + "/", body, collections });
+}
+
+// everyone named in the records, with each role they hold
+const AS = { interviewee: "speaker", participant: "speaker", singer: "speaker", performer: "speaker", narrator: "speaker" };
+const ROLE_ORDER = ["speaker", "interviewer", "documenter", "recordist", "cinematographer", "photographer", "director", "producer", "editor", "writer", "transcriber", "subtitler", "translator", "subtitleeditor", "reviewer", "advisor", "archivist"];
+
+function directory(collections) {
+  const all = new Map();
+  const add = (name, r, qid) => {
+    name = String(name || "").trim();
+    r = AS[r.toLowerCase()] || r.toLowerCase();
+    if (!name || !ROLE_ORDER.includes(r)) return;
+    const a = personOf(name, qid);
+    const key = a?.id || name;
+    if (!all.has(key)) all.set(key, { a, name: a?.name || name, roles: new Set() });
+    all.get(key).roles.add(r);
+  };
+  // "Name (subtitler), Name2 (editor)"; a bare name takes the field's role
+  const credit = (s, plain, editor) => {
+    for (const part of String(s || "").split(/,(?![^(]*\))/)) {
+      const m = /^\s*(.+?)\s*(?:\(([^)]*)\))?\s*$/.exec(part);
+      if (m) for (const r of (m[2] || plain).split(",")) add(m[1], r.trim() === "editor" ? editor : r.trim());
+    }
+  };
+  for (const c of collections) {
+    for (const p of [c.cover, ...c.sessions.map((s) => s.portrait)]) for (const name of String(p?.by || "").split(" / ")) add(name, "photographer");
+    for (const w of c.wordlists) {
+      add(w.speaker, "speaker");
+      add(w.recordist, "recordist");
+    }
+    for (const it of c.sessions.flatMap((s) => s.items)) {
+      const tm = it.tome;
+      for (const p of peopleOf(tm)) for (const r of p.roles.length ? p.roles : ["speaker"]) add(p.name, r, p.qid);
+      for (const k of ["recordist", "cinematographer", "editor", "director", "producer", "writer"]) for (const name of String(tm[k] || "").split(", ")) add(name, k);
+      for (const x of tm.copyrightHolders || []) add(x.displayName || x.creatorName, "copyright", x.wikidataQid);
+      for (const x of [{ creators: tm.subtitleCreators, editorsReviewers: tm.subtitleEditorsReviewers }, ...(tm.additionalSubtitles || [])]) {
+        credit(x.creators, "subtitler", "subtitleeditor");
+        credit(x.editorsReviewers, "reviewer", "subtitleeditor");
+      }
+    }
+  }
+  return [...all.values()].sort((x, y) => who(x.name).localeCompare(who(y.name)));
+}
+
+const CAMERA = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 5h3l1.2-2h4.6l1.2 2h3v8h-13z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8.8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+
+export function peoplePage(collections) {
+  const list = directory(collections);
+  // people with a page of their own; the rest are known only by a Commons username
+  const ours = list.filter((p) => p.a);
+  const commons = list.filter((p) => !p.a);
+  const roleList = (r) => esc(roles(ROLE_ORDER.filter((x) => r.has(x))));
+  const card = ({ a, name, roles: r }) => {
+    const img = a.image ? `<img src="https://commons.wikimedia.org/wiki/Special:FilePath/${esc(encodeURIComponent(a.image))}?width=320" alt="" loading="lazy">` : '<span class="noimg"></span>';
+    // a link of its own, so it sits outside the card's link
+    const photo = a.image ? `<a class="shot" href="https://commons.wikimedia.org/wiki/File:${esc(encodeURIComponent(a.image.replaceAll(" ", "_")))}"><span class="cam">${CAMERA}</span><span class="vh">${t("peoplePhoto", { by: "" })}</span>${esc([a.imageBy, a.imageLicence].filter(Boolean).join(" / "))}</a>` : "";
+    return `<li><a href="${page(a.id + "/")}">${img}<strong>${esc(who(name))}</strong><span>${roleList(r)}</span></a>${photo}</li>`;
+  };
+  const body = `<div class="wrap collection">
+<h1 class="display small">${t("navPeople")}</h1>
+<p>${t("peopleIntro", { n: ours.length })}</p>
+<ul class="people">${ours.map(card).join("")}</ul>
+${commons.length ? `<h2 class="sub">${t("peopleCommons")}</h2>
+<p>${t("peopleCommonsIntro")}</p>
+<ul class="commons-users">${commons.map(({ name, roles: r }) => `<li><a href="https://commons.wikimedia.org/wiki/User:${esc(encodeURIComponent(name.replaceAll(" ", "_")))}">${esc(name)}</a> (${roleList(r)})</li>`).join("")}</ul>` : ""}
+</div>`;
+  return shell({ title: title(raw("navPeople")), path: "people/", body, collections });
 }
 
 export function languagePage(v, languages, collections) {

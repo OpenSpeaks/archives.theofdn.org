@@ -53,6 +53,7 @@ async function fromWikidata(qid) {
     occupations: named("P106"),
     image: claim("P18")[0] || "",
     ...(claim("P18")[0] && (await imageCredit(claim("P18")[0]))),
+    usernames: claim("P4174"),
   };
 }
 
@@ -60,7 +61,7 @@ async function fromWikidata(qid) {
 async function imageCredit(file) {
   const r = await fetch(`https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=extmetadata&titles=File:${encodeURIComponent(file)}`, { headers: UA });
   const m = Object.values((await r.json()).query.pages)[0].imageinfo?.[0]?.extmetadata || {};
-  return { imageBy: (m.Artist?.value || "").replace(/<[^>]+>/g, "").trim(), imageLicence: m.LicenseShortName?.value || "" };
+  return { imageBy: (m.Artist?.value || "").replace(/<[^>]+>/g, "").trim().replace(/^User:/, ""), imageLicence: m.LicenseShortName?.value || "" };
 }
 
 // npm run mint p Q123   or   npm run mint v Q123
@@ -83,7 +84,7 @@ async function mint(type, qid) {
 // which person and which language or variety each item points to
 export function linkRecords(collections, { people, languages }) {
   const byKey = new Map();
-  for (const p of people) for (const k of [p.wikidata, p.name, ...(p.otherNames || [])].filter(Boolean)) byKey.set(k, p);
+  for (const p of people) for (const k of [p.wikidata, p.name, ...(p.otherNames || []), ...(p.usernames || [])].filter(Boolean)) byKey.set(k, p);
   const personOf = (name, qid) => byKey.get(qid || QIDS.get(name)) || byKey.get(name);
   for (const a of [...people, ...languages]) {
     a.items = [];
@@ -107,4 +108,17 @@ export function linkRecords(collections, { people, languages }) {
   return personOf;
 }
 
+// photo, its credit and Wikimedia usernames, from each person's Wikidata item
+async function refresh() {
+  for (const a of loadAuthorities().people.filter((a) => a.wikidata)) {
+    const { image, imageBy = "", imageLicence = "", usernames } = await fromWikidata(a.wikidata);
+    const { items, wordlists, id, ...record } = a;
+    const fresh = { image, imageBy, imageLicence, usernames };
+    if (Object.keys(fresh).every((k) => JSON.stringify(fresh[k]) === JSON.stringify(record[k] ?? (k === "usernames" ? [] : "")))) continue;
+    writeFileSync(join(DIR, id + ".json"), JSON.stringify({ ...record, ...fresh }, null, 2) + "\n");
+    console.log(`authority/${id}.json  ${record.name}: ${image || "no photo"}${usernames.length ? ", " + usernames.join(", ") : ""}`);
+  }
+}
+
 if (process.argv[2] === "mint") await mint(process.argv[3], process.argv[4]);
+if (process.argv[2] === "people") await refresh();

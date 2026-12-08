@@ -50,8 +50,8 @@ img { max-width: 100%; display: block; }
 .wrap {
   max-width: 76rem;
   margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-left: max(clamp(20px, 5vw, 48px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(20px, 5vw, 48px), env(safe-area-inset-right, 0px));
 }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 16px; top: 16px; background: var(--page); padding: .5rem; z-index: 1000; }
@@ -389,7 +389,7 @@ button.yt:hover::after, button.yt:focus-visible::after { border-left-color: #e85
 .people strong { display: block; font-size: 1.05rem; line-height: 1.3; }
 .people span:not(.noimg) { display: block; font-size: .9rem; }
 .people > li > a:hover strong { color: var(--orange-ink); text-decoration: underline; }
-.people .shot { display: inline-flex; align-items: center; gap: .3rem; min-height: 24px; margin-top: .2rem; font-size: .8rem; color: var(--ink); }
-.people .shot svg { width: 18px; height: 18px; flex: none; }
+.people .shot { display: inline-flex; align-items: flex-start; gap: .3rem; min-height: 24px; margin-top: .2rem; font-size: .8rem; color: var(--ink); }
+.people .shot svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .commons-users { padding-left: 1.2rem; }

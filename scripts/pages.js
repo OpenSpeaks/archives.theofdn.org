@@ -413,7 +413,7 @@ function directory(collections) {
     }
   };
   for (const c of collections) {
-    for (const p of [c.cover, ...c.sessions.map((s) => s.portrait)]) for (const name of String(p?.by || "").split(" / ")) add(name, "photographer");
+    for (const p of [c.cover, ...c.sessions.map((s) => !s.portrait?.wikidata && s.portrait)]) for (const name of String(p?.by || "").split(" / ")) add(name, "photographer");
     for (const w of c.wordlists) {
       add(w.speaker, "speaker");
       add(w.recordist, "recordist");

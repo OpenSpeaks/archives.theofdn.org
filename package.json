@@ -19,6 +19,7 @@
     "webm": "node scripts/item.js webm",
     "mint": "node scripts/authority.js mint",
     "people": "node scripts/authority.js people",
-    "pdf": "node scripts/record-pdf.js"
+    "pdf": "node scripts/record-pdf.js",
+    "elar": "node scripts/elar.js"
   }
 }

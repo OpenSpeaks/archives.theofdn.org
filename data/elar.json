@@ -1,0 +1,50 @@
+{
+  "collection": "0848",
+  "grant": "G-GS-2502-18088",
+  "contact": "Subhashish Panigrahi",
+  "depositor": "Subhashish Panigrahi",
+  "project": "The OpenSpeaks Archives includes a pilot (2024–2025) and the first implementation phase (2025–2026), both supported by Wikimedia Foundation grants, focusing on developing practical models for citing oral history in low-resourced languages. It focused on documenting over 20 low-resourced languages and dialects, building educational and technological resources, and expanding OpenSpeaks, a language documentation toolkit. The project partially relied on archived media from prior documentation, including the documentary films Gyani Maiya (2019), Remosam (2019), Mage Porob (2019) and MarginalizedAadhaar (2021).",
+  "people": {
+    "Subhashish Panigrahi": {
+      "languages": "ori*, eng, hin, kan, ben",
+      "ethnicGroup": "Odia",
+      "born": "",
+      "education": "Bachelor in Engineering",
+      "occupation": "Language documentation and archiving",
+      "description": "Subhashish Panigrahi is a language archivist, documentary filmmaker, and researcher based in Bengaluru and Toronto. His work focuses on documenting and preserving Indigenous and low-resource languages, with a particular emphasis on fostering community-led archival practices. He founded OpenSpeaks in 2017 and OpenSpeaks Archives in 2024, documenting over 20 Indigenous languages from South Asia."
+    },
+    "Bimla Badwal": {
+      "languages": "rnp*, hin",
+      "ethnicGroup": "Rongpa",
+      "born": "1957/1966",
+      "education": "",
+      "occupation": "",
+      "description": "Bimla Badwal is a Marcha Rongpo speaker from Uttarakhand, India."
+    },
+    "K.S. Badwal": {
+      "languages": "rnp*, hin",
+      "ethnicGroup": "Rongpa",
+      "born": "1957/1966",
+      "education": "",
+      "occupation": "",
+      "description": "K.S. Badwal is a Marcha Rongpo speaker from Mana valley, Uttarakhand, India."
+    },
+    "Kimmi Pal": {
+      "languages": "rnp*, hin",
+      "ethnicGroup": "Rongpa",
+      "born": "1987/1996",
+      "education": "",
+      "occupation": "",
+      "description": "Kimmi Pal is a native Rongpo speaker based in Dehradun, Uttarakhand, India, and an OpenSpeaks Fellow. She teaches design to college students and subtitled Rongpo recordings in Hindi for OpenSpeaks Archives."
+    },
+    "Bhawani Pal": {
+      "languages": "rnp*, hin",
+      "ethnicGroup": "Rongpa",
+      "born": "1957/1976",
+      "education": "",
+      "occupation": "",
+      "description": "Bhawani Pal is a Marcha Rongpo speaker from Uttarakhand, India."
+    }
+  },
+  "originator": "lameta 3.0.25-beta"
+}

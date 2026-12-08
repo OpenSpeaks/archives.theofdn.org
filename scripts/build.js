@@ -46,7 +46,13 @@ if (auth.errors.length) {
 const posts = loadPosts();
 const publications = PUB_SECTIONS.map(([id, key, file]) => [id, key, loadBib(file)]);
 const collections = all.filter((c) => c.sessions.length).sort((a, b) => a.language.localeCompare(b.language));
-setPersonOf(linkRecords(collections, auth));
+const personOf = linkRecords(collections, auth);
+setPersonOf(personOf);
+// a session without its own photo shows its first speaker's photo from Wikidata, as pages name that speaker
+for (const s of collections.flatMap((c) => c.sessions)) {
+  const a = s.portrait ? null : personOf(s.speakers[0]);
+  if (a?.image) s.portrait = { src: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(a.image)}?width=500`, by: a.imageBy, wikidata: true };
+}
 
 rmSync(OUT_DIR, { recursive: true, force: true });
 for (const name of readdirSync(STATIC_DIR)) write(name, readFileSync(join(STATIC_DIR, name)));

@@ -432,7 +432,7 @@ function directory(collections) {
   return [...all.values()].sort((x, y) => who(x.name).localeCompare(who(y.name)));
 }
 
-const CAMERA = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 5h3l1.2-2h4.6l1.2 2h3v8h-13z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8.8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+const CAMERA = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 5h3l1.2-2h4.6l1.2 2h3v8h-13z" fill="var(--orange)" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8.8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
 
 export function peoplePage(collections) {
   const list = directory(collections);
@@ -443,7 +443,7 @@ export function peoplePage(collections) {
   const card = ({ a, name, roles: r }) => {
     const img = a.image ? `<img src="https://commons.wikimedia.org/wiki/Special:FilePath/${esc(encodeURIComponent(a.image))}?width=320" alt="" loading="lazy">` : '<span class="noimg"></span>';
     // a link of its own, so it sits outside the card's link
-    const photo = a.image ? `<a class="shot" href="https://commons.wikimedia.org/wiki/File:${esc(encodeURIComponent(a.image.replaceAll(" ", "_")))}"><span class="cam">${CAMERA}</span><span class="vh">${t("peoplePhoto", { by: "" })}</span>${esc([a.imageBy, a.imageLicence].filter(Boolean).join(" / "))}</a>` : "";
+    const photo = a.image ? `<a class="shot" href="https://commons.wikimedia.org/wiki/File:${esc(encodeURIComponent(a.image.replaceAll(" ", "_")))}">${CAMERA}<span class="vh">${t("peoplePhoto", { by: "" })}</span>${esc([a.imageBy, a.imageLicence].filter(Boolean).join(" / "))}</a>` : "";
     return `<li><a href="${page(a.id + "/")}">${img}<strong>${esc(who(name))}</strong><span>${roleList(r)}</span></a>${photo}</li>`;
   };
   const body = `<div class="wrap collection">

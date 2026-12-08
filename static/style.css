@@ -390,7 +390,6 @@ button.yt:hover::after, button.yt:focus-visible::after { border-left-color: #e85
 .people span:not(.noimg) { display: block; font-size: .9rem; }
 .people > li > a:hover strong { color: var(--orange-ink); text-decoration: underline; }
 .people .shot { display: inline-flex; align-items: center; gap: .3rem; min-height: 24px; margin-top: .2rem; font-size: .8rem; color: var(--ink); }
-.people .shot .cam { display: grid; place-items: center; width: 22px; height: 22px; flex: none; background: var(--orange); color: #000; border-radius: 3px; }
-.people .shot svg { width: 14px; height: 14px; }
+.people .shot svg { width: 18px; height: 18px; flex: none; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .commons-users { padding-left: 1.2rem; }

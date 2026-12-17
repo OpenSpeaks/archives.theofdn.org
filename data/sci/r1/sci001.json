@@ -19,7 +19,8 @@
   "interviewees": [
     {
       "fullName": "Sajehan Buckman",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q139553818"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -48,5 +49,96 @@
   "subtitleEditorsReviewers": "Ramzy Muliawan (editor)",
   "timedTextAuthors": {
     "TimedText:OpenSpeaks-sci-Sri Lanka Malay-Sejahan Buckman-SP-Roots and Language of Sri Lankan Malays.webm.en.srt": "Psubhashish"
+  },
+  "people": [
+    {
+      "name": "Sajehan Buckman",
+      "username": "",
+      "wikidataQid": "Q139553818",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Omar Rajaraman",
+      "username": "",
+      "wikidataQid": "Q141758181",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "credited"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright",
+        "subtitler"
+      ]
+    },
+    {
+      "name": "Ramzy Muliawan",
+      "username": "",
+      "wikidataQid": "Q106762396",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "subtitleeditor"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Sri Lankan Malay language\nSejahan Buckman\nFiles uploaded from OpenSpeaks Archives in 2026\nMedia related to WMF grant ID G-GS-2502-18088\nSubhashish Panigrahi\nOmar Rajaraman\nSajehan Buckman",
+  "wikidata": {
+    "item": "Q141758204"
+  },
+  "oralHistory": {
+    "enabled": true,
+    "dialectDetails": "",
+    "recordingContext": "field_recording",
+    "recordingEquipment": "Lav mic, Digital Camera",
+    "interviewer": "",
+    "recorder": "",
+    "consentType": "verbal",
+    "consentInformed": true,
+    "consentRevocable": false,
+    "sensitiveContent": false,
+    "sensitiveContentNotes": "",
+    "consentRecordLocation": "Colombo",
+    "communityReviewed": true,
+    "communityReviewDate": "2026-05-08",
+    "communityReviewNotes": "Ramzy Muliawan is from Indonesia and speaks Minangkabau as a first language and Bahasa Indonesia as a second language. He was able to understand the spoken words in this video as he reviewed it.",
+    "communityReviewers": "Ramzy Muliawan",
+    "transcriptAvailable": false,
+    "transcriptLanguages": "",
+    "transcriptWriter": "",
+    "transcriptEditor": "",
+    "transcriptDate": "",
+    "transcriptLink": "",
+    "additionalTranscripts": []
+  },
+  "frameworkEnabled": true,
+  "frameworkParams": {
+    "p1": true,
+    "p2": true,
+    "p3": true
   }
 }

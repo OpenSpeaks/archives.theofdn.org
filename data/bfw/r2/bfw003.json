@@ -23,7 +23,8 @@
     },
     {
       "fullName": "Gobardhan Panda",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q111077171"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -41,5 +42,66 @@
   "subtitleCreators": "",
   "timedTextAuthors": {
     "TimedText:OpenSpeaks-Bfw-Munaremo-Mangala Sisa-Pendom.webm.or.srt": "Psubhashish"
-  }
+  },
+  "people": [
+    {
+      "name": "Mangala Sisa",
+      "username": "",
+      "wikidataQid": "",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker",
+        "interviewee"
+      ]
+    },
+    {
+      "name": "Gobardhan Panda",
+      "username": "",
+      "wikidataQid": "Q111077171",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker",
+        "interviewer"
+      ]
+    },
+    {
+      "name": "Prateek Pattanaik",
+      "username": "",
+      "wikidataQid": "Q120489852",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "recordist"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "director",
+        "editor",
+        "subtitler",
+        "copyright"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Uploaded with video2commons\nMunaremo\nFiles uploaded from OpenSpeaks Archives in 2024\nBonda language\nPeople of Odisha\nGobardhan Panda\nRice beer"
 }

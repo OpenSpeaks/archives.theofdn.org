@@ -19,7 +19,8 @@
   "interviewees": [
     {
       "fullName": "Deepak Joshi",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q139553807"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -33,5 +34,39 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Deepak_Joshi.png/500px-Deepak_Joshi.png",
       "by": "Subhashish Panigrahi"
     }
-  }
+  },
+  "people": [
+    {
+      "name": "Deepak Joshi",
+      "username": "",
+      "wikidataQid": "Q139553807",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "audio/wav",
+  "categories": "Jaunsari language\nJaunsari people\nMarginalizedAadhaar (2021 film)\nFiles uploaded from OpenSpeaks Archives in 2026\nMedia related to WMF grant ID G-GS-2502-18088"
 }

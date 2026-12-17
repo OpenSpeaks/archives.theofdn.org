@@ -52,5 +52,55 @@
     "TimedText:OpenSpeaks-Hoc-Ruum Sakam-Mangal Singhku-Guan Bunga.webm.en.srt": "Psubhashish",
     "TimedText:OpenSpeaks-Hoc-Ruum Sakam-Mangal Singhku-Guan Bunga.webm.hoc.srt": "Psubhashish",
     "TimedText:OpenSpeaks-Hoc-Ruum Sakam-Mangal Singhku-Guan Bunga.webm.or.srt": "Psubhashish"
-  }
+  },
+  "people": [
+    {
+      "name": "Mangal Singhku",
+      "username": "",
+      "wikidataQid": "",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker",
+        "interviewee"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "director",
+        "recordist",
+        "interviewer",
+        "subtitler",
+        "copyright"
+      ]
+    },
+    {
+      "name": "Ganesh Birua",
+      "username": "",
+      "wikidataQid": "Q116546852",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "subtitler"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Uploaded with video2commons\nRuum Sakam\nFiles uploaded from OpenSpeaks Archives in 2025\nHo language\nHo people"
 }

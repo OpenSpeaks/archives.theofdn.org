@@ -19,11 +19,13 @@
   "interviewees": [
     {
       "fullName": "Gyani Maiya Sen-Kusunda",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q106811256"
     },
     {
       "fullName": "Uday Raj Aaley",
-      "role": "Interviewer"
+      "role": "Interviewer",
+      "wikidataQid": "Q108217430"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -32,5 +34,51 @@
   "firstPublishedTitle": "Says “mehaq”",
   "firstPublishedBy": "OpenSpeaks Archives",
   "firstPublishedByUrl": "https://theofdn.org/openspeaks/",
-  "extra": {}
+  "extra": {},
+  "people": [
+    {
+      "name": "Gyani Maiya Sen-Kusunda",
+      "username": "",
+      "wikidataQid": "Q106811256",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Uday Raj Aaley",
+      "username": "",
+      "wikidataQid": "Q108217430",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "interviewer"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright",
+        "recordist"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "audio/wav",
+  "categories": "Gyani Maiya Sen Kusunda\nGyani Maiya (2019 film)\nFiles uploaded from OpenSpeaks Archives in 2024"
 }

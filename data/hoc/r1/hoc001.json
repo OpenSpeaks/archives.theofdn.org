@@ -53,8 +53,85 @@
   ],
   "subtitleCreators": "",
   "timedTextAuthors": {
-    "TimedText:OpenSpeaks-Hoc-Ruum Sakam-Ladura Singh Haiburu-Lalit Singh Banra-Body Parts.webm.en.srt": "Psubhashish",
     "TimedText:OpenSpeaks-Hoc-Ruum Sakam-Ladura Singh Haiburu-Lalit Singh Banra-Body Parts.webm.hoc-latn.srt": "Singkiring57",
-    "TimedText:OpenSpeaks-Hoc-Ruum Sakam-Ladura Singh Haiburu-Lalit Singh Banra-Body Parts.webm.hoc.srt": "Psubhashish"
-  }
+    "TimedText:OpenSpeaks-Hoc-Ruum Sakam-Ladura Singh Haiburu-Lalit Singh Banra-Body Parts.webm.hoc.srt": "Psubhashish",
+    "TimedText:OpenSpeaks-Hoc-Ruum Sakam-Ladura Singh Haiburu-Lalit Singh Banra-Body Parts.webm.en.srt": "Psubhashish"
+  },
+  "people": [
+    {
+      "name": "Ladura Singh Haiburu",
+      "username": "",
+      "wikidataQid": "",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker",
+        "interviewee"
+      ]
+    },
+    {
+      "name": "Lalit Singh Banra",
+      "username": "",
+      "wikidataQid": "",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "interviewer"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "director",
+        "recordist",
+        "copyright",
+        "subtitler"
+      ]
+    },
+    {
+      "name": "Ganesh Birua",
+      "username": "",
+      "wikidataQid": "Q116546852",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "subtitler"
+      ]
+    },
+    {
+      "name": "Rajiv Sawayan",
+      "username": "",
+      "wikidataQid": "",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "subtitler"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "extraTitles": [
+    {
+      "langCode": "hoc",
+      "text": "𑢹𑣉𑣖𑣉𑣙 𑣌𑣉𑣍𑣎𑣁 𑣌𑣉 𑣜𑣄 𑣓𑣃𑣖𑣃"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Uploaded with video2commons\nRuum Sakam\nFiles uploaded from OpenSpeaks Archives in 2024\nHo language\nHo people"
 }

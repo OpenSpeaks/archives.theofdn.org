@@ -8,7 +8,7 @@
   "title": "Use of Gorum language",
   "description": "Balaram Muduli, a Gorum speaker from Odisha, India, introduces himself and talks about the lack of teachers who can teach in Gorum. Opino Gomango, a Sora speaker, interviewed him in Bhubaneswar, Odisha, on 1 March 2026. Gomango subtitled the interview in English on location from Muduli's word-for-word Odia translation. Subhashish Panigrahi edited the footage and subtitles and published them under the OpenSpeaks Archives project in 2026.",
   "year": "",
-  "date": "",
+  "date": "2026-03-01",
   "projectName": "",
   "language": "Gorum",
   "languageISO": "pcj",
@@ -19,11 +19,13 @@
   "interviewees": [
     {
       "fullName": "Balaram Muduli",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q139718651"
     },
     {
       "fullName": "Opino Gomango",
-      "role": "Interviewer"
+      "role": "Interviewer",
+      "wikidataQid": "Q113517841"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -59,5 +61,50 @@
   "timedTextAuthors": {
     "TimedText:OpenSpeaks-pcj-Gorum-Balaram Muduli-OG-Use of Gorum Language.webm.en.srt": "Psubhashish",
     "TimedText:OpenSpeaks-pcj-Gorum-Balaram Muduli-OG-Use of Gorum Language.webm.ml.srt": "Ranjithsiji"
-  }
+  },
+  "people": [
+    {
+      "name": "Balaram Muduli",
+      "username": "",
+      "wikidataQid": "Q139718651",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Opino Gomango",
+      "username": "",
+      "wikidataQid": "Q113517841",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "interviewer"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Gorum language\nBalaram Muduli\nParenga people\nFiles uploaded from OpenSpeaks Archives in 2026\nMedia related to WMF grant ID G-GS-2502-18088\nImages from Wiki Loves Folklore 2026\nUploaded via Campaign:wlf-in-2026"
 }

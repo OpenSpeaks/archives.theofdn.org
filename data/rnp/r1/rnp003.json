@@ -19,11 +19,13 @@
   "interviewees": [
     {
       "fullName": "K.S. Badwal",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q138769667"
     },
     {
       "fullName": "Bimla Badwal",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q138769659"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -37,5 +39,50 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Bimla_and_KS_Badwal.png/500px-Bimla_and_KS_Badwal.png",
       "by": "Subhashish Panigrahi"
     }
-  }
+  },
+  "people": [
+    {
+      "name": "K.S. Badwal",
+      "username": "",
+      "wikidataQid": "Q138769667",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Bimla Badwal",
+      "username": "",
+      "wikidataQid": "Q138769659",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "audio/wav",
+  "categories": "Rongpo language\nRongpa people\nFiles uploaded from OpenSpeaks Archives in 2026\nMedia related to WMF grant ID G-GS-2502-18088\nK.S. Badwal"
 }

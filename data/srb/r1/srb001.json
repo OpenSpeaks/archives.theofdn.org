@@ -19,11 +19,13 @@
   "interviewees": [
     {
       "fullName": "Ramani Dalbehera",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q130391488"
     },
     {
       "fullName": "Opino Gomango",
-      "role": "Interviewer"
+      "role": "Interviewer",
+      "wikidataQid": "Q113517841"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -52,5 +54,52 @@
   "subtitleEditorsReviewers": "Subhashish Panigrahi (editor)",
   "timedTextAuthors": {
     "TimedText:OpenSpeaks-srb-Ramani Dalbehera-OG-Aadhaar Experience 01.webm.en.srt": "Psubhashish"
-  }
+  },
+  "people": [
+    {
+      "name": "Ramani Dalbehera",
+      "username": "",
+      "wikidataQid": "Q130391488",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Opino Gomango",
+      "username": "",
+      "wikidataQid": "Q113517841",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "interviewer",
+        "subtitler"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright",
+        "subtitleeditor"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Ramani Dalbehera\nSora language\nFiles uploaded from OpenSpeaks Archives in 2026\nMedia related to WMF grant ID G-GS-2502-18088\nSora people\nMarginalizedAadhaar (2021 film)"
 }

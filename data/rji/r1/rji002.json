@@ -19,11 +19,13 @@
   "interviewees": [
     {
       "fullName": "Kaliprasad Raji",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q139695119"
     },
     {
       "fullName": "Uday Raj Aaley",
-      "role": "Interviewer"
+      "role": "Interviewer",
+      "wikidataQid": "Q108217430"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -52,5 +54,86 @@
   "subtitleEditorsReviewers": "Subhashish Panigrahi (editor)",
   "timedTextAuthors": {
     "TimedText:OpenSpeaks-rji-Raji-Uday Raj Aaley-Kaliprasad Raji-Current Use of Raji by Speakers.webm.ne.srt": "Psubhashish"
+  },
+  "people": [
+    {
+      "name": "Kaliprasad Raji",
+      "username": "",
+      "wikidataQid": "Q139695119",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Uday Raj Aaley",
+      "username": "",
+      "wikidataQid": "Q108217430",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "interviewer",
+        "subtitler"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright",
+        "subtitleeditor"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Raji language\nKaliprasad Raji\nFiles uploaded from OpenSpeaks Archives in 2026\nMedia related to WMF grant ID G-GS-2502-18088\nUday Raj Aaley\nSubhashish Panigrahi",
+  "wikidata": {
+    "item": "Q141761696"
+  },
+  "oralHistory": {
+    "enabled": true,
+    "dialectDetails": "",
+    "recordingContext": "field_recording",
+    "recordingEquipment": "Lavalier microphone, DSLR camera",
+    "interviewer": "",
+    "recorder": "",
+    "consentType": "written",
+    "consentInformed": true,
+    "consentRevocable": false,
+    "sensitiveContent": false,
+    "sensitiveContentNotes": "",
+    "consentRecordLocation": "Bardiya district, Nepal",
+    "communityReviewed": true,
+    "communityReviewDate": "2026-02-26",
+    "communityReviewNotes": "",
+    "communityReviewers": "Kaliprasad Raji",
+    "transcriptAvailable": false,
+    "transcriptLanguages": "",
+    "transcriptWriter": "",
+    "transcriptEditor": "",
+    "transcriptDate": "",
+    "transcriptLink": "",
+    "additionalTranscripts": []
+  },
+  "frameworkEnabled": true,
+  "frameworkParams": {
+    "p1": true,
+    "p2": true,
+    "p3": true
   }
 }

@@ -19,7 +19,8 @@
   "interviewees": [
     {
       "fullName": "Sajehan Buckman",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q139553818"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -33,5 +34,39 @@
       "src": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Sajehan_Buckman_%28cropped%29.png",
       "by": "Subhashish Panigrahi"
     }
-  }
+  },
+  "people": [
+    {
+      "name": "Sajehan Buckman",
+      "username": "",
+      "wikidataQid": "Q139553818",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "audio/wav",
+  "categories": "Sri Lankan Malay people\nFiles uploaded from OpenSpeaks Archives in 2026\nMedia related to WMF grant ID G-GS-2502-18088\nSri Lankan Malay language\nSejahan Buckman"
 }

@@ -19,11 +19,13 @@
   "interviewees": [
     {
       "fullName": "Kaliprasad Raji",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q139695119"
     },
     {
       "fullName": "Uday Raj Aaley",
-      "role": "Interviewer"
+      "role": "Interviewer",
+      "wikidataQid": "Q108217430"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -176,6 +178,15 @@
   ],
   "subtitleCreators": "स्वर्ण (subtitler)",
   "timedTextAuthors": {
+    "TimedText:OpenSpeaks-Raji bhasha.wav.ja.srt": "स्वर्ण",
+    "TimedText:OpenSpeaks-Raji bhasha.wav.raj.srt": "स्वर्ण",
+    "TimedText:OpenSpeaks-Raji bhasha.wav.rji.srt": "Psubhashish",
+    "TimedText:OpenSpeaks-Raji bhasha.wav.hi.srt": "स्वर्ण",
+    "TimedText:OpenSpeaks-Raji bhasha.wav.ne.srt": "Psubhashish",
+    "TimedText:OpenSpeaks-Raji bhasha.wav.mr.srt": "स्वर्ण",
+    "TimedText:OpenSpeaks-Raji bhasha.wav.zh.srt": "स्वर्ण",
+    "TimedText:OpenSpeaks-Raji bhasha.wav.pt-br.srt": "स्वर्ण",
+    "TimedText:OpenSpeaks-Raji bhasha.wav.id.srt": "स्वर्ण",
     "TimedText:OpenSpeaks-Raji bhasha.wav.ar.srt": "स्वर्ण",
     "TimedText:OpenSpeaks-Raji bhasha.wav.bgc.srt": "स्वर्ण",
     "TimedText:OpenSpeaks-Raji bhasha.wav.bh.srt": "स्वर्ण",
@@ -183,21 +194,57 @@
     "TimedText:OpenSpeaks-Raji bhasha.wav.en.srt": "Psubhashish",
     "TimedText:OpenSpeaks-Raji bhasha.wav.es.srt": "स्वर्ण",
     "TimedText:OpenSpeaks-Raji bhasha.wav.fr.srt": "स्वर्ण",
-    "TimedText:OpenSpeaks-Raji bhasha.wav.hi.srt": "स्वर्ण",
     "TimedText:OpenSpeaks-Raji bhasha.wav.hif-Latn.srt": "स्वर्ण",
     "TimedText:OpenSpeaks-Raji bhasha.wav.hif.srt": "स्वर्ण",
-    "TimedText:OpenSpeaks-Raji bhasha.wav.id.srt": "स्वर्ण",
-    "TimedText:OpenSpeaks-Raji bhasha.wav.ja.srt": "स्वर्ण",
-    "TimedText:OpenSpeaks-Raji bhasha.wav.mr.srt": "स्वर्ण",
     "TimedText:OpenSpeaks-Raji bhasha.wav.ms.srt": "स्वर्ण",
     "TimedText:OpenSpeaks-Raji bhasha.wav.mwr.srt": "स्वर्ण",
-    "TimedText:OpenSpeaks-Raji bhasha.wav.ne.srt": "Psubhashish",
     "TimedText:OpenSpeaks-Raji bhasha.wav.new.srt": "स्वर्ण",
-    "TimedText:OpenSpeaks-Raji bhasha.wav.pt-br.srt": "स्वर्ण",
-    "TimedText:OpenSpeaks-Raji bhasha.wav.raj.srt": "स्वर्ण",
-    "TimedText:OpenSpeaks-Raji bhasha.wav.rji.srt": "Psubhashish",
     "TimedText:OpenSpeaks-Raji bhasha.wav.ru.srt": "स्वर्ण",
-    "TimedText:OpenSpeaks-Raji bhasha.wav.sa.srt": "स्वर्ण",
-    "TimedText:OpenSpeaks-Raji bhasha.wav.zh.srt": "स्वर्ण"
-  }
+    "TimedText:OpenSpeaks-Raji bhasha.wav.sa.srt": "स्वर्ण"
+  },
+  "people": [
+    {
+      "name": "Kaliprasad Raji",
+      "username": "",
+      "wikidataQid": "Q139695119",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Uday Raj Aaley",
+      "username": "",
+      "wikidataQid": "Q108217430",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "interviewer"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "audio/wav",
+  "categories": "Raji language\nKaliprasad Raji\nFiles uploaded from OpenSpeaks Archives in 2026\nMedia related to WMF grant ID G-GS-2502-18088"
 }

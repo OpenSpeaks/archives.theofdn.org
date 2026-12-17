@@ -19,7 +19,8 @@
   "interviewees": [
     {
       "fullName": "Surendra Singh Pangtey",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q113744874"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -53,8 +54,42 @@
   ],
   "subtitleCreators": "",
   "timedTextAuthors": {
-    "TimedText:OpenSpeaks-Kfy-Johari-Johari-Surendra Singh Pangtey-Torn Shoes (Joke).webm.en.srt": "Psubhashish",
     "TimedText:OpenSpeaks-Kfy-Johari-Johari-Surendra Singh Pangtey-Torn Shoes (Joke).webm.hi.srt": "Psubhashish",
+    "TimedText:OpenSpeaks-Kfy-Johari-Johari-Surendra Singh Pangtey-Torn Shoes (Joke).webm.en.srt": "Psubhashish",
     "TimedText:OpenSpeaks-Kfy-Johari-Johari-Surendra Singh Pangtey-Torn Shoes (Joke).webm.kfy.srt": "Psubhashish"
-  }
+  },
+  "people": [
+    {
+      "name": "Surendra Singh Pangtey",
+      "username": "",
+      "wikidataQid": "Q113744874",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Uploaded with video2commons\nJohari (dialect)\nSurendra Singh Pangtey\nMarginalizedAadhaar (2021 film)\nShauka people\nFiles uploaded from OpenSpeaks Archives in 2025\nMedia related to WMF grant ID G-GS-2502-18088"
 }

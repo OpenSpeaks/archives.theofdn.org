@@ -19,7 +19,8 @@
   "interviewees": [
     {
       "fullName": "Surendra Dutt",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q139250105"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -48,5 +49,92 @@
   "subtitleEditorsReviewers": "Subhashish Panigrahi (editor)",
   "timedTextAuthors": {
     "TimedText:OpenSpeaks-gbm-Jaunpuri-Surendra Dutt-RP-Current State of Farming.webm.hi.srt": "Psubhashish"
+  },
+  "people": [
+    {
+      "name": "Surendra Dutt",
+      "username": "",
+      "wikidataQid": "Q139250105",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Arun Gour",
+      "username": "",
+      "wikidataQid": "Q135778497",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "subtitler"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright",
+        "recordist",
+        "subtitleeditor"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "extraTitles": [
+    {
+      "langCode": "hi",
+      "text": "जौनपुरी में सुरेंद्र दत्त के साथ मौखिक इतिहास साक्षात्कार, ओपनस्पीक्स आर्काइव्स"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Jaunpuri (dialect)\nFiles uploaded from OpenSpeaks Archives in 2026\nMedia related to WMF grant ID G-GS-2502-18088\nSurendra Dutt\nGarhwali language\nSubhashish Panigrahi\nArun Gour",
+  "wikidata": {
+    "item": "Q141763232"
+  },
+  "oralHistory": {
+    "enabled": true,
+    "dialectDetails": "",
+    "recordingContext": "field_recording",
+    "recordingEquipment": "Lavalier microphone, DSLR camera",
+    "interviewer": "",
+    "recorder": "",
+    "consentType": "verbal",
+    "consentInformed": true,
+    "consentRevocable": false,
+    "sensitiveContent": false,
+    "sensitiveContentNotes": "",
+    "consentRecordLocation": "Bangseel",
+    "communityReviewed": true,
+    "communityReviewDate": "2026-04-12",
+    "communityReviewNotes": "",
+    "communityReviewers": "Arun Gour",
+    "transcriptAvailable": false,
+    "transcriptLanguages": "",
+    "transcriptWriter": "",
+    "transcriptEditor": "",
+    "transcriptDate": "",
+    "transcriptLink": "",
+    "additionalTranscripts": []
+  },
+  "frameworkEnabled": true,
+  "frameworkParams": {
+    "p1": true,
+    "p2": true,
+    "p3": true
   }
 }

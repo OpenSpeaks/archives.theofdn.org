@@ -19,7 +19,8 @@
   "interviewees": [
     {
       "fullName": "Sajehan Buckman",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q139553818"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -47,5 +48,39 @@
   "subtitleCreators": "",
   "timedTextAuthors": {
     "TimedText:OpenSpeaks-sci-Sri Lanka Malay-Sejahan Buckman-SP-Roots and Language of Sri Lankan Malays 02.webm.en.srt": "Psubhashish"
-  }
+  },
+  "people": [
+    {
+      "name": "Sajehan Buckman",
+      "username": "",
+      "wikidataQid": "Q139553818",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Sejahan Buckman\nSri Lankan Malay language\nFiles uploaded from OpenSpeaks Archives in 2026\nMedia related to WMF grant ID G-GS-2502-18088"
 }

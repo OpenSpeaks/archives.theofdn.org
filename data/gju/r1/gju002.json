@@ -19,7 +19,8 @@
   "interviewees": [
     {
       "fullName": "Taukeer Alam",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q130314213"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -53,8 +54,46 @@
   ],
   "subtitleCreators": "",
   "timedTextAuthors": {
-    "TimedText:OpenSpeaks-Gju-Maari Jaban Maari Birsa-Taukeer Alam-Story.webm.en.srt": "Psubhashish",
     "TimedText:OpenSpeaks-Gju-Maari Jaban Maari Birsa-Taukeer Alam-Story.webm.gju-deva.srt": "Psubhashish",
+    "TimedText:OpenSpeaks-Gju-Maari Jaban Maari Birsa-Taukeer Alam-Story.webm.en.srt": "Psubhashish",
     "TimedText:OpenSpeaks-Gju-Maari Jaban Maari Birsa-Taukeer Alam-Story.webm.hi.srt": "Psubhashish"
-  }
+  },
+  "people": [
+    {
+      "name": "Taukeer Alam",
+      "username": "",
+      "wikidataQid": "Q130314213",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker",
+        "interviewee"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "director",
+        "recordist",
+        "copyright",
+        "editor"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Uploaded with video2commons\nMaari Jaban Maari Birsa\nFiles uploaded from OpenSpeaks Archives in 2025\nVan Gujjari\nTaukeer Alam\nVan Gujjar"
 }

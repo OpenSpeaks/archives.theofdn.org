@@ -19,11 +19,13 @@
   "interviewees": [
     {
       "fullName": "Dinabandhu Gamango",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q138978470"
     },
     {
       "fullName": "Opino Gomango",
-      "role": "Interviewer"
+      "role": "Interviewer",
+      "wikidataQid": "Q113517841"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -37,5 +39,50 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Dinabandhu_Gamango_01_%28cropped%29.png/500px-Dinabandhu_Gamango_01_%28cropped%29.png",
       "by": "Subhashish Panigrahi"
     }
-  }
+  },
+  "people": [
+    {
+      "name": "Dinabandhu Gamango",
+      "username": "",
+      "wikidataQid": "Q138978470",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Opino Gomango",
+      "username": "",
+      "wikidataQid": "Q113517841",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "interviewer"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "audio/wav",
+  "categories": "Juray language\nDinabandhu Gamango\nOpino Gomango\nMarginalizedAadhaar (2021 film)\nFiles uploaded from OpenSpeaks Archives in 2026\nMedia related to WMF grant ID G-GS-2502-18088"
 }

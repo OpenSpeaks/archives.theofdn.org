@@ -53,8 +53,68 @@
   ],
   "subtitleCreators": "",
   "timedTextAuthors": {
-    "TimedText:OpenSpeaks-Hoc-Ruum Sakam-Ramai Singh-Lalit Singh Banra-Dama and Dumang.webm.en.srt": "Psubhashish",
+    "TimedText:OpenSpeaks-Hoc-Ruum Sakam-Ramai Singh-Lalit Singh Banra-Dama and Dumang.webm.or.srt": "Psubhashish",
     "TimedText:OpenSpeaks-Hoc-Ruum Sakam-Ramai Singh-Lalit Singh Banra-Dama and Dumang.webm.hoc.srt": "Psubhashish",
-    "TimedText:OpenSpeaks-Hoc-Ruum Sakam-Ramai Singh-Lalit Singh Banra-Dama and Dumang.webm.or.srt": "Psubhashish"
-  }
+    "TimedText:OpenSpeaks-Hoc-Ruum Sakam-Ramai Singh-Lalit Singh Banra-Dama and Dumang.webm.en.srt": "Psubhashish"
+  },
+  "people": [
+    {
+      "name": "Ramai Singh",
+      "username": "",
+      "wikidataQid": "",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker",
+        "interviewee"
+      ]
+    },
+    {
+      "name": "Lalit Singh Banra",
+      "username": "",
+      "wikidataQid": "",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "interviewer"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "director",
+        "recordist",
+        "copyright",
+        "subtitler"
+      ]
+    },
+    {
+      "name": "Ganesh Birua",
+      "username": "",
+      "wikidataQid": "Q116546852",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "subtitler"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Ho people\nHo language\nMage Porob (2019 film)\nRuum Sakam\nFiles uploaded from OpenSpeaks Archives in 2025"
 }

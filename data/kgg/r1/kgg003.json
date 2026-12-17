@@ -19,11 +19,13 @@
   "interviewees": [
     {
       "fullName": "Gyani Maiya Sen-Kusunda",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q106811256"
     },
     {
       "fullName": "Uday Raj Aaley",
-      "role": "Interviewer"
+      "role": "Interviewer",
+      "wikidataQid": "Q108217430"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -60,8 +62,71 @@
   "subtitleCreators": "Uday Raj Aaley (subtitler)",
   "subtitleEditorsReviewers": "Subhashish Panigrahi (editor)",
   "timedTextAuthors": {
-    "TimedText:OpenSpeaks-Kgg-Gejmehac Gipan-Gyani Maiya Sen Kusunda-Uday Raj Aaley-Kusunda language endangerment.webm.en.srt": "Psubhashish",
     "TimedText:OpenSpeaks-Kgg-Gejmehac Gipan-Gyani Maiya Sen Kusunda-Uday Raj Aaley-Kusunda language endangerment.webm.kgg.srt": "Psubhashish",
-    "TimedText:OpenSpeaks-Kgg-Gejmehac Gipan-Gyani Maiya Sen Kusunda-Uday Raj Aaley-Kusunda language endangerment.webm.ne.srt": "Psubhashish"
-  }
+    "TimedText:OpenSpeaks-Kgg-Gejmehac Gipan-Gyani Maiya Sen Kusunda-Uday Raj Aaley-Kusunda language endangerment.webm.ne.srt": "Psubhashish",
+    "TimedText:OpenSpeaks-Kgg-Gejmehac Gipan-Gyani Maiya Sen Kusunda-Uday Raj Aaley-Kusunda language endangerment.webm.en.srt": "Psubhashish"
+  },
+  "people": [
+    {
+      "name": "Gyani Maiya Sen-Kusunda",
+      "username": "",
+      "wikidataQid": "Q106811256",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker",
+        "interviewee"
+      ]
+    },
+    {
+      "name": "Uday Raj Aaley",
+      "username": "",
+      "wikidataQid": "Q108217430",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "interviewer",
+        "subtitler"
+      ]
+    },
+    {
+      "name": "Sanjib Chaudhary",
+      "username": "",
+      "wikidataQid": "Q130354641",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "subtitler"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "director",
+        "editor",
+        "subtitler",
+        "copyright",
+        "recordist",
+        "subtitleeditor"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Uploaded with video2commons\nGejmehac Gipan\nFiles uploaded from OpenSpeaks Archives in 2025\nKusunda language\nKusunda people\nGyani Maiya (2019 film)\nGyani Maiya Sen Kusunda\nUday Raj Aaley"
 }

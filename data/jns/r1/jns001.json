@@ -19,7 +19,8 @@
   "interviewees": [
     {
       "fullName": "Deepak Joshi",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q139553807"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -47,7 +48,41 @@
   ],
   "subtitleCreators": "",
   "timedTextAuthors": {
-    "TimedText:OpenSpeaks-Jns-Jaunsari-Deepak Joshi-SP-Introduction Village.webm.en.srt": "Psubhashish",
-    "TimedText:OpenSpeaks-Jns-Jaunsari-Deepak Joshi-SP-Introduction Village.webm.hi.srt": "Psubhashish"
-  }
+    "TimedText:OpenSpeaks-Jns-Jaunsari-Deepak Joshi-SP-Introduction Village.webm.hi.srt": "Psubhashish",
+    "TimedText:OpenSpeaks-Jns-Jaunsari-Deepak Joshi-SP-Introduction Village.webm.en.srt": "Psubhashish"
+  },
+  "people": [
+    {
+      "name": "Deepak Joshi",
+      "username": "",
+      "wikidataQid": "Q139553807",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Files uploaded from OpenSpeaks Archives in 2025\nMedia related to WMF grant ID G-GS-2502-18088\nJaunsari language\nJaunsari people\nMarginalizedAadhaar (2021 film)"
 }

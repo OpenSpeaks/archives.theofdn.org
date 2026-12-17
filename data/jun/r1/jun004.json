@@ -19,11 +19,13 @@
   "interviewees": [
     {
       "fullName": "Kshetrabasi Juanga",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q138835636"
     },
     {
       "fullName": "Opino Gomango",
-      "role": "Interviewer"
+      "role": "Interviewer",
+      "wikidataQid": "Q113517841"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -37,5 +39,50 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Kshetrabasi_Juanga.png/500px-Kshetrabasi_Juanga.png",
       "by": "Opino Gomango / Subhashish Panigrahi"
     }
-  }
+  },
+  "people": [
+    {
+      "name": "Kshetrabasi Juanga",
+      "username": "",
+      "wikidataQid": "Q138835636",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Opino Gomango",
+      "username": "",
+      "wikidataQid": "Q113517841",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "interviewer"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "audio/wav",
+  "categories": "Juang language\nKshetrabasi Juanga\nMedia related to WMF grant ID G-GS-2502-18088\nFiles uploaded from OpenSpeaks Archives in 2026"
 }

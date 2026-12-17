@@ -19,11 +19,13 @@
   "interviewees": [
     {
       "fullName": "Achhai Chaudhary",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q138949609"
     },
     {
       "fullName": "Sanjib Chaudhary",
-      "role": "Interviewer"
+      "role": "Interviewer",
+      "wikidataQid": "Q130354641"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -46,5 +48,53 @@
   "subtitleEditorsReviewers": "Sanjib Chaudhary (reviewer), Subhashish Panigrahi (editor)",
   "timedTextAuthors": {
     "TimedText:OpenSpeaks-thq-Eastern Tharu-Achhai Chaudhary-SC-Medicinal Plants 01.webm.ne.srt": "Psubhashish"
-  }
+  },
+  "people": [
+    {
+      "name": "Achhai Chaudhary",
+      "username": "",
+      "wikidataQid": "Q138949609",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Sanjib Chaudhary",
+      "username": "",
+      "wikidataQid": "Q130354641",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "interviewer",
+        "copyright",
+        "subtitler",
+        "reviewer"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "subtitleeditor"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Sanjib Chaudhary",
+      "creatorName": "Sanjib Chaudhary",
+      "wikidataQid": "Q130354641"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Tharu people\nAchhai Chaudhary\nKochila Tharu language\nSanjib Chaudhary\nFiles uploaded from OpenSpeaks Archives in 2026\nMedia related to WMF grant ID G-GS-2502-18088"
 }

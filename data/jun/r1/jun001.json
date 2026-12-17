@@ -8,7 +8,7 @@
   "title": "Short introduction",
   "description": "Kshetrabasi Juanga, a Juang speaker from Keonjhar district, Odisha, India, introduces himself. Opino Gomango interviewed him in Mysore, Karnataka, India, on 28 September 2025. Subhashish Panigrahi edited unused or trimmed footage and published it under the OpenSpeaks Archives project in 2026. Odia subtitles are by Kshetrabasi Juanga, and English subtitles are by Panigrahi.",
   "year": "",
-  "date": "",
+  "date": "2025-09-28",
   "projectName": "",
   "language": "Juang",
   "languageISO": "jun",
@@ -19,11 +19,13 @@
   "interviewees": [
     {
       "fullName": "Kshetrabasi Juanga",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q138835636"
     },
     {
       "fullName": "Opino Gomango",
-      "role": "Interviewer"
+      "role": "Interviewer",
+      "wikidataQid": "Q113517841"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -54,5 +56,52 @@
   "timedTextAuthors": {
     "TimedText:OpenSpeaks-Jun-Opino Gomango-Kshetrabasi Juanga-Short Introduction.webm.en.srt": "Psubhashish",
     "TimedText:OpenSpeaks-Jun-Opino Gomango-Kshetrabasi Juanga-Short Introduction.webm.or.srt": "Psubhashish"
-  }
+  },
+  "people": [
+    {
+      "name": "Kshetrabasi Juanga",
+      "username": "",
+      "wikidataQid": "Q138835636",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker",
+        "subtitler"
+      ]
+    },
+    {
+      "name": "Opino Gomango",
+      "username": "",
+      "wikidataQid": "Q113517841",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "interviewer"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright",
+        "subtitleeditor"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Files uploaded from OpenSpeaks Archives in 2026\nMedia related to WMF grant ID G-GS-2502-18088\nJuang people\nJuang language\nKshetrabasi Juanga"
 }

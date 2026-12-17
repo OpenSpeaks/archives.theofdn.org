@@ -19,7 +19,8 @@
   "interviewees": [
     {
       "fullName": "Surendra Singh Pangtey",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q113744874"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -48,5 +49,41 @@
   "subtitleEditorsReviewers": "Subhashish Panigrahi (editor)",
   "timedTextAuthors": {
     "TimedText:OpenSpeaks-kfy-Johari-Surendra Singh Pangtey-Subhashish Panigrahi-Introduction.webm.en.srt": "Psubhashish"
-  }
+  },
+  "people": [
+    {
+      "name": "Surendra Singh Pangtey",
+      "username": "",
+      "wikidataQid": "Q113744874",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker",
+        "subtitler"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright",
+        "subtitleeditor"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Files uploaded from OpenSpeaks Archives in 2026\nMedia related to WMF grant ID G-GS-2502-18088\nShauka people\nJohari (dialect)\nSurendra Singh Pangtey\nMarginalizedAadhaar (2021 film)\nFiles uploaded from OpenSpeaks Archives in 2026\nMedia related to WMF grant ID G-GS-2502-18088"
 }

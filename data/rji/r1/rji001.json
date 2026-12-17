@@ -19,11 +19,13 @@
   "interviewees": [
     {
       "fullName": "Kaliprasad Raji",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q139695119"
     },
     {
       "fullName": "Uday Raj Aaley",
-      "role": "Interviewer"
+      "role": "Interviewer",
+      "wikidataQid": "Q108217430"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -51,5 +53,50 @@
   "subtitleCreators": "",
   "timedTextAuthors": {
     "TimedText:OpenSpeaks-rji-Raji-Uday Raj Aaley-Kaliprasad Raji-Introduction and Use of Raji.webm.ne.srt": "Psubhashish"
-  }
+  },
+  "people": [
+    {
+      "name": "Kaliprasad Raji",
+      "username": "",
+      "wikidataQid": "Q139695119",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Uday Raj Aaley",
+      "username": "",
+      "wikidataQid": "Q108217430",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "interviewer"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Files uploaded from OpenSpeaks Archives in 2026\nMedia related to WMF grant ID G-GS-2502-18088\nRaji language\nRaji people\nKaliprasad Raji"
 }

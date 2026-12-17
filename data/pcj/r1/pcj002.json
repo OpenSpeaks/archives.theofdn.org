@@ -19,11 +19,13 @@
   "interviewees": [
     {
       "fullName": "Balaram Muduli",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q139718651"
     },
     {
       "fullName": "Opino Gomango",
-      "role": "Interviewer"
+      "role": "Interviewer",
+      "wikidataQid": "Q113517841"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -38,5 +40,50 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Balaram_Muduli_%28cropped%29.jpg/500px-Balaram_Muduli_%28cropped%29.jpg",
       "by": "Subhashish Panigrahi"
     }
-  }
+  },
+  "people": [
+    {
+      "name": "Balaram Muduli",
+      "username": "",
+      "wikidataQid": "Q139718651",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Opino Gomango",
+      "username": "",
+      "wikidataQid": "Q113517841",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "interviewer"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Gorum language\nBalaram Muduli\nParenga people\nFiles uploaded from OpenSpeaks Archives in 2026\nMedia related to WMF grant ID G-GS-2502-18088\nImages from Wiki Loves Folklore 2026\nUploaded via Campaign:wlf-in-2026"
 }

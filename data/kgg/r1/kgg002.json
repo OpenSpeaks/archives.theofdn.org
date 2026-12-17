@@ -19,11 +19,13 @@
   "interviewees": [
     {
       "fullName": "Gyani Maiya Sen-Kusunda",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q106811256"
     },
     {
       "fullName": "Uday Raj Aaley",
-      "role": "Interviewer"
+      "role": "Interviewer",
+      "wikidataQid": "Q108217430"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -63,5 +65,95 @@
     "TimedText:OpenSpeaks-Kgg-Gejmehac Gipan-Gyani Maiya Sen-Kusunda-Uday Raj Aaley-Cooking Process.webm.en.srt": "Psubhashish",
     "TimedText:OpenSpeaks-Kgg-Gejmehac Gipan-Gyani Maiya Sen-Kusunda-Uday Raj Aaley-Cooking Process.webm.kgg.srt": "Psubhashish",
     "TimedText:OpenSpeaks-Kgg-Gejmehac Gipan-Gyani Maiya Sen-Kusunda-Uday Raj Aaley-Cooking Process.webm.ne.srt": "Psubhashish"
+  },
+  "people": [
+    {
+      "name": "Gyani Maiya Sen-Kusunda",
+      "username": "",
+      "wikidataQid": "Q106811256",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Uday Raj Aaley",
+      "username": "",
+      "wikidataQid": "Q108217430",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "interviewer",
+        "subtitler"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright",
+        "recordist",
+        "subtitleeditor"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Kusunda language\nGyani Maiya Sen-Kusunda\nUday Raj Aaley\nSubhashish Panigrahi",
+  "wikidata": {
+    "item": "Q142379407"
+  },
+  "oralHistory": {
+    "enabled": true,
+    "dialectDetails": "",
+    "recordingContext": "field_recording",
+    "recordingEquipment": "Lavalier microphone, DSLR camera",
+    "interviewer": "",
+    "recorder": "",
+    "consentType": "verbal",
+    "consentInformed": true,
+    "consentRevocable": false,
+    "sensitiveContent": false,
+    "sensitiveContentNotes": "",
+    "consentRecordLocation": "Dang District, Nepal",
+    "communityReviewed": true,
+    "communityReviewDate": "2018-05-13",
+    "communityReviewNotes": "The interview was first reviewed by Uday Raj Aaley right after the recording, who is one of the very few researchers of the Kusunda language. He also helped dictate the Hindi and English translations from Kusunda.",
+    "communityReviewers": "",
+    "transcriptAvailable": false,
+    "transcriptLanguages": "",
+    "transcriptWriter": "",
+    "transcriptEditor": "",
+    "transcriptDate": "",
+    "transcriptLink": "",
+    "additionalTranscripts": []
+  },
+  "frameworkEnabled": true,
+  "frameworkParams": {
+    "p1": true,
+    "p2": true,
+    "p3": true
+  },
+  "tk": {
+    "on": true,
+    "kind": "traditional knowledge",
+    "community": "Kusunda people",
+    "contact": "Kamala Sen-Khatri",
+    "noAI": true,
+    "commercial": true
   }
 }

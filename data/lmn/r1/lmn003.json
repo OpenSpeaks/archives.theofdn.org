@@ -19,11 +19,13 @@
   "interviewees": [
     {
       "fullName": "Nenavath Mohan",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q139289570"
     },
     {
       "fullName": "Meghavath Sathish",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q139289734"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -37,5 +39,51 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Nenavath_Mohan_03.png/500px-Nenavath_Mohan_03.png",
       "by": "Subhashish Panigrahi"
     }
-  }
+  },
+  "people": [
+    {
+      "name": "Nenavath Mohan",
+      "username": "",
+      "wikidataQid": "Q139289570",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Meghavath Sathish",
+      "username": "",
+      "wikidataQid": "Q139289734",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright",
+        "recordist"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "audio/wav",
+  "categories": "Lambadi language\nFiles uploaded from OpenSpeaks Archives in 2026\nMedia related to WMF grant ID G-GS-2502-18088\nNenavath Mohan\nTeej"
 }

@@ -19,7 +19,8 @@
   "interviewees": [
     {
       "fullName": "Surendra Singh Pangtey",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q113744874"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -47,5 +48,39 @@
   "subtitleCreators": "",
   "timedTextAuthors": {
     "TimedText:OpenSpeaks-kfy-Johari-Surendra Singh Pangtey-SP-Shauka-Myth & History.webm.hi.srt": "Psubhashish"
-  }
+  },
+  "people": [
+    {
+      "name": "Surendra Singh Pangtey",
+      "username": "",
+      "wikidataQid": "Q113744874",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Johari (dialect)\nShauka people\nSurendra Singh Pangtey\nMarginalizedAadhaar (2021 film)\nFiles uploaded from OpenSpeaks Archives in 2026\nMedia related to WMF grant ID G-GS-2502-18088\nImages from Wiki Loves Folklore 2026\nUploaded via Campaign:wlf-in-2026"
 }

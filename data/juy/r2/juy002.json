@@ -19,11 +19,13 @@
   "interviewees": [
     {
       "fullName": "Dinabandhu Gamango",
-      "role": "Speaker"
+      "role": "Speaker",
+      "wikidataQid": "Q138978470"
     },
     {
       "fullName": "Opino Gomango",
-      "role": "Interviewer"
+      "role": "Interviewer",
+      "wikidataQid": "Q113517841"
     }
   ],
   "license": "cc-by-sa-4.0",
@@ -58,5 +60,93 @@
   "subtitleEditorsReviewers": "Opino Gomango (reviewer), Subhashish Panigrahi (editor)",
   "timedTextAuthors": {
     "TimedText:OpenSpeaks-juy-Juray-Dinabandhu Gamango-OG-Social Impact of Aadhaar.webm.en.srt": "Psubhashish"
+  },
+  "people": [
+    {
+      "name": "Dinabandhu Gamango",
+      "username": "",
+      "wikidataQid": "Q138978470",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "speaker",
+        "transcriber"
+      ]
+    },
+    {
+      "name": "Opino Gomango",
+      "username": "",
+      "wikidataQid": "Q113517841",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "interviewer",
+        "reviewer"
+      ]
+    },
+    {
+      "name": "Subhashish Panigrahi",
+      "username": "",
+      "wikidataQid": "Q28469412",
+      "creatorName": "",
+      "gender": "unknown",
+      "genderFromWikidata": false,
+      "roles": [
+        "copyright",
+        "subtitleeditor"
+      ]
+    }
+  ],
+  "copyrightHolders": [
+    {
+      "username": "",
+      "displayName": "Subhashish Panigrahi",
+      "creatorName": "Subhashish Panigrahi",
+      "wikidataQid": "Q28469412"
+    }
+  ],
+  "extraTitles": [
+    {
+      "langCode": "or",
+      "text": "ଆଧାରର ସାମାଜିକ ପ୍ରଭାବ ବିଷୟରେ ଜୁରାୟ ଭାଷୀ ଦୀନବନ୍ଧୁ ଗମାଙ୍ଗ ବର୍ଣ୍ଣନା କରୁଛନ୍ତି"
+    }
+  ],
+  "mimeType": "video/webm",
+  "categories": "Juray language\nDinabandhu Gamango\nOpino Gomango\nMarginalizedAadhaar (2021 film)\nFiles uploaded from OpenSpeaks Archives in 2026\nMedia related to WMF grant ID G-GS-2502-18088\nSubhashish Panigrahi",
+  "wikidata": {
+    "item": "Q141777139"
+  },
+  "oralHistory": {
+    "enabled": true,
+    "dialectDetails": "",
+    "recordingContext": "field_recording",
+    "recordingEquipment": "Lavalier microphone, DSLR camera",
+    "interviewer": "",
+    "recorder": "",
+    "consentType": "written",
+    "consentInformed": true,
+    "consentRevocable": false,
+    "sensitiveContent": false,
+    "sensitiveContentNotes": "",
+    "consentRecordLocation": "Jholasahi",
+    "communityReviewed": true,
+    "communityReviewDate": "2019-11-18",
+    "communityReviewNotes": "The interview was conducted in Jholasahi outside of the interviewee's house, in the presence of Opino Gomango. The interviewee, a native speaker of Juray, also traveled to Paralakhemundi to review the recordings and provided support in subtitling. He is fluent is Odia and the primary subtitle language was Odia. The subtitles were further reviewed by Opino Gomango in 2026.",
+    "communityReviewers": "Opino Gomango",
+    "transcriptAvailable": false,
+    "transcriptLanguages": "",
+    "transcriptWriter": "",
+    "transcriptEditor": "",
+    "transcriptDate": "",
+    "transcriptLink": "",
+    "additionalTranscripts": []
+  },
+  "frameworkEnabled": true,
+  "frameworkParams": {
+    "p1": true,
+    "p2": true,
+    "p3": true
   }
 }
